@@ -32,24 +32,24 @@ nor <- norway_mortality |>
   filter(Sex != "Total") |>
   collapse_ages(max_age = 100)
 nor
-#> # A vital: 25,250 x 8 [1Y]
+#> # A vital: 25,048 x 7 [1Y]
 #> # Key:     Age x Sex [101 x 2]
-#>     Year   Age OpenInterval Sex    Deaths Exposures Population Mortality
-#>    <int> <int> <lgl>        <chr>   <dbl>     <dbl>      <dbl>     <dbl>
-#>  1  1900     0 FALSE        Female 2376.     30550.      30070   0.0778 
-#>  2  1900     1 FALSE        Female  842      29022       28960   0.0290 
-#>  3  1900     2 FALSE        Female  348      28330.      28043   0.0123 
-#>  4  1900     3 FALSE        Female  216.     27426.      27019   0.00786
-#>  5  1900     4 FALSE        Female  168.     26856.      26854   0.00624
-#>  6  1900     5 FALSE        Female  140.     26139.      25569   0.00538
-#>  7  1900     6 FALSE        Female  108.     25495.      25534   0.00422
-#>  8  1900     7 FALSE        Female   93.5    24876.      24314   0.00376
-#>  9  1900     8 FALSE        Female   93.5    24597.      24979   0.00380
-#> 10  1900     9 FALSE        Female   90      24653.      24428   0.00365
-#> # ℹ 25,240 more rows
+#>     Year   Age OpenInterval Sex    Population Deaths Mortality
+#>    <int> <int> <lgl>        <chr>       <dbl>  <dbl>     <dbl>
+#>  1  1900     0 FALSE        Female      30070 2376.    0.0778 
+#>  2  1900     1 FALSE        Female      28960  842     0.0290 
+#>  3  1900     2 FALSE        Female      28043  348     0.0123 
+#>  4  1900     3 FALSE        Female      27019  216.    0.00786
+#>  5  1900     4 FALSE        Female      26854  168.    0.00624
+#>  6  1900     5 FALSE        Female      25569  140.    0.00538
+#>  7  1900     6 FALSE        Female      25534  108.    0.00422
+#>  8  1900     7 FALSE        Female      24314   93.5   0.00376
+#>  9  1900     8 FALSE        Female      24979   93.5   0.00380
+#> 10  1900     9 FALSE        Female      24428   90     0.00365
+#> # ℹ 25,038 more rows
 ```
 
-This example contains data from 1900 to 2024. There are 101 age groups
+This example contains data from 1900 to 2023. There are 101 age groups
 and 2 Sex categories. A vital must have a time “index” variable, and
 optionally other categorical variables known as “key” variables. Each
 row must have a unique combination of the index and key variables. Some
@@ -64,8 +64,8 @@ index_var(nor)
 key_vars(nor)
 #> [1] "Age" "Sex"
 vital_vars(nor)
-#>         age         sex      deaths  population 
-#>       "Age"       "Sex"    "Deaths" "Exposures"
+#>          age          sex       deaths   population 
+#>        "Age"        "Sex"     "Deaths" "Population"
 ```
 
 ## Plots
@@ -223,27 +223,27 @@ lc |>
 #> # A tibble: 101 × 3
 #>     Age    ax     bx
 #>   <int> <dbl>  <dbl>
-#> 1     0 -4.35 0.0152
-#> 2     1 -6.18 0.0217
-#> 3     2 -6.90 0.0197
-#> 4     3 -7.21 0.0189
-#> 5     4 -7.37 0.0177
+#> 1     0 -4.33 0.0151
+#> 2     1 -6.16 0.0218
+#> 3     2 -6.88 0.0197
+#> 4     3 -7.20 0.0190
+#> 5     4 -7.35 0.0177
 #> # ℹ 96 more rows
 #> 
 #> Time coefficients
-#> # A tsibble: 125 x 2 [1Y]
+#> # A tsibble: 124 x 2 [1Y]
 #>    Year    kt
 #>   <int> <dbl>
 #> 1  1900  118.
 #> 2  1901  112.
 #> 3  1902  105.
-#> 4  1903  112.
+#> 4  1903  111.
 #> 5  1904  109.
-#> # ℹ 120 more rows
+#> # ℹ 119 more rows
 #> 
 #> Time series model: RW w/ drift 
 #> 
-#> Variance explained: 92.35%
+#> Variance explained: 92.39%
 ```
 
 The results can be plotted.
@@ -263,33 +263,33 @@ age_components(lc)
 #> # A tibble: 202 × 4
 #>    Sex      Age    ax     bx
 #>    <chr>  <int> <dbl>  <dbl>
-#>  1 Female     0 -4.35 0.0152
-#>  2 Female     1 -6.18 0.0217
-#>  3 Female     2 -6.90 0.0197
-#>  4 Female     3 -7.21 0.0189
-#>  5 Female     4 -7.37 0.0177
-#>  6 Female     5 -7.55 0.0179
-#>  7 Female     6 -7.65 0.0178
-#>  8 Female     7 -7.74 0.0171
-#>  9 Female     8 -7.77 0.0164
-#> 10 Female     9 -7.84 0.0168
+#>  1 Female     0 -4.33 0.0151
+#>  2 Female     1 -6.16 0.0218
+#>  3 Female     2 -6.88 0.0197
+#>  4 Female     3 -7.20 0.0190
+#>  5 Female     4 -7.35 0.0177
+#>  6 Female     5 -7.53 0.0179
+#>  7 Female     6 -7.63 0.0177
+#>  8 Female     7 -7.73 0.0173
+#>  9 Female     8 -7.75 0.0163
+#> 10 Female     9 -7.83 0.0168
 #> # ℹ 192 more rows
 time_components(lc)
-#> # A tsibble: 250 x 3 [1Y]
+#> # A tsibble: 248 x 3 [1Y]
 #> # Key:       Sex [2]
 #>    Sex     Year    kt
 #>    <chr>  <int> <dbl>
 #>  1 Female  1900  118.
 #>  2 Female  1901  112.
 #>  3 Female  1902  105.
-#>  4 Female  1903  112.
+#>  4 Female  1903  111.
 #>  5 Female  1904  109.
 #>  6 Female  1905  113.
 #>  7 Female  1906  104.
-#>  8 Female  1907  109.
+#>  8 Female  1907  108.
 #>  9 Female  1908  108.
 #> 10 Female  1909  102.
-#> # ℹ 240 more rows
+#> # ℹ 238 more rows
 ```
 
 Forecasts are obtained using the
@@ -305,16 +305,16 @@ lc |>
 #> # Key:           Age x (Sex, .model) [101 x 2]
 #>    Sex    .model      Year   Age          Mortality    .mean
 #>    <chr>  <chr>      <int> <int>             <dist>    <dbl>
-#>  1 Female lee_carter  2025     0 t(N(-6.9, 0.0092)) 0.00103 
-#>  2 Female lee_carter  2026     0  t(N(-6.9, 0.019)) 0.00100 
-#>  3 Female lee_carter  2027     0  t(N(-6.9, 0.028)) 0.000975
-#>  4 Female lee_carter  2028     0    t(N(-7, 0.038)) 0.000946
-#>  5 Female lee_carter  2029     0    t(N(-7, 0.048)) 0.000918
-#>  6 Female lee_carter  2030     0  t(N(-7.1, 0.058)) 0.000891
-#>  7 Female lee_carter  2031     0  t(N(-7.1, 0.068)) 0.000865
-#>  8 Female lee_carter  2032     0  t(N(-7.1, 0.078)) 0.000840
-#>  9 Female lee_carter  2033     0  t(N(-7.2, 0.088)) 0.000816
-#> 10 Female lee_carter  2034     0  t(N(-7.2, 0.099)) 0.000792
+#>  1 Female lee_carter  2024     0 t(N(-6.8, 0.0087)) 0.00113 
+#>  2 Female lee_carter  2025     0  t(N(-6.8, 0.017)) 0.00110 
+#>  3 Female lee_carter  2026     0  t(N(-6.9, 0.026)) 0.00106 
+#>  4 Female lee_carter  2027     0  t(N(-6.9, 0.035)) 0.00103 
+#>  5 Female lee_carter  2028     0  t(N(-6.9, 0.045)) 0.00100 
+#>  6 Female lee_carter  2029     0    t(N(-7, 0.054)) 0.000973
+#>  7 Female lee_carter  2030     0    t(N(-7, 0.064)) 0.000944
+#>  8 Female lee_carter  2031     0    t(N(-7, 0.073)) 0.000917
+#>  9 Female lee_carter  2032     0  t(N(-7.1, 0.083)) 0.000890
+#> 10 Female lee_carter  2033     0  t(N(-7.1, 0.093)) 0.000864
 #> # ℹ 4,030 more rows
 ```
 
@@ -366,35 +366,35 @@ The components can be extracted.
 
 age_components(fdm)
 #> # A tibble: 202 × 9
-#>    Sex      Age  mean  phi1   phi2    phi3    phi4    phi5     phi6
-#>    <chr>  <int> <dbl> <dbl>  <dbl>   <dbl>   <dbl>   <dbl>    <dbl>
-#>  1 Female     0 -4.35 0.131 0.223   0.135  -0.0353 -0.0421  0.0156 
-#>  2 Female     1 -6.19 0.183 0.218   0.0435 -0.357  -0.136   0.00658
-#>  3 Female     2 -6.84 0.171 0.222  -0.0512 -0.333  -0.0907 -0.122  
-#>  4 Female     3 -7.21 0.164 0.212  -0.129  -0.276  -0.0377 -0.180  
-#>  5 Female     4 -7.45 0.161 0.192  -0.189  -0.207   0.0101 -0.170  
-#>  6 Female     5 -7.61 0.159 0.166  -0.227  -0.133   0.0431 -0.121  
-#>  7 Female     6 -7.72 0.157 0.139  -0.249  -0.0556  0.0559 -0.0494 
-#>  8 Female     7 -7.79 0.154 0.111  -0.258   0.0180  0.0533  0.0267 
-#>  9 Female     8 -7.83 0.152 0.0829 -0.258   0.0805  0.0428  0.0903 
-#> 10 Female     9 -7.84 0.149 0.0551 -0.251   0.129   0.0286  0.131  
+#>    Sex      Age  mean  phi1     phi2     phi3    phi4     phi5    phi6
+#>    <chr>  <int> <dbl> <dbl>    <dbl>    <dbl>   <dbl>    <dbl>   <dbl>
+#>  1 Female     0 -4.34 0.133  0.257    0.0933  -0.0790 -0.0626   0.0496
+#>  2 Female     1 -6.13 0.185  0.232   -0.00843 -0.243  -0.145    0.392 
+#>  3 Female     2 -6.82 0.167  0.192   -0.0932  -0.239   0.00395  0.0676
+#>  4 Female     3 -7.15 0.159  0.187   -0.158   -0.252   0.0838  -0.0257
+#>  5 Female     4 -7.36 0.156  0.171   -0.209   -0.256   0.110   -0.119 
+#>  6 Female     5 -7.50 0.153  0.145   -0.232   -0.240   0.120   -0.229 
+#>  7 Female     6 -7.60 0.150  0.113   -0.241   -0.167   0.0931  -0.246 
+#>  8 Female     7 -7.69 0.148  0.0761  -0.251   -0.0526  0.0317  -0.158 
+#>  9 Female     8 -7.75 0.146  0.0372  -0.262    0.0586 -0.0442  -0.0344
+#> 10 Female     9 -7.78 0.144 -0.00131 -0.266    0.142  -0.120    0.0639
 #> # ℹ 192 more rows
 time_components(fdm)
-#> # A tsibble: 250 x 9 [1Y]
+#> # A tsibble: 248 x 9 [1Y]
 #> # Key:       Sex [2]
-#>    Sex     Year  mean beta1     beta2  beta3    beta4 beta5   beta6
-#>    <chr>  <int> <dbl> <dbl>     <dbl>  <dbl>    <dbl> <dbl>   <dbl>
-#>  1 Female  1900     1  14.0 -0.000958 -0.400  0.0523  0.297 -0.0537
-#>  2 Female  1901     1  13.3 -0.164    -0.657 -0.0221  0.328 -0.0916
-#>  3 Female  1902     1  13.0 -0.501    -0.487 -0.0899  0.450 -0.249 
-#>  4 Female  1903     1  13.7 -0.404    -0.651 -0.0316  0.207  0.0699
-#>  5 Female  1904     1  13.4 -0.489    -0.463  0.0984  0.461 -0.0426
-#>  6 Female  1905     1  13.8 -0.401    -0.543 -0.0281  0.123  0.154 
-#>  7 Female  1906     1  13.3 -0.842    -0.804  0.00702 0.301  0.0771
-#>  8 Female  1907     1  13.4 -0.528    -0.265  0.295   0.204  0.255 
-#>  9 Female  1908     1  13.2 -0.408    -0.549  0.0692  0.235  0.0459
-#> 10 Female  1909     1  12.6 -0.314    -0.672 -0.00155 0.355 -0.0893
-#> # ℹ 240 more rows
+#>    Sex     Year  mean beta1   beta2  beta3    beta4   beta5  beta6
+#>    <chr>  <int> <dbl> <dbl>   <dbl>  <dbl>    <dbl>   <dbl>  <dbl>
+#>  1 Female  1900     1  13.7  0.0205 -0.564  0.109   -0.0526 -0.313
+#>  2 Female  1901     1  13.0 -0.195  -0.790  0.0667  -0.0868 -0.300
+#>  3 Female  1902     1  12.7 -0.488  -0.541 -0.0327  -0.109  -0.497
+#>  4 Female  1903     1  13.4 -0.426  -0.747 -0.00132 -0.0597 -0.160
+#>  5 Female  1904     1  13.1 -0.483  -0.546  0.188   -0.198  -0.403
+#>  6 Female  1905     1  13.5 -0.395  -0.640 -0.0218   0.0109 -0.166
+#>  7 Female  1906     1  13.0 -0.881  -0.822  0.0824  -0.105  -0.235
+#>  8 Female  1907     1  13.1 -0.500  -0.335  0.279   -0.0908 -0.237
+#>  9 Female  1908     1  13.0 -0.417  -0.636  0.114   -0.153  -0.207
+#> 10 Female  1909     1  12.3 -0.337  -0.753  0.0418  -0.0990 -0.368
+#> # ℹ 238 more rows
 ```
 
 ## Coherent functional data models
@@ -419,16 +419,16 @@ fc_coherent
 #> # Key:           Age x (Sex, .model) [101 x 2]
 #>     Year   Age Sex    .model      .smooth     .mean
 #>    <int> <int> <chr>  <chr>        <dist>     <dbl>
-#>  1  2025     0 Female hby    sample[2000] 0.00174  
-#>  2  2025     1 Female hby    sample[2000] 0.000219 
-#>  3  2025     2 Female hby    sample[2000] 0.000130 
-#>  4  2025     3 Female hby    sample[2000] 0.0000959
-#>  5  2025     4 Female hby    sample[2000] 0.0000781
-#>  6  2025     5 Female hby    sample[2000] 0.0000687
-#>  7  2025     6 Female hby    sample[2000] 0.0000644
-#>  8  2025     7 Female hby    sample[2000] 0.0000623
-#>  9  2025     8 Female hby    sample[2000] 0.0000632
-#> 10  2025     9 Female hby    sample[2000] 0.0000659
+#>  1  2024     0 Female hby    sample[2000] 0.00202  
+#>  2  2024     1 Female hby    sample[2000] 0.000274 
+#>  3  2024     2 Female hby    sample[2000] 0.000163 
+#>  4  2024     3 Female hby    sample[2000] 0.000126 
+#>  5  2024     4 Female hby    sample[2000] 0.000109 
+#>  6  2024     5 Female hby    sample[2000] 0.0000991
+#>  7  2024     6 Female hby    sample[2000] 0.0000938
+#>  8  2024     7 Female hby    sample[2000] 0.0000911
+#>  9  2024     8 Female hby    sample[2000] 0.0000923
+#> 10  2024     9 Female hby    sample[2000] 0.0000955
 #> # ℹ 4,030 more rows
 ```
 
@@ -464,26 +464,24 @@ last positive rate at those ages is used instead.
 benchmarks <- nor |>
   filter(Year > 1990) |>
   model(mean = FMEAN(log(Mortality)), naive = FNAIVE(log(Mortality)))
-#> Warning: Values are zero or missing in the final year for ages 17. Using the
-#> last finite value as the starting point for these ages.
-#> Warning: Values are zero or missing in the final year for ages 9. Using the
-#> last finite value as the starting point for these ages.
+#> Warning: Values are zero or missing in the final year for ages 10, 13. Using
+#> the last finite value as the starting point for these ages.
 benchmarks |>
   forecast(h = 10)
 #> # A vital fable: 4,040 x 6 [1Y]
 #> # Key:           Age x (Sex, .model) [101 x 4]
 #>    Sex    .model  Year   Age        Mortality   .mean
 #>    <chr>  <chr>  <int> <int>           <dist>   <dbl>
-#>  1 Female mean    2025     0 t(N(-5.9, 0.13)) 0.00282
-#>  2 Female mean    2026     0 t(N(-5.9, 0.13)) 0.00282
-#>  3 Female mean    2027     0 t(N(-5.9, 0.13)) 0.00282
-#>  4 Female mean    2028     0 t(N(-5.9, 0.13)) 0.00282
-#>  5 Female mean    2029     0 t(N(-5.9, 0.13)) 0.00282
-#>  6 Female mean    2030     0 t(N(-5.9, 0.13)) 0.00282
-#>  7 Female mean    2031     0 t(N(-5.9, 0.13)) 0.00282
-#>  8 Female mean    2032     0 t(N(-5.9, 0.13)) 0.00282
-#>  9 Female mean    2033     0 t(N(-5.9, 0.13)) 0.00282
-#> 10 Female mean    2034     0 t(N(-5.9, 0.13)) 0.00282
+#>  1 Female mean    2024     0 t(N(-5.9, 0.13)) 0.00285
+#>  2 Female mean    2025     0 t(N(-5.9, 0.13)) 0.00285
+#>  3 Female mean    2026     0 t(N(-5.9, 0.13)) 0.00285
+#>  4 Female mean    2027     0 t(N(-5.9, 0.13)) 0.00285
+#>  5 Female mean    2028     0 t(N(-5.9, 0.13)) 0.00285
+#>  6 Female mean    2029     0 t(N(-5.9, 0.13)) 0.00285
+#>  7 Female mean    2030     0 t(N(-5.9, 0.13)) 0.00285
+#>  8 Female mean    2031     0 t(N(-5.9, 0.13)) 0.00285
+#>  9 Female mean    2032     0 t(N(-5.9, 0.13)) 0.00285
+#> 10 Female mean    2033     0 t(N(-5.9, 0.13)) 0.00285
 #> # ℹ 4,030 more rows
 ```
 
@@ -527,16 +525,16 @@ cbd |>
 #> # Key:           Age x (Sex, .model) [1 x 1]
 #>    Sex    .model  Year   Age   Mortality  .mean                         pi
 #>    <chr>  <chr>  <int> <int>      <dist>  <dbl>                     <hilo>
-#>  1 Female cbd     2025    80 sample[500] 0.0357 [0.03408867, 0.03747005]95
-#>  2 Female cbd     2026    80 sample[500] 0.0352 [0.03288361, 0.03770560]95
-#>  3 Female cbd     2027    80 sample[500] 0.0348 [0.03195457, 0.03756781]95
-#>  4 Female cbd     2028    80 sample[500] 0.0343 [0.03115913, 0.03746169]95
-#>  5 Female cbd     2029    80 sample[500] 0.0338 [0.02997436, 0.03761811]95
-#>  6 Female cbd     2030    80 sample[500] 0.0333 [0.02928113, 0.03761977]95
-#>  7 Female cbd     2031    80 sample[500] 0.0329 [0.02843036, 0.03763687]95
-#>  8 Female cbd     2032    80 sample[500] 0.0324 [0.02776402, 0.03777226]95
-#>  9 Female cbd     2033    80 sample[500] 0.0320 [0.02704708, 0.03758400]95
-#> 10 Female cbd     2034    80 sample[500] 0.0315 [0.02671539, 0.03713175]95
+#>  1 Female cbd     2024    80 sample[500] 0.0367 [0.03503988, 0.03842375]95
+#>  2 Female cbd     2025    80 sample[500] 0.0362 [0.03382494, 0.03866225]95
+#>  3 Female cbd     2026    80 sample[500] 0.0357 [0.03289851, 0.03854067]95
+#>  4 Female cbd     2027    80 sample[500] 0.0352 [0.03203992, 0.03848268]95
+#>  5 Female cbd     2028    80 sample[500] 0.0347 [0.03090754, 0.03853392]95
+#>  6 Female cbd     2029    80 sample[500] 0.0342 [0.03020974, 0.03853143]95
+#>  7 Female cbd     2030    80 sample[500] 0.0338 [0.02935744, 0.03847232]95
+#>  8 Female cbd     2031    80 sample[500] 0.0333 [0.02867820, 0.03852769]95
+#>  9 Female cbd     2032    80 sample[500] 0.0328 [0.02787233, 0.03830655]95
+#> 10 Female cbd     2033    80 sample[500] 0.0324 [0.02756522, 0.03784387]95
 ```
 
 ## References

@@ -39,7 +39,7 @@ Rob J Hyndman
 # Compute Norwegian total fertility rates over time
 norway_fertility |>
   total_fertility_rate()
-#> # A vital: 58 x 2 [1Y]
+#> # A vital: 56 x 2 [1Y]
 #>     Year   tfr
 #>    <int> <dbl>
 #>  1  1967  2.78
@@ -52,5 +52,5 @@ norway_fertility |>
 #>  8  1974  2.13
 #>  9  1975  1.98
 #> 10  1976  1.86
-#> # ℹ 48 more rows
+#> # ℹ 46 more rows
 ```

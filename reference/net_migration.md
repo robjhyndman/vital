@@ -5,7 +5,7 @@ Calculate net migration from a vital object
 ## Usage
 
 ``` r
-net_migration(deaths, births, population = NULL)
+net_migration(deaths, births)
 ```
 
 ## Arguments
@@ -18,17 +18,9 @@ net_migration(deaths, births, population = NULL)
 - births:
 
   A vital object containing at least a time index and number of births
-  per time period. It is assumed that the same keys other than age are
-  present in both objects.
-
-- population:
-
-  Character string giving the name of the variable in `deaths`
-  containing the population at 1 January. If `NULL`, the variable named
-  `Population` is used if there is one, and otherwise the population
-  variable of `deaths` (see
-  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)).
-  Mid-year exposures should not be used.
+  per time period. It is assumed that the population variable is the
+  same as in the deaths object, and that the same keys other than age
+  are present in both objects.
 
 ## Value
 
@@ -52,7 +44,7 @@ functional data models for mortality, fertility and migration.
 
 ``` r
 net_migration(norway_mortality, norway_births)
-#> # A vital: 41,292 x 6 [1Y]
+#> # A vital: 40,959 x 6 [1Y]
 #> # Key:     Age x Sex [111 x 3]
 #>     Year   Age Sex    Population Deaths NetMigration
 #>    <int> <int> <chr>       <dbl>  <dbl>        <dbl>
@@ -66,7 +58,7 @@ net_migration(norway_mortality, norway_births)
 #>  8  1900     7 Female      24314  102.          4.64
 #>  9  1900     8 Female      24979   91.7        -5.27
 #> 10  1900     9 Female      24428   92.9       -11.1 
-#> # ℹ 41,282 more rows
+#> # ℹ 40,949 more rows
 if (FALSE) { # \dontrun{
 # Files downloaded from the [Human Mortality Database](https://mortality.org)
 deaths <- read_hmd_files(c("Population.txt", "Mx_1x1.txt"))

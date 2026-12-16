@@ -25,6 +25,6 @@ A character vector of the names of the vital variables.
 
 ``` r
 vital_vars(norway_mortality)
-#>         age         sex      deaths  population 
-#>       "Age"       "Sex"    "Deaths" "Exposures" 
+#>          age          sex       deaths   population 
+#>        "Age"        "Sex"     "Deaths" "Population" 
 ```

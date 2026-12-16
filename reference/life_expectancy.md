@@ -56,7 +56,7 @@ Rob J Hyndman
 norway_mortality |>
   dplyr::filter(Sex == "Female") |>
   life_expectancy()
-#> # A vital: 125 x 4 [1Y]
+#> # A vital: 124 x 4 [1Y]
 #> # Key:     Age x Sex [1 x 1]
 #>     Year   Age Sex       ex
 #>    <int> <int> <chr>  <dbl>
@@ -70,5 +70,5 @@ norway_mortality |>
 #>  8  1907     0 Female  57.9
 #>  9  1908     0 Female  57.6
 #> 10  1909     0 Female  58.9
-#> # ℹ 115 more rows
+#> # ℹ 114 more rows
 ```

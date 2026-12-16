@@ -15,7 +15,7 @@ The simulation follows demography::pop.sim(), as described in Hyndman and Booth 
 
     <a class="navbar-brand me-2" href="../index.html">vital</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,7 +42,7 @@ The simulation follows demography::pop.sim(), as described in Hyndman and Booth 
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Future population simulation</h1>
-      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/main/R/popsim.R" class="external-link"><code>R/popsim.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/v2.1.1/R/popsim.R" class="external-link"><code>R/popsim.R</code></a></small>
       <div class="d-none name"><code>generate_population.Rd</code></div>
     </div>
 
@@ -63,8 +63,7 @@ The simulation follows <code><a href="https://pkg.robjhyndman.com/demography/ref
 <span>  migration_model <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  h <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  n_reps <span class="op">=</span> <span class="fl">1000</span>,</span>
-<span>  female <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  population <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  female <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -106,12 +105,6 @@ variable of the <code>starting_population</code>. This is needed when computing 
 from the fertility rates. If missing, the function will try to identify the
 most likely value automatically.</p></dd>
 
-
-<dt id="arg-population">population<a class="anchor" aria-label="anchor" href="#arg-population"></a></dt>
-<dd><p>Character string giving the name of the variable in <code>starting_population</code>
-containing the population at 1 January. If <code>NULL</code>, the variable named <code>Population</code> is used if
-there is one, and otherwise the population variable of <code>starting_population</code> (see <code><a href="vital_vars.html">vital_vars()</a></code>).</p></dd>
-
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -152,16 +145,16 @@ models for mortality, fertility and migration. <em>International Journal of Fore
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># Key:     Age x (Sex, .rep) [101 x 10]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Year   Age Sex    .rep  Population</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>  <span style="text-decoration: underline;">2</span>025     0 Female 1          <span style="text-decoration: underline;">29</span>280</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>  <span style="text-decoration: underline;">2</span>025     1 Female 1          <span style="text-decoration: underline;">26</span>094</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>  <span style="text-decoration: underline;">2</span>025     2 Female 1          <span style="text-decoration: underline;">25</span>997</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>  <span style="text-decoration: underline;">2</span>025     3 Female 1          <span style="text-decoration: underline;">28</span>477</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>  <span style="text-decoration: underline;">2</span>025     4 Female 1          <span style="text-decoration: underline;">27</span>373</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>  <span style="text-decoration: underline;">2</span>025     5 Female 1          <span style="text-decoration: underline;">27</span>669</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>  <span style="text-decoration: underline;">2</span>025     6 Female 1          <span style="text-decoration: underline;">28</span>125</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>  <span style="text-decoration: underline;">2</span>025     7 Female 1          <span style="text-decoration: underline;">28</span>977</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>  <span style="text-decoration: underline;">2</span>025     8 Female 1          <span style="text-decoration: underline;">30</span>133</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>  <span style="text-decoration: underline;">2</span>025     9 Female 1          <span style="text-decoration: underline;">30</span>611</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>  <span style="text-decoration: underline;">2</span>024     0 Female 1          <span style="text-decoration: underline;">28</span>791</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>  <span style="text-decoration: underline;">2</span>024     1 Female 1          <span style="text-decoration: underline;">25</span>636</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>  <span style="text-decoration: underline;">2</span>024     2 Female 1          <span style="text-decoration: underline;">28</span>528</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>  <span style="text-decoration: underline;">2</span>024     3 Female 1          <span style="text-decoration: underline;">26</span>908</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>  <span style="text-decoration: underline;">2</span>024     4 Female 1          <span style="text-decoration: underline;">27</span>810</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>  <span style="text-decoration: underline;">2</span>024     5 Female 1          <span style="text-decoration: underline;">27</span>863</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>  <span style="text-decoration: underline;">2</span>024     6 Female 1          <span style="text-decoration: underline;">28</span>828</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>  <span style="text-decoration: underline;">2</span>024     7 Female 1          <span style="text-decoration: underline;">29</span>870</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>  <span style="text-decoration: underline;">2</span>024     8 Female 1          <span style="text-decoration: underline;">30</span>189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>  <span style="text-decoration: underline;">2</span>024     9 Female 1          <span style="text-decoration: underline;">30</span>424</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 3,020 more rows</span></span>
 </code></pre></div>
     </div>

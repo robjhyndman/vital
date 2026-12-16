@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">vital</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,27 +34,9 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/robjhyndman/vital/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/robjhyndman/vital/blob/v2.1.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="vital-development-version">vital (development version)<a class="anchor" aria-label="anchor" href="#vital-development-version"></a></h2>
-<ul><li>
-<code>norway_mortality</code>, <code>norway_births</code> and <code>norway_fertility</code> now include data up to 2024, using the latest releases from the HMD and HFD</li>
-<li>
-<code>norway_mortality</code> and <code>norway_fertility</code> now include <code>Exposures</code>, which is the population variable of each. <code>Population</code> in <code>norway_mortality</code> is still the population on 1 January.</li>
-<li>
-<code><a href="../reference/net_migration.html">net_migration()</a></code> and <code><a href="../reference/generate_population.html">generate_population()</a></code> have a new <code>population</code> argument to specify the variable containing the population on 1 January. By default, they use the variable named <code>Population</code> if there is one, rather than exposures.</li>
-<li>
-<code><a href="../reference/smooth_vital.html">smooth_mortality()</a></code> now maximises a Poisson likelihood when the data include population, so ages with no deaths are kept in the fit and smoothed rates of small populations are no longer biased upwards</li>
-<li>
-<code><a href="../reference/smooth_vital.html">smooth_fertility()</a></code> also maximises a Poisson likelihood when the data include population, so ages with no births are kept in the fit and smoothed rates reproduce the observed number of births</li>
-<li>
-<code><a href="../reference/LC.html">LC()</a></code> gives a single warning naming any years in which no k_t reproduces the observed deaths or life expectancy, and <code><a href="https://fabletools.tidyverts.org/reference/report.html" class="external-link">report()</a></code> lists them. Such years no longer affect the adjustment of later years.</li>
-<li>
-<code><a href="../reference/life_table.html">life_table()</a></code> and <code><a href="../reference/life_expectancy.html">life_expectancy()</a></code> now work when the mortality rate at age 0 is missing</li>
-<li>Updated a test for compatibility with the next release of demography</li>
-</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.1" id="vital-211">vital 2.1.1<a class="anchor" aria-label="anchor" href="#vital-211"></a></h2><p class="text-muted">CRAN release: 2026-11-04</p>
 <ul><li>Bug fix in tests that fail on MKL</li>

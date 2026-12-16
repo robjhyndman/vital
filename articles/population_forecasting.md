@@ -60,10 +60,11 @@ functional data models for fertility, mortality and migration. The
 models for mortality and migration use coherent components, so that the
 rates for males and females do not diverge over time.
 
-The following example uses Norwegian mortality and fertility data up to
-2024, and produces simulated populations for the ten future years.
-Different models are used for each component to demonstrate the
-flexibility of the package, but other models can be used as well.
+The following example uses Norwegian mortality data up to 2023 and
+fertility data up to 2022, and produces simulated populations for the
+ten future years. Different models are used for each component to
+demonstrate the flexibility of the package, but other models can be used
+as well.
 
 ## Mortality model
 
@@ -91,7 +92,7 @@ rates.](population_forecasting_files/figure-html/mortality-1.png)
 ## Fertility model
 
 For fertility, we use a functional mean model with a square root
-transformation, applied to the last 14 years of data. The plotted model
+transformation, applied to the last 12 years of data. The plotted model
 shows the fitted values on the square root scale.
 
 ``` r
@@ -188,26 +189,26 @@ future |>
 #> # Key:     Sex [2]
 #>    Sex     Year mean_age
 #>    <chr>  <int>    <dbl>
-#>  1 Female  2025     42.2
-#>  2 Female  2026     42.3
-#>  3 Female  2027     42.4
-#>  4 Female  2028     42.5
-#>  5 Female  2029     42.6
-#>  6 Female  2030     42.7
-#>  7 Female  2031     42.8
-#>  8 Female  2032     42.9
-#>  9 Female  2033     43.0
-#> 10 Female  2034     43.1
-#> 11 Male    2025     40.8
-#> 12 Male    2026     41.0
-#> 13 Male    2027     41.1
-#> 14 Male    2028     41.3
-#> 15 Male    2029     41.4
-#> 16 Male    2030     41.5
-#> 17 Male    2031     41.6
-#> 18 Male    2032     41.8
-#> 19 Male    2033     41.9
-#> 20 Male    2034     42.0
+#>  1 Female  2024     41.9
+#>  2 Female  2025     42.0
+#>  3 Female  2026     42.1
+#>  4 Female  2027     42.2
+#>  5 Female  2028     42.3
+#>  6 Female  2029     42.4
+#>  7 Female  2030     42.5
+#>  8 Female  2031     42.6
+#>  9 Female  2032     42.7
+#> 10 Female  2033     42.8
+#> 11 Male    2024     40.6
+#> 12 Male    2025     40.8
+#> 13 Male    2026     40.9
+#> 14 Male    2027     41.0
+#> 15 Male    2028     41.2
+#> 16 Male    2029     41.3
+#> 17 Male    2030     41.4
+#> 18 Male    2031     41.5
+#> 19 Male    2032     41.6
+#> 20 Male    2033     41.7
 ```
 
 We can also plot population pyramids with prediction intervals. For
