@@ -1,3 +1,7 @@
+# vital (development version)
+
+- Updated a test for compatibility with the next release of demography
+
 # vital 2.1.1
 
 - Bug fix in tests that fail on MKL
