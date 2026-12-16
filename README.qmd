@@ -1,5 +1,6 @@
 ---
 format: gfm
+default-image-extension: ""
 ---
 
 <!-- README.md is generated from README.qmd. Please edit that file -->
@@ -38,6 +39,8 @@ ggplot2::theme_set(
 <!-- badges: end -->
 
 The goal of vital is to allow analysis of demographic data using tidy tools.
+It provides a `vital` class for mortality, fertility, births, deaths and population data, along with life tables, smoothing, mortality models (Lee-Carter, functional data and age-period-cohort models), and stochastic population forecasting.
+It works with the [tidyverse](https://tidyverse.org), [tsibble](https://tsibble.tidyverts.org) and [fable](https://fable.tidyverts.org).
 
 ## Installation
 
@@ -55,124 +58,38 @@ You can install the **development** version from
 pak::pak("robjhyndman/vital")
 ```
 
-## Examples
-
-First load the necessary packages.
-
-```{r packages, message=FALSE}
-library(vital)
-library(tsibble)
-library(dplyr)
-library(ggplot2)
-```
-
-### vital objects
-
-The basic data object is a `vital`, which is time-indexed tibble that contains vital statistics such as births, deaths, population counts, and mortality and fertility rates.
-
-Here is an example of a `vital` object containing mortality data for Norway, with the upper ages collapsed into a final age group of 100+.
-
-```{r example}
-norway_mortality <- norway_mortality |>
-  collapse_ages(max_age = 100)
-norway_mortality
-```
-
-We can use functions to see which variables are index, key or vital:
-
-```{r vars}
-index_var(norway_mortality)
-key_vars(norway_mortality)
-vital_vars(norway_mortality)
-```
-
-### Plots
+## Example
 
 ```{r}
 #| label: autoplot
+#| message: false
 #| warning: false
-norway_mortality |>
-  filter(Sex != "Total", Year < 1980, Age < 90) |>
-  autoplot(Mortality) + scale_y_log10()
-```
+library(vital)
+library(dplyr)
+library(ggplot2)
 
-### Life tables and life expectancy
-
-```{r}
-#| label: lifetable
-# Life table for Norwegian males in 2000
-norway_mortality |>
-  filter(Sex == "Male", Year == 2000) |>
-  life_table()
-```
-
-```{r e0}
-# Life expectancy
-norway_mortality |>
+nor <- norway_mortality |>
   filter(Sex != "Total") |>
-  life_expectancy() |>
-  ggplot(aes(x = Year, y = ex, color = Sex)) +
-  geom_line()
-```
-
-### Smoothing
-
-Several smoothing functions are provided: `smooth_spline()`, `smooth_mortality()`, `smooth_fertility()`, and `smooth_loess()`, each smoothing across the age variable for each year. The `smooth_mortality_law()` function fits a parametric mortality law instead.
-
-```{r smoothing}
-# Smoothed data
-norway_mortality |>
-  filter(Sex != "Total", Year == 1967) |>
-  smooth_mortality(Mortality) |>
+  collapse_ages(max_age = 100)
+nor
+nor |>
   autoplot(Mortality) +
-  geom_line(aes(y = .smooth), col = "#0072B2") +
-  ylab("Mortality rate") +
   scale_y_log10()
 ```
 
-### Mortality models
-
-Several mortality models are available including variations on Lee-Carter models (Lee & Carter, JASA, 1992), functional data models (Hyndman & Ullah, CSDA, 2007), generalized age-period-cohort models from the StMoMo package (`LC2()`, `CBD()`, `APC()`, `RH()`, `M7()`, `PLAT()` and `GAPC()`), and the benchmark models `FMEAN()` and `FNAIVE()`.
+Fit two models to each sex, and forecast 20 years ahead:
 
 ```{r}
-#| label: lc
-#| message: false
-fit <- norway_mortality |>
-  filter(Sex != "Total") |>
+#| label: forecast
+nor |>
   model(
     lee_carter = LC(log(Mortality)),
     fdm = FDM(log(Mortality))
-  )
-fit
+  ) |>
+  forecast(h = 20)
 ```
 
-Models are fitted for all combinations of key variables excluding age.
+## Learn more
 
-```{r lc2}
-fit |>
-  select(lee_carter) |>
-  filter(Sex == "Female") |>
-  report()
-```
-
-
-```{r lc3}
-fit |>
-  select(lee_carter) |>
-  autoplot()
-```
-
-```{r}
-fit |>
-  select(lee_carter) |>
-  age_components()
-fit |>
-  select(lee_carter) |>
-  time_components()
-```
-
-```{r lc5}
-fit |> forecast(h = 20)
-```
-
-The forecasts are returned as a distribution column (here transformed normal because of the log transformation used in the model). The `.mean` column gives the point forecasts equal to the mean of the distribution column.
+- [Introduction to the vital package](https://pkg.robjhyndman.com/vital/articles/vital.html)
+- [Stochastic population forecasting](https://pkg.robjhyndman.com/vital/articles/population_forecasting.html)
