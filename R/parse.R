@@ -251,13 +251,21 @@ parse_model_lhs <- function(model) {
     result
   })
 
+  # Values of any other variables used in a transformation (e.g. lambda in
+  # box_cox(y, lambda)), which may be local to the function calling model()
+  transform_constants <- function(x, response) {
+    vars <- setdiff(all.vars(x), c(response, names(model$data)))
+    vars <- vars[map_lgl(vars, exists, envir = model$specials)]
+    mget(vars, envir = model$specials, inherits = TRUE)
+  }
+
   # Produce transformation class functions for bt() usage
   make_transforms <- function(exprs, responses) {
     map2(exprs, responses, function(x, response) {
       new_function(
         args = set_names(list(missing_arg()), response),
         x,
-        env = model$env
+        env = new_environment(transform_constants(x, response), model$env)
       )
     })
   }
