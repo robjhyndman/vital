@@ -25,6 +25,13 @@ Functions for creating vital objects
   Read data from files downloaded from HMD and construct a `vital`
   object for use in other functions
 
+- [`read_ahmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
+  [`read_chmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
+  :
+
+  Read Australian or Canadian regional mortality data and construct a
+  `vital` object
+
 - [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
   :
 

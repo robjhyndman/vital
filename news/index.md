@@ -14,6 +14,13 @@
   [`read_hfd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hfd_files.md)
   have a new `country` argument, so files for several countries can be
   read at once ([\#64](https://github.com/robjhyndman/vital/issues/64))
+- New functions
+  [`read_ahmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
+  and
+  [`read_chmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
+  read data for Australian states and Canadian provinces from the
+  Australian and Canadian Human Mortality Databases
+  ([\#42](https://github.com/robjhyndman/vital/issues/42))
 - [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
   now accepts country names as well as codes
 - [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)

@@ -1,8 +1,8 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://pkg.robjhyndman.com/vital/404.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/articles/index.html</loc></url>
-<url><loc>https://pkg.robjhyndman.com/vital/articles/intro.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/articles/population_forecasting.html</loc></url>
+<url><loc>https://pkg.robjhyndman.com/vital/articles/vital.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/authors.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/index.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/news/index.html</loc></url>
@@ -30,6 +30,7 @@
 <url><loc>https://pkg.robjhyndman.com/vital/reference/model.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/reference/net_migration.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/reference/norway_births.html</loc></url>
+<url><loc>https://pkg.robjhyndman.com/vital/reference/read_ahmd.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/reference/read_hfd.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/reference/read_hfd_files.html</loc></url>
 <url><loc>https://pkg.robjhyndman.com/vital/reference/read_hmd.html</loc></url>
