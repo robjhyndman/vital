@@ -189,13 +189,14 @@ generate.LC <- function(
   h <- length(unique(new_data[[index_var(new_data)]]))
   fc <- x$model$fit_kt |>
     generate(h = h, bootstrap = bootstrap, times = times)
-  new_data <- new_data |>
+  # Joins are much faster with tibbles than with vitals
+  new_data <- as_tibble(new_data) |>
     left_join(x$model$by_x, by = agevar) |>
     left_join(fc, by = c(indexvar, ".rep")) |>
     left_join(x$model$jump, by = agevar) |>
     mutate(fitted = ax + bx * .sim + .jump)
 
-  transmute(new_data, .sim = fitted)
+  mutate(new_data, .sim = fitted)
 }
 
 #' @export

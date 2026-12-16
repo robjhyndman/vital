@@ -168,7 +168,9 @@ generate.FMEAN <- function(
   ...
 ) {
   agevar <- age_var(new_data)
-  new_data <- new_data |>
+  indexvar <- index_var(new_data)
+  # Joins are much faster with tibbles than with vitals
+  new_data <- as_tibble(new_data) |>
     dplyr::left_join(x$model, by = agevar)
   if (times != length(unique(new_data$.rep))) {
     stop("`times` must equal the number of replicates (`.rep`) in `new_data`")
@@ -178,7 +180,6 @@ generate.FMEAN <- function(
     if (bootstrap) {
       # One residual year for each future time and replicate, applied to all
       # ages, to keep the correlation between ages
-      indexvar <- index_var(new_data)
       draw <- paste(new_data[[indexvar]], new_data$.rep)
       draws <- unique(draw)
       ages <- x$model[[agevar]]
@@ -198,7 +199,7 @@ generate.FMEAN <- function(
     }
   }
 
-  transmute(new_data, .sim = mean + .innov)
+  mutate(new_data, .sim = mean + .innov)
 }
 
 #' @export

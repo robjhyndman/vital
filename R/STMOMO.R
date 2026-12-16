@@ -563,7 +563,8 @@ generate.GAPC <- function(
     )
   df <- df[, c(".rep", "year", "age", ".sim")]
   colnames(df)[2:3] <- c(indexvar, agevar)
-  left_join(new_data, df, by = c(".rep", indexvar, agevar))
+  # Joins are much faster with tibbles than with vitals
+  left_join(as_tibble(new_data), df, by = c(".rep", indexvar, agevar))
 }
 
 #' @export

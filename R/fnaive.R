@@ -173,7 +173,8 @@ generate.FNAIVE <- function(
     new_data[[indexvar]],
     sort(unique(new_data[[indexvar]]))
   )
-  new_data |>
+  # Joins are much faster with tibbles than with vitals
+  as_tibble(new_data) |>
     left_join(out, by = c("horizon", agevar, ".rep")) |>
     select(-horizon)
 }
