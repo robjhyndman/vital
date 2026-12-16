@@ -93,6 +93,8 @@ autoplot(fit_fertility)
 
 For net migration, we use a coherent functional data model. Because net migration values can be positive or negative, we can't take products and ratios. Instead, we need to compute the means and corresponding differences using the `make_sd()` function.
 
+The population on 1 January must be the population variable of the mortality object, as it is for `norway_mortality`. Otherwise, set it using `as_vital(.population = )`. Exposures should not be used here.
+
 ```{r migration, fig.cap="", fig.alt="First two components of the functional data model for net migration."}
 netmig <- net_migration(
   norway_mortality |> filter(Sex != "Total"),

@@ -38,7 +38,7 @@ library(ggplot2)
 
 ## vital objects
 
-The basic data object is a `vital`, which is a time-indexed tibble that contains vital statistics such as births, deaths, population counts, and mortality and fertility rates.
+The basic data object is a `vital`, which is a time-indexed tibble that contains vital statistics such as births, deaths, population counts, exposures, and mortality and fertility rates.
 
 We will use Norwegian data in the following examples. First, let's remove the "Total" Sex category and collapse the upper ages into a final age group of 100+.
 
@@ -59,6 +59,8 @@ index_var(nor)
 key_vars(nor)
 vital_vars(nor)
 ```
+
+The population variable contains the population on 1 January, and is used by `net_migration()` and `generate_population()`. The exposure variable contains the exposure to risk (often approximated by the mid-year population), and is used when computing rates, smoothing, and fitting some models. If there is no exposure variable, the population is used instead. When creating a vital object using `vital()` or `as_vital()`, these are specified using the `.population` and `.exposure` arguments.
 
 ## Plots
 
