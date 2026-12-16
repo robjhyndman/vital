@@ -65,30 +65,9 @@ generate_population <- function(
   if (!inherits(starting_population, "vital")) {
     stop("starting_population must be a vital object")
   }
-  if (!is.null(mortality_model)) {
-    if (!inherits(mortality_model, "mdl_vtl_df")) {
-      stop("mortality_model must be a mable object")
-    }
-    if (length(mable_vars(mortality_model)) > 1) {
-      stop("mortality_model must contain only one model")
-    }
-  }
-  if (!is.null(fertility_model)) {
-    if (!inherits(fertility_model, "mdl_vtl_df")) {
-      stop("fertility_model must be a mable object")
-    }
-    if (length(mable_vars(fertility_model)) > 1) {
-      stop("fertility_model must contain only one model")
-    }
-  }
-  if (!is.null(migration_model)) {
-    if (!inherits(migration_model, "mdl_vtl_df")) {
-      stop("migration_model must be a mable object")
-    }
-    if (length(mable_vars(migration_model)) > 1) {
-      stop("migration_model must contain only one model")
-    }
-  }
+  check_component_model(mortality_model, "mortality_model")
+  check_component_model(fertility_model, "fertility_model")
+  check_component_model(migration_model, "migration_model")
   if (!is.numeric(h) || h <= 0) {
     stop("h must be a positive numeric value")
   }
@@ -102,6 +81,9 @@ generate_population <- function(
   ages <- sort(unique(starting_population[[vvars$age]]))
   if (length(ages) < 3 || any(diff(ages) != 1)) {
     stop("starting_population must have at least three consecutive single-year ages")
+  }
+  if (is.null(vvars$sex)) {
+    stop("starting_population must have a sex variable. Use as_vital(.sex = ) to identify it.")
   }
   sexes <- unique(starting_population[[vvars$sex]])
   if (length(sexes) != 2) {
@@ -126,12 +108,28 @@ generate_population <- function(
   pop <- starting_population[
     starting_population[[indexvar]] == max(starting_population[[indexvar]]),
   ]
+  if (anyDuplicated(as_tibble(pop)[c(vvars$age, vvars$sex)])) {
+    stop("starting_population must contain only one population for each age and sex")
+  }
   pop[[indexvar]] <- pop[[indexvar]] + 1
   pop$Prev_Pop <- round(pop[[vvars$population]])
   pop <- pop[, c(indexvar, vvars$age, vvars$sex, "Prev_Pop")]
   # Years to simulate
   first_year <- max(pop[[indexvar]])
   last_year <- first_year + h - 1
+
+  # Zero rates or counts, used when there is no model for a component
+  zero_simulations <- function(var, sexes) {
+    out <- tidyr::expand_grid(
+      first_year + seq(h) - 1,
+      ages,
+      sexes,
+      as.character(seq(n_reps)),
+      0,
+      .name_repair = "minimal"
+    )
+    stats::setNames(out, c(indexvar, vvars$age, vvars$sex, ".rep", var))
+  }
 
   # Simulate from mortality model
   if (!is.null(mortality_model)) {
@@ -152,20 +150,7 @@ generate_population <- function(
     check_simulations(future_mortality, "mx", pop, vvars, "mortality")
   } else {
     # 0 deaths
-    future_mortality <- tidyr::expand_grid(
-      year = first_year + seq(h) - 1,
-      age = unique(pop[[vvars$age]]),
-      sex = unique(pop[[vvars$sex]]),
-      .rep = as.character(seq(n_reps))
-    )
-    future_mortality$mx <- 0
-    colnames(future_mortality) <- c(
-      indexvar,
-      vvars$age,
-      vvars$sex,
-      ".rep",
-      "mx"
-    )
+    future_mortality <- zero_simulations("mx", sexes)
   }
   # Simulate from fertility model
   if (!is.null(fertility_model)) {
@@ -179,20 +164,7 @@ generate_population <- function(
     future_fertility <- future_fertility |> dplyr::select(-.sim, -.model)
   } else {
     # 0 births
-    future_fertility <- tidyr::expand_grid(
-      year = first_year + seq(h) - 1,
-      age = unique(pop[[vvars$age]]),
-      sex = female,
-      .rep = as.character(seq(n_reps))
-    )
-    future_fertility$fx <- 0
-    colnames(future_fertility) <- c(
-      indexvar,
-      vvars$age,
-      vvars$sex,
-      ".rep",
-      "fx"
-    )
+    future_fertility <- zero_simulations("fx", female)
   }
   # Simulate from migration model
   if (!is.null(migration_model)) {
@@ -213,20 +185,7 @@ generate_population <- function(
     check_simulations(future_migration, "Nx", pop, vvars, "migration")
   } else {
     # 0 net migrants
-    future_migration <- tidyr::expand_grid(
-      year = first_year + seq(h) - 1,
-      age = unique(pop[[vvars$age]]),
-      sex = unique(pop[[vvars$sex]]),
-      .rep = as.character(seq(n_reps))
-    )
-    future_migration$Nx <- 0
-    colnames(future_migration) <- c(
-      indexvar,
-      vvars$age,
-      vvars$sex,
-      ".rep",
-      "Nx"
-    )
+    future_migration <- zero_simulations("Nx", sexes)
   }
   # Combine into one tibble
   future <- tibble::as_tibble(pop) |>
@@ -370,6 +329,19 @@ generate_population <- function(
       .age = vvars$age,
       .population = vvars$population
     )
+}
+
+# Models for each component are optional, but must be mables with a single model
+check_component_model <- function(model, name) {
+  if (is.null(model)) {
+    return(invisible())
+  }
+  if (!inherits(model, "mdl_vtl_df")) {
+    stop(name, " must be a mable object", call. = FALSE)
+  }
+  if (length(mable_vars(model)) > 1) {
+    stop(name, " must contain only one model", call. = FALSE)
+  }
 }
 
 # Survivorship ratios rx of single-year life tables, as computed by lt(), for

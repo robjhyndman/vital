@@ -357,3 +357,25 @@ test_that("generate_population starts from the population at 1 January", {
     "No population variable found"
   )
 })
+
+test_that("generate_population() checks the starting population", {
+  pop <- norway_mortality |> dplyr::filter(Year == 2020, Sex != "Total")
+  nosex <- as_vital(
+    tsibble::as_tsibble(pop),
+    .age = "Age",
+    .population = "Population"
+  )
+  expect_error(generate_population(nosex, h = 1, n_reps = 1), "sex variable")
+  two <- dplyr::bind_rows(
+    dplyr::mutate(tibble::as_tibble(pop), Country = "A"),
+    dplyr::mutate(tibble::as_tibble(pop), Country = "B")
+  ) |>
+    as_vital(
+      index = Year,
+      key = c(Age, Sex, Country),
+      .age = "Age",
+      .sex = "Sex",
+      .population = "Population"
+    )
+  expect_error(generate_population(two, h = 1, n_reps = 1), "only one population")
+})
