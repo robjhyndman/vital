@@ -115,10 +115,8 @@ GAPC <- function(
   zeroCohorts = NULL,
   ...
 ) {
-  stmomo_model <- new_model_class("stmomo", train = train_stmomo)
-  new_model_definition(
-    stmomo_model,
-    !!enquo(formula),
+  gapc_definition(
+    enquo(formula),
     use_weights = use_weights,
     clip = clip,
     zeroCohorts = zeroCohorts,
@@ -154,10 +152,8 @@ LC2 <- function(
     kt[1, ] <- kt[1, ] * c2
     list(ax = ax, bx = bx, kt = kt, b0x = b0x, gc = gc)
   }
-  stmomo_model <- new_model_class("stmomo", train = train_stmomo)
-  new_model_definition(
-    stmomo_model,
-    !!enquo(formula),
+  gapc_definition(
+    enquo(formula),
     use_weights = use_weights,
     clip = clip,
     zeroCohorts = zeroCohorts,
@@ -181,10 +177,8 @@ CBD <- function(
 ) {
   # Based on StMoMo::cbd
   link <- match.arg(link)
-  stmomo_model <- new_model_class("stmomo", train = train_stmomo)
-  new_model_definition(
-    stmomo_model,
-    !!enquo(formula),
+  gapc_definition(
+    enquo(formula),
     use_weights = use_weights,
     clip = clip,
     zeroCohorts = zeroCohorts,
@@ -248,10 +242,8 @@ RH <- function(
     )
   }
 
-  stmomo_model <- new_model_class("stmomo", train = train_stmomo)
-  new_model_definition(
-    stmomo_model,
-    !!enquo(formula),
+  gapc_definition(
+    enquo(formula),
     use_weights = use_weights,
     clip = clip,
     zeroCohorts = zeroCohorts,
@@ -291,10 +283,8 @@ APC <- function(
     ax <- ax + c1
     list(ax = ax, bx = bx, kt = kt, b0x = b0x, gc = gc)
   }
-  stmomo_model <- new_model_class("stmomo", train = train_stmomo)
-  new_model_definition(
-    stmomo_model,
-    !!enquo(formula),
+  gapc_definition(
+    enquo(formula),
     use_weights = use_weights,
     clip = clip,
     zeroCohorts = zeroCohorts,
@@ -344,10 +334,8 @@ M7 <- function(
         ((t - xbar)^2 + s2)
     list(ax = ax, bx = bx, kt = kt, b0x = b0x, gc = gc)
   }
-  stmomo_model <- new_model_class("stmomo", train = train_stmomo)
-  new_model_definition(
-    stmomo_model,
-    !!enquo(formula),
+  gapc_definition(
+    enquo(formula),
     use_weights = use_weights,
     clip = clip,
     zeroCohorts = zeroCohorts,
@@ -390,10 +378,8 @@ PLAT <- function(
     kt[2, ] <- kt[2, ] - ci[2]
     list(ax = ax, bx = bx, kt = kt, b0x = b0x, gc = gc)
   }
-  stmomo_model <- new_model_class("stmomo", train = train_stmomo)
-  new_model_definition(
-    stmomo_model,
-    !!enquo(formula),
+  gapc_definition(
+    enquo(formula),
     use_weights = use_weights,
     clip = clip,
     zeroCohorts = zeroCohorts,
@@ -403,6 +389,17 @@ PLAT <- function(
     cohortAgeFun = "1",
     constFun = constPlat,
     ...
+  )
+}
+
+# Model definition for a formula captured with enquo(). By default, it is evaluated
+# where the user called the model function.
+gapc_definition <- function(formula, ..., .env = caller_env(2)) {
+  new_model_definition(
+    new_model_class("stmomo", train = train_stmomo),
+    !!formula,
+    ...,
+    .env = .env
   )
 }
 
