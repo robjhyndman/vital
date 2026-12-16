@@ -123,6 +123,9 @@ lt <- function(dt, sex, age, mortality, keep = age) {
     )
   }
 
+  # Interpolate missing rates
+  mx <- fill_mx(mx, dt[[age]])
+
   # Set a0
   if (startage == 0L) {
     a0 <- dplyr::case_when(
@@ -137,9 +140,6 @@ lt <- function(dt, sex, age, mortality, keep = age) {
   # Compute width of each age group
   nn <- NROW(dt)
   nx <- c(widths, Inf)
-
-  # Interpolate missing rates
-  mx <- fill_mx(mx, dt[[age]])
 
   # Set remaining ax values
   if (agegroup == 1L) {

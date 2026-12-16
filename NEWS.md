@@ -1,5 +1,6 @@
 # vital (development version)
 
+- `life_table()` and `life_expectancy()` now work when the mortality rate at age 0 is missing
 - Updated a test for compatibility with the next release of demography
 
 # vital 2.1.1

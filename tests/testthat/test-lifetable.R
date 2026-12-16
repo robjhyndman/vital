@@ -198,3 +198,11 @@ test_that("life_table rejects unsupported age groups", {
     as_vital(.age = NULL)
   expect_error(life_table(no_age), "No age variable found")
 })
+
+test_that("a missing infant mortality rate is interpolated", {
+  nf <- norway_mortality |> dplyr::filter(Sex == "Female", Year == 2000)
+  filled <- dplyr::mutate(nf, Mortality = replace(Mortality, Age == 0, Mortality[Age == 1]))
+  nf <- dplyr::mutate(nf, Mortality = replace(Mortality, Age == 0, NA))
+  expect_warning(ex <- life_expectancy(nf)$ex, "interpolated")
+  expect_equal(ex, life_expectancy(filled)$ex)
+})
