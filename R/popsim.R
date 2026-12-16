@@ -390,11 +390,7 @@ single_year_rx <- function(mx, age, group, sex) {
   # Average years lived in each age by those dying
   ax <- matrix(0.5, length(groups), nn)
   if (ages[1] == 0) {
-    ax[, 1] <- dplyr::case_when(
-      sex == "female" ~ 0.35 + (m[, 1] < 0.107) * (-0.297 + 2.8 * m[, 1]),
-      sex == "male" ~ 0.33 + (m[, 1] < 0.107) * (-0.285 + 2.684 * m[, 1]),
-      TRUE ~ 0.34 + (m[, 1] < 0.107) * (-0.291 + 2.742 * m[, 1])
-    )
+    ax[, 1] <- infant_ax(m[, 1], sex)
   }
   qx <- m / (1 + (1 - ax) * m)
   qx[qx > 1] <- 1

@@ -444,3 +444,14 @@ test_that("adjust_kt uses the unadjusted kt if nothing closer is found", {
   out <- adjust_kt(FUN, kt = 2, previous = NULL, target = 4, margin = 1)
   expect_identical(out, list(kt = 2, reldiff = -0.25))
 })
+
+test_that("LC(adjust = \"e0\") uses the sex-specific infant mortality formula", {
+  nor <- norway_mortality |> dplyr::filter(Year == 2000, Sex != "Total")
+  for (s in c("Female", "Male")) {
+    x <- dplyr::filter(nor, Sex == s)
+    expect_equal(
+      vital:::get.e0(x$Mortality, x$Age, s) |> suppressWarnings(),
+      life_expectancy(x)$ex |> suppressWarnings()
+    )
+  }
+})

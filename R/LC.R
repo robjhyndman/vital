@@ -482,12 +482,7 @@ estimate_e0 <- function(kt, ax, bx, agegroup, sex) {
 # agegroup is vector of ages
 # sex is a string
 get.e0 <- function(x, agegroup, sex) {
-  lt(
-    tibble::tibble(age = agegroup, sex = sex, mx = x),
-    "sex",
-    "age",
-    "mx"
-  )$ex[1]
+  lt_columns(x, agegroup, if (is.null(sex)) "none" else sex)$ex[1]
 }
 
 

@@ -94,13 +94,18 @@ life_table <- function(.data, mortality) {
 
 # keep contains the columns of dt to return alongside the life table
 lt <- function(dt, sex, age, mortality, keep = age) {
-  # Order by age
   dt <- dt[order(dt[[age]]), ]
 
-  # Grab information from tibble
-  mx <- dt[[mortality]]
-  sex <- tolower(sex[1])
-  ages <- sort(round(unique(dt[[age]])))
+  tibble::new_tibble(c(
+    lt_columns(dt[[mortality]], dt[[age]], sex[1]),
+    as.list(dt[keep])
+  ))
+}
+# Life table columns for one series, given its mortality rates in order of age.
+# Returns a list, which is much faster than a tibble when called repeatedly.
+lt_columns <- function(mx, age, sex) {
+  sex <- tolower(sex)
+  ages <- sort(round(unique(age)))
   startage <- ages[1]
   widths <- diff(ages)
   # Abridged ages are 0, 1, 5, 10, ...
@@ -125,21 +130,13 @@ lt <- function(dt, sex, age, mortality, keep = age) {
   }
 
   # Interpolate missing rates
-  mx <- fill_mx(mx, dt[[age]])
+  mx <- fill_mx(mx, age)
 
   # Set a0
-  if (startage == 0L) {
-    a0 <- dplyr::case_when(
-      sex == "female" ~ 0.35 + (mx[1] < 0.107) * (-0.297 + 2.8 * mx[1]),
-      sex == "male" ~ 0.33 + (mx[1] < 0.107) * (-0.285 + 2.684 * mx[1]),
-      TRUE ~ 0.34 + (mx[1] < 0.107) * (-0.291 + 2.742 * mx[1])
-    )
-  } else {
-    a0 <- 0.5
-  }
+  a0 <- if (startage == 0L) infant_ax(mx[1], sex) else 0.5
 
   # Compute width of each age group
-  nn <- NROW(dt)
+  nn <- length(mx)
   nx <- c(widths, Inf)
 
   # Set remaining ax values
@@ -200,8 +197,7 @@ lt <- function(dt, sex, age, mortality, keep = age) {
   } else {
     rx <- c(Lx[1] / lx[1])
   }
-  # Return the results in a tibble
-  result <- tibble::tibble(
+  list(
     mx = mx,
     qx = qx,
     lx = lx,
@@ -212,10 +208,21 @@ lt <- function(dt, sex, age, mortality, keep = age) {
     rx = rx,
     nx = nx,
     ax = ax
-  ) |>
-    dplyr::bind_cols(dt[keep])
+  )
+}
 
-  return(result)
+# Average years lived at age 0 by those dying, given their mortality rates and sexes
+infant_ax <- function(mx, sex) {
+  low <- mx < 0.107
+  ifelse(
+    sex %in% "female",
+    0.35 + low * (-0.297 + 2.8 * mx),
+    ifelse(
+      sex %in% "male",
+      0.33 + low * (-0.285 + 2.684 * mx),
+      0.34 + low * (-0.291 + 2.742 * mx)
+    )
+  )
 }
 
 # Fill missing mortality rates by linear interpolation of log rates between
