@@ -153,3 +153,14 @@ test_that("collapse_ages keeps the units of fertility rates", {
   expect_equal(per_1000$Fertility, 1000 * per_woman$Fertility)
   expect_equal(per_1000$Births, per_woman$Births)
 })
+
+test_that("collapse_ages() keeps groups that stop before max_age", {
+  nor <- norway_mortality |>
+    dplyr::filter(Year == 2000, Sex != "Total", !(Sex == "Male" & Age >= 90))
+  collapsed <- collapse_ages(nor, max_age = 100)
+  male <- function(x) dplyr::filter(x, Sex == "Male")
+  expect_equal(male(collapsed)$Deaths, male(nor)$Deaths)
+  expect_equal(male(collapsed)$Mortality, male(nor)$Mortality)
+  expect_equal(max(dplyr::filter(collapsed, Sex == "Female")$Age), 100)
+  expect_error(collapse_ages(norway_births), "No age variable")
+})

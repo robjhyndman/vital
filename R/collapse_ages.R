@@ -36,6 +36,9 @@ collapse_ages <- function(.data, max_age = 100) {
   keys <- tsibble::key_vars(.data)
   age <- attr_data$age
   if (!(max_age %in% .data[[age]])) {
+  if (is.null(age)) {
+    stop("No age variable found")
+  }
     stop("max_age must be one of the ages in .data")
   }
   keys_noage <- non_age_keys(.data)
@@ -117,6 +120,10 @@ fertility_units <- function(.data, fertility, exposure, births) {
 
 collapse_age_vector <- function(x, ages, max_age, truncate = FALSE) {
   if (is.numeric(x)) {
+  # Nothing to collapse if this group has no older ages
+  if (!any(ages >= max_age)) {
+    return(x)
+  }
     # Truncate age and rate variables, and sum others
     if (truncate) {
       out <- x[ages <= max_age]
