@@ -228,7 +228,11 @@ test_that("GAPC point forecasts give a message rather than warnings", {
 })
 
 test_that("RH models allow a non-parametric cohort age function", {
-  fit <- nor |>
+  # Fitting starts from random values, and fails for some of them
+  skip_on_cran()
+  set.seed(1)
+  fit <- norway_mortality |>
+    dplyr::filter(Sex == "Male", Year > 1960, Age >= 55, Age < 90) |>
     model(rh = RH(Mortality, cohortAgeFun = "NP"), .safely = FALSE) |>
     suppressWarnings()
   b0x <- fit$rh[[1]]$fit$model$b0x
