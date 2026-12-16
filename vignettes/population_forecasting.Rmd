@@ -137,7 +137,7 @@ future |>
   facet_grid(. ~ Sex)
 ```
 
-The simulated populations can be used to compute any quantities that can be derived from populations numbers by sex and age. For example, the mean age of the population for the next 10 years
+The simulated populations can be used to compute any quantities that can be derived from population numbers by sex and age. For example, the mean age of the population for the next 10 years is computed as follows.
 
 ```{r mean_age}
 future |>

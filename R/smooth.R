@@ -5,7 +5,7 @@
 #' information about the smoothed variable: usually `.smooth` containing the
 #' smoothed values, and `.smooth_se` containing the corresponding standard errors.
 #'
-#' `smooth_mortality()` use penalized regression splines applied to log mortality
+#' `smooth_mortality()` uses penalized regression splines applied to log mortality
 #' with a monotonicity constraint above age `b`. The methodology is based on Wood (1994).
 #' If `.data` has an exposure or population variable (see [vital_vars()]), the curves maximise the
 #' penalized Poisson likelihood of the deaths (rate times exposure), so ages with
@@ -76,7 +76,7 @@ smooth_spline_x <- function(data, var, age_spacing, age, popvar, k = -1) {
 ## Divides age into three sections: 0-a, a-b and b+
 ## Will interpolate first period (0-a)
 ## Will smooth second period (a-b)
-## For third period (b+) it uses montonically increasing smooths if monotonic TRUE
+## For third period (b+) it uses monotonically increasing smooths if monotonic TRUE
 
 #' @rdname smooth_vital
 #' @export
@@ -463,11 +463,11 @@ smooth_vital <- function(.data, .var, age_spacing, smooth_fn, ...) {
       ".data already contains a variable named '.smooth_se'. Please rename it or remove it before smoothing."
     )
   }
+  .data <- ungroup(.data)
   # Index variable
   index <- tsibble::index_var(.data)
   # Keys including age
   keys <- tsibble::key_vars(.data)
-  .data <- ungroup(.data)
   attrx <- vital_var_list(.data)
   age <- attrx$age
   if (is.null(age)) {

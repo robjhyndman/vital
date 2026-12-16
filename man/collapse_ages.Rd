@@ -2,8 +2,7 @@
 % Please edit documentation in R/collapse_ages.R
 \name{collapse_ages}
 \alias{collapse_ages}
-\title{Collapse upper ages into a single age group. Counts are summed while
-rates are recomputed where possible.}
+\title{Collapse upper ages into a single age group}
 \usage{
 collapse_ages(.data, max_age = 100)
 }
@@ -17,8 +16,7 @@ A vital object with the same variables as \code{.data}, but with the upper
 ages collapsed into a single age group.
 }
 \description{
-Collapse upper ages into a single age group. Counts are summed while
-rates are recomputed where possible.
+Counts are summed while rates are recomputed where possible.
 }
 \details{
 If the object includes deaths,

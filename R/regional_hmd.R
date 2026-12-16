@@ -3,7 +3,7 @@
 #' `read_ahmd()` reads data for Australian states and territories from the
 #' Australian Human Mortality Database (AHMD, <https://aushd.org>). `read_chmd()`
 #' reads data for Canadian provinces and territories from the Canadian Human Mortality
-#' Database (CHMD, <http://www.bdlc.umontreal.ca/chmd/>). Both databases use the
+#' Database (CHMD, <https://www.prdh.umontreal.ca/BDLC/chmd/>). Both databases use the
 #' same methodology and file format as the Human Mortality Database (HMD), and
 #' neither requires a login. The results are like those from [read_hmd()], except that
 #' the key variable is `Region` rather than `Country`.

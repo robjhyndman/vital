@@ -244,22 +244,7 @@ as_vital.demogdata <- function(x, sex_groups = TRUE, ...) {
   )
 }
 
-#' @param .age Character string with name of age variable
-#' @param .sex Character string with name of sex variable
-#' @param .deaths Character string with name of deaths variable
-#' @param .births Character string with name of births variable
-#' @param .population Character string with name of variable containing the population
-#' on 1 January, as needed by [net_migration()] and [generate_population()].
-#' @param .exposure Character string with name of variable containing the exposure to
-#' risk (often the mid-year population), as needed when computing rates, smoothing
-#' rates and fitting some models. If there is no exposure variable, the population
-#' variable is used instead.
-#' @param .mortality Character string with name of variable containing mortality rates.
-#' If it is not given, functions needing mortality rates look for a variable with a
-#' name such as `Mortality` or `mx`.
-#' @param .fertility Character string with name of variable containing fertility rates.
-#' If it is not given, functions needing fertility rates look for a variable with a
-#' name such as `Fertility` or `fx`.
+#' @inheritParams vital
 #' @param reorder Logical indicating if the rows should be sorted by the index,
 #' the keys other than age, and then age. The default is `TRUE` for data frames
 #' and `FALSE` for tsibbles.

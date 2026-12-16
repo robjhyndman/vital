@@ -154,7 +154,6 @@ autoplot.vital <- function(object, .vars = NULL, age = NULL, ...) {
 #'   model(ave = FMEAN(Mortality)) |>
 #'   forecast(h = 10) |>
 #'   autoplot() + scale_y_log10()
-#' @author Rob J Hyndman
 #' @export
 autoplot.fbl_vtl_ts <- function(object, ...) {
   # Find first variable to plot

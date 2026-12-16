@@ -43,7 +43,7 @@ information about the smoothed variable: usually \code{.smooth} containing the
 smoothed values, and \code{.smooth_se} containing the corresponding standard errors.
 }
 \details{
-\code{smooth_mortality()} use penalized regression splines applied to log mortality
+\code{smooth_mortality()} uses penalized regression splines applied to log mortality
 with a monotonicity constraint above age \code{b}. The methodology is based on Wood (1994).
 If \code{.data} has an exposure or population variable (see \code{\link[=vital_vars]{vital_vars()}}), the curves maximise the
 penalized Poisson likelihood of the deaths (rate times exposure), so ages with

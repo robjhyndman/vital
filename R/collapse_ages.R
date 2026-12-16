@@ -1,7 +1,8 @@
 # Function to collapse upper ages into a single age group
 
-#' Collapse upper ages into a single age group. Counts are summed while
-#' rates are recomputed where possible.
+#' Collapse upper ages into a single age group
+#'
+#' Counts are summed while rates are recomputed where possible.
 #' @details If the object includes deaths,
 #' exposures and mortality rates, then deaths and exposures are summed and
 #' mortality rates are recomputed as deaths/exposures. The population variable is used
@@ -35,10 +36,10 @@ collapse_ages <- function(.data, max_age = 100) {
   # Keys including age
   keys <- tsibble::key_vars(.data)
   age <- attr_data$age
-  if (!(max_age %in% .data[[age]])) {
   if (is.null(age)) {
     stop("No age variable found")
   }
+  if (!(max_age %in% .data[[age]])) {
     stop("max_age must be one of the ages in .data")
   }
   keys_noage <- non_age_keys(.data)
@@ -119,11 +120,11 @@ fertility_units <- function(.data, fertility, exposure, births) {
 }
 
 collapse_age_vector <- function(x, ages, max_age, truncate = FALSE) {
-  if (is.numeric(x)) {
   # Nothing to collapse if this group has no older ages
   if (!any(ages >= max_age)) {
     return(x)
   }
+  if (is.numeric(x)) {
     # Truncate age and rate variables, and sum others
     if (truncate) {
       out <- x[ages <= max_age]

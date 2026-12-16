@@ -12,7 +12,7 @@ template:
 
 authors:
   Rob J Hyndman:
-    href: http://robjhyndman.com
+    href: https://robjhyndman.com
 
 redirects:
   - ["articles/intro.html", "articles/vital.html"]

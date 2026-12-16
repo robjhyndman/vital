@@ -1,7 +1,7 @@
 #' Compute period life tables from age-specific mortality rates
 #'
 #' All available years and ages are included in the tables.
-#' $qx = mx/(1 + ((1-ax) * mx))$ as per Chiang (1984).
+#' \eqn{q_x = m_x/(1 + (1-a_x) m_x)} for single years of age, as per Chiang (1984).
 #' Ages can be single years, abridged (0, 1, 5, 10, ...), or 5-year groups
 #' starting at age 5 or above.
 #' Missing mortality rates are interpolated (on the log scale) from
@@ -96,12 +96,12 @@ life_table <- function(.data, mortality) {
 # keep contains the columns of dt to return alongside the life table
 lt <- function(dt, sex, age, mortality, keep = age) {
   dt <- dt[order(dt[[age]]), ]
-
   tibble::new_tibble(c(
     lt_columns(dt[[mortality]], dt[[age]], sex[1]),
     as.list(dt[keep])
   ))
 }
+
 # Life table columns for one series, given its mortality rates in order of age.
 # Returns a list, which is much faster than a tibble when called repeatedly.
 lt_columns <- function(mx, age, sex) {

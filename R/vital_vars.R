@@ -7,7 +7,7 @@
 #' The population variable contains the population on 1 January, while the exposure
 #' variable contains the exposure to risk used to compute rates.
 #'
-#' @param x A tsibble object.
+#' @param x A vital object.
 #' @return A character vector of the names of the vital variables.
 #' @examples
 #' vital_vars(norway_mortality)

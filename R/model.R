@@ -1,7 +1,7 @@
 #' Estimate models for vital data
 #'
 #' Trains specified model definition(s) on a dataset. This function will
-#' estimate the a set of model definitions (passed via `...`) to each series
+#' estimate a set of model definitions (passed via `...`) to each series
 #' within `.data` (as identified by the key structure). The result will be a
 #' mable (a model table), which neatly stores the estimated models in a tabular
 #' structure. Rows of the data identify different series within the data, and

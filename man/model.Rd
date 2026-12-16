@@ -21,7 +21,7 @@ A mable containing the fitted models.
 }
 \description{
 Trains specified model definition(s) on a dataset. This function will
-estimate the a set of model definitions (passed via \code{...}) to each series
+estimate a set of model definitions (passed via \code{...}) to each series
 within \code{.data} (as identified by the key structure). The result will be a
 mable (a model table), which neatly stores the estimated models in a tabular
 structure. Rows of the data identify different series within the data, and

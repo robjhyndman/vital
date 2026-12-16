@@ -36,7 +36,7 @@ contains the names or codes as given in \code{region}, or the region names when
 \code{read_ahmd()} reads data for Australian states and territories from the
 Australian Human Mortality Database (AHMD, \url{https://aushd.org}). \code{read_chmd()}
 reads data for Canadian provinces and territories from the Canadian Human Mortality
-Database (CHMD, \url{http://www.bdlc.umontreal.ca/chmd/}). Both databases use the
+Database (CHMD, \url{https://www.prdh.umontreal.ca/BDLC/chmd/}). Both databases use the
 same methodology and file format as the Human Mortality Database (HMD), and
 neither requires a login. The results are like those from \code{\link[=read_hmd]{read_hmd()}}, except that
 the key variable is \code{Region} rather than \code{Country}.

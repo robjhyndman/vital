@@ -7,7 +7,7 @@
 vital_vars(x)
 }
 \arguments{
-\item{x}{A tsibble object.}
+\item{x}{A vital object.}
 }
 \value{
 A character vector of the names of the vital variables.
