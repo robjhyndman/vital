@@ -1,5 +1,6 @@
 # vital (development version)
 
+- `net_migration()` and `generate_population()` have a new `population` argument to specify the variable containing the population on 1 January. By default, they use the variable named `Population` if there is one, rather than exposures.
 - `smooth_mortality()` now maximises a Poisson likelihood when the data include population, so ages with no deaths are kept in the fit and smoothed rates of small populations are no longer biased upwards
 - `smooth_fertility()` also maximises a Poisson likelihood when the data include population, so ages with no births are kept in the fit and smoothed rates reproduce the observed number of births
 - `LC()` gives a single warning naming any years in which no k_t reproduces the observed deaths or life expectancy, and `report()` lists them. Such years no longer affect the adjustment of later years.

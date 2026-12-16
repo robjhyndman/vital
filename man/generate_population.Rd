@@ -11,7 +11,8 @@ generate_population(
   migration_model = NULL,
   h = 10,
   n_reps = 1000,
-  female = NULL
+  female = NULL,
+  population = NULL
 )
 }
 \arguments{
@@ -35,6 +36,10 @@ end of the year, as returned by \code{\link[=net_migration]{net_migration()}}. I
 variable of the \code{starting_population}. This is needed when computing births
 from the fertility rates. If missing, the function will try to identify the
 most likely value automatically.}
+
+\item{population}{Character string giving the name of the variable in \code{starting_population}
+containing the population at 1 January. If \code{NULL}, the variable named \code{Population} is used if
+there is one, and otherwise the population variable of \code{starting_population} (see \code{\link[=vital_vars]{vital_vars()}}).}
 }
 \value{
 A \code{vital} object containing the simulated future population.

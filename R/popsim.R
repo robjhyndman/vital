@@ -24,6 +24,9 @@
 #' variable of the `starting_population`. This is needed when computing births
 #' from the fertility rates. If missing, the function will try to identify the
 #' most likely value automatically.
+#' @param population Character string giving the name of the variable in `starting_population`
+#' containing the population at 1 January. If `NULL`, the variable named `Population` is used if
+#' there is one, and otherwise the population variable of `starting_population` (see [vital_vars()]).
 #' @return A `vital` object containing the simulated future population.
 #' @examples
 #' # Norwegian data, with ages above 100 combined
@@ -57,7 +60,8 @@ generate_population <- function(
   migration_model = NULL,
   h = 10,
   n_reps = 1000,
-  female = NULL
+  female = NULL,
+  population = NULL
 ) {
   # Check inputs
   if (!inherits(starting_population, "vital")) {
@@ -95,6 +99,7 @@ generate_population <- function(
   }
   indexvar <- index_var(starting_population)
   vvars <- vital_var_list(starting_population)
+  vvars$population <- january_population(starting_population, population)
   # Populations are advanced one year of age per year
   ages <- sort(unique(starting_population[[vvars$age]]))
   if (length(ages) < 3 || any(diff(ages) != 1)) {
