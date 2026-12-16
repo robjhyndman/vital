@@ -22,7 +22,8 @@
 #' @param age_spacing Spacing between ages for smoothed vital. Default is 1.
 #' @param power Power transformation for age variable before smoothing. Default is 0.4 (for mortality data).
 #' @param b Lower age for monotonicity. Above this, the smooth curve is assumed to be monotonically increasing.
-#' @param k Number of knots to use for penalized regression spline estimate.
+#' @param k Number of knots to use for penalized regression spline estimate. For `smooth_mortality()`, this is
+#' reduced if there are fewer ages than knots.
 #' @param span Span for loess smooth.
 #' @param lambda Penalty for constrained regression spline. Only used if `.data` has no exposure or population variable.
 #' @return vital with added columns containing smoothed values and their standard errors
@@ -112,6 +113,9 @@ smooth_mortality_x <- function(
   age_grid <- seq(min(data[[age]]), max(data[[age]]), by = age_spacing)
   xgrid <- age_grid^power
   y <- data[[var]]
+  # There cannot be more knots than ages used in the fit
+  exposure <- if (is.null(popvar)) y else data[[popvar]]
+  k <- min(k, sum(!is.na(y) & !is.na(exposure) & exposure > 0))
 
   if (is.null(popvar)) {
     # Replace 0 rates with half of smallest available

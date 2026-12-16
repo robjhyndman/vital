@@ -22,7 +22,8 @@ smooth_loess(.data, .var, age_spacing = 1, span = 0.2)
 
 \item{age_spacing}{Spacing between ages for smoothed vital. Default is 1.}
 
-\item{k}{Number of knots to use for penalized regression spline estimate.}
+\item{k}{Number of knots to use for penalized regression spline estimate. For \code{smooth_mortality()}, this is
+reduced if there are fewer ages than knots.}
 
 \item{b}{Lower age for monotonicity. Above this, the smooth curve is assumed to be monotonically increasing.}
 

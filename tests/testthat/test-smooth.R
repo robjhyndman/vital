@@ -179,3 +179,26 @@ test_that("smooth_fertility reproduces the observed births", {
   expect_equal(sm1000$.smooth, sm$.smooth * 1000)
   expect_equal(sm1000$.smooth_se, sm$.smooth_se * 1000)
 })
+
+test_that("smooth_mortality() works with fewer ages than knots", {
+  df <- data.frame(
+    Year = 2000L,
+    Age = c(0, 1, seq(5, 85, by = 5)),
+    Mortality = exp(seq(-7, -1.5, length.out = 19)),
+    Exposures = 1e5
+  )
+  for (exposure in list(NULL, "Exposures")) {
+    sm <- df |>
+      as_vital(index = Year, key = Age, .age = "Age", .exposure = exposure) |>
+      smooth_mortality(Mortality, age_spacing = 5)
+    expect_lt(max(abs(log(sm$.smooth / sm$Mortality)), na.rm = TRUE), 0.1)
+  }
+})
+
+test_that("Smoothing ignores grouping", {
+  nor <- norway_mortality |> dplyr::filter(Year == 2000)
+  expect_equal(
+    smooth_loess(dplyr::group_by(nor, Sex), Mortality),
+    smooth_loess(nor, Mortality)
+  )
+})
