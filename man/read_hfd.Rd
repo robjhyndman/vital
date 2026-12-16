@@ -7,7 +7,12 @@
 read_hfd(country, username, password, variables = "asfrRR")
 }
 \arguments{
-\item{country}{Country code as used by the HFD. For instance, Norway = "NOR".}
+\item{country}{Country name or country code as used by the HFD. For instance, Norwegian
+data can be obtained using \code{country = "Norway"} or \code{country = "NOR"}.
+A vector of names or codes can be given to obtain data for several countries.
+Use \code{country = "all"} to obtain data for every population in the HFD. This
+downloads many files, so it is slow. It also includes overlapping populations, such as
+East Germany, West Germany and Germany.}
 
 \item{username}{HFD username (case-sensitive)}
 
@@ -17,7 +22,9 @@ read_hfd(country, username, password, variables = "asfrRR")
 age-specific fertility rate (asfrRR) is downloaded.}
 }
 \value{
-\code{read_hfd} returns a \code{vital} object combining the downloaded data.
+\code{read_hfd} returns a \code{vital} object combining the downloaded data. The
+key variable \code{Country} contains the names or codes as given in \code{country}, or the
+country names when \code{country = "all"}.
 }
 \description{
 \code{read_hfd} reads single-year and single-age data from the Human Fertility Database (HFD
@@ -34,6 +41,11 @@ HFD website (\url{https://www.humanfertility.org}), and obtain a valid username 
 \dontrun{
 norway <- read_hfd(
   country = "NOR",
+  username = "Nora.Weigh@mymail.com",
+  password = "FF!5xeEFa6"
+)
+nordic <- read_hfd(
+  country = c("Denmark", "Norway", "Sweden"),
   username = "Nora.Weigh@mymail.com",
   password = "FF!5xeEFa6"
 )

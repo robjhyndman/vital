@@ -4,7 +4,7 @@
 \alias{read_hfd_files}
 \title{Read data from files downloaded from HFD and construct a \code{vital} object for use in other functions}
 \usage{
-read_hfd_files(files)
+read_hfd_files(files, country = NULL)
 }
 \arguments{
 \item{files}{Vector of file names containing data downloaded from the HFD.
@@ -15,6 +15,11 @@ If the data contains a mixture of age-specific and non-age-specific variables,
 then the non-age-specific data will be repeated for each age. If you have HFD files
 for many countries, all with the same names, then you should put them in separate
 folders to avoid confusion, and to save changing all the filenames.}
+
+\item{country}{Optional vector of country names, one for each file (or a single name
+applying to all files). If given, it is added to the data as a key variable \code{Country},
+so files for several countries can be read at once. The same variables must be
+provided for every country.}
 }
 \value{
 \code{read_hfd_files} returns a \code{vital} object combining the downloaded data.
@@ -29,6 +34,11 @@ to parse the files.
 \dontrun{
 # File downloaded from the [Human Fertility Database](https://www.humanfertility.org)
 fertility <- read_hfd_files("NORasfrRR.txt")
+# Files for two countries
+fertility <- read_hfd_files(
+  c("NORasfrRR.txt", "SWEasfrRR.txt"),
+  country = c("Norway", "Sweden")
+)
 }
 }
 \author{

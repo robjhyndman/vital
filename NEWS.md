@@ -1,5 +1,9 @@
 # vital (development version)
 
+- `read_hmd()` and `read_hfd()` now accept a vector of countries, or `country = "all"`, and return a single `vital` object. `Country` is now always included as a key, even for a single country. (#64)
+- `read_hmd_files()` and `read_hfd_files()` have a new `country` argument, so files for several countries can be read at once (#64)
+- `read_hfd()` now accepts country names as well as codes
+- `read_hmd()` and `read_hfd()` now try again when there is a temporary connection problem
 - `norway_mortality`, `norway_births` and `norway_fertility` now include data up to 2024, using the latest releases from the HMD and HFD
 - `norway_mortality` and `norway_fertility` now include `Exposures`, which is the population variable of each. `Population` in `norway_mortality` is still the population on 1 January.
 - `net_migration()` and `generate_population()` have a new `population` argument to specify the variable containing the population on 1 January. By default, they use the variable named `Population` if there is one, rather than exposures.

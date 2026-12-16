@@ -13,7 +13,11 @@ read_hmd(
 }
 \arguments{
 \item{country}{Country name or country code as specified by the HMD. For instance, Australian
-data can be obtained using \code{country = "Australia"} or \code{country = "AUS"}.}
+data can be obtained using \code{country = "Australia"} or \code{country = "AUS"}.
+A vector of names or codes can be given to obtain data for several countries.
+Use \code{country = "all"} to obtain data for every population in the HMD. This
+downloads many files, so it is slow. It also includes overlapping populations, such as
+East Germany, West Germany and Germany.}
 
 \item{username}{HMD username (case-sensitive)}
 
@@ -24,7 +28,9 @@ contains a mixture of age-specific and non-age-specific variables, then
 the non-age-specific data will be repeated for each age.}
 }
 \value{
-\code{read_hmd} returns a \code{vital} object combining the downloaded data.
+\code{read_hmd} returns a \code{vital} object combining the downloaded data. The
+key variable \code{Country} contains the names or codes as given in \code{country}, or the
+country names when \code{country = "all"}.
 }
 \description{
 \code{read_hmd} reads single-year and single-age data from the Human Mortality Database (HMD
@@ -51,6 +57,11 @@ norway_births <- read_hmd(
   username = "Nora.Weigh@mymail.com",
   password = "FF!5xeEFa6",
   variables = "Births"
+)
+nordic <- read_hmd(
+  country = c("Denmark", "Norway", "Sweden"),
+  username = "Nora.Weigh@mymail.com",
+  password = "FF!5xeEFa6"
 )
 }
 }
