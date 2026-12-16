@@ -17,7 +17,10 @@
 #'   `"none"`. If omitted, `"dt"` is used when the data contain deaths and
 #'   population (see [vital_vars()]), and `"none"` otherwise, or when the data
 #'   contain product-ratios from [make_pr()]. The `"dt"` and
-#'   `"dxt"` methods require deaths and population.
+#'   `"dxt"` methods require deaths and population. With `"dt"` and `"e0"`, there
+#'   may be years in which no \eqn{k_t} reproduces the observed deaths or life
+#'   expectancy. A warning names these years, and they are listed by `report()`;
+#'   they use the closest \eqn{k_t} found, or the unadjusted value if it is closer.
 #' @param jump_choice Method used for computation of jump-off point for forecasts.
 #' Possibilities: `"actual"` (use actual rates from final year) and
 #' `"fit"` (use fitted rates).
@@ -215,6 +218,10 @@ report.LC <- function(object, ...) {
   cat("\nOptions:")
   cat("\n  Adjust method: ")
   cat(object$model$adjust)
+  if (NROW(object$model$adjust_failed) > 0L) {
+    cat("\n  Years not adjusted exactly: ")
+    cat(object$model$adjust_failed[[1]], sep = ", ")
+  }
   cat("\n  Jump choice: ")
   cat(object$model$jump_choice)
   cat("\n\nAge functions\n")
@@ -306,6 +313,9 @@ lca <- function(
 
   # Adjust kt to match deaths or life expectancy
   ktadj <- kt
+  # Relative difference between fitted and observed deaths (or e0) in years
+  # where no kt reproduces the observed value, and NA in other years
+  reldiff <- rep(NA_real_, m)
 
   # Use regression to guess suitable range for root finding method
   ktse <- stats::predict(stats::lm(kt ~ seq(m)), se.fit = TRUE)$se.fit
@@ -336,20 +346,19 @@ lca <- function(
     for (i in seq(m)) {
       sum_deaths <- sum(as.numeric(deaths[i, ]))
       if (sum_deaths > 0) {
-        if (i == 1) {
-          guess <- kt[1]
-        } else {
-          guess <- mean(c(ktadj[i - 1], kt[i]))
-        }
-        ktadj[i] <- findroot(
+        root <- adjust_kt(
           FUN,
-          guess = guess,
+          kt = kt[i],
+          previous = if (i > 1 && is.na(reldiff[i - 1])) ktadj[i - 1],
+          target = sum_deaths,
           margin = 10 * ktse[i],
           ax = ax,
           bx = bx,
           popi = pop[i, ],
           Dt = sum_deaths
         )
+        ktadj[i] <- root$kt
+        reldiff[i] <- root$reldiff
       }
     }
   } else if (adjust == "e0") {
@@ -361,14 +370,11 @@ lca <- function(
     }
     for (i in seq(m)) {
       if (!is.na(e0[i])) {
-        if (i == 1) {
-          guess <- kt[1]
-        } else {
-          guess <- mean(c(ktadj[i - 1], kt[i]))
-        }
-        ktadj[i] <- findroot(
+        root <- adjust_kt(
           FUN2,
-          guess = guess,
+          kt = kt[i],
+          previous = if (i > 1 && is.na(reldiff[i - 1])) ktadj[i - 1],
+          target = e0[i],
           margin = 10 * ktse[i],
           e0i = e0[i],
           ax = ax,
@@ -376,6 +382,8 @@ lca <- function(
           ages = ages,
           sex = sex
         )
+        ktadj[i] <- root$kt
+        reldiff[i] <- root$reldiff
       }
     }
   }
@@ -387,6 +395,26 @@ lca <- function(
     avdiffk <- -mean(diff(kt))
     bx <- bx * avdiffk
     kt <- kt / avdiffk
+  }
+
+  # Record years that could not be adjusted
+  failed <- !is.na(reldiff)
+  adjust_failed <- tibble::tibble(
+    !!index := year[failed],
+    kt = kt[failed],
+    reldiff = reldiff[failed]
+  )
+  if (any(failed)) {
+    warning(
+      "No kt reproduces the observed ",
+      if (adjust == "dt") "deaths" else "life expectancy",
+      " in ",
+      paste(year[failed], collapse = ", "),
+      ". Fitted values differ by up to ",
+      signif(100 * max(abs(reldiff[failed])), 2),
+      "%.",
+      call. = FALSE
+    )
   }
 
   # Compute deviances (which need more than two years for their degrees of freedom)
@@ -437,7 +465,8 @@ lca <- function(
     fit_kt = fit_kt,
     varprop = svd.mx$d[1]^2 / sum(svd.mx$d^2),
     mdev = mdev,
-    adjust = adjust
+    adjust = adjust,
+    adjust_failed = adjust_failed
   )
 }
 
@@ -475,6 +504,25 @@ fitmx <- function(kt, ax, bx, transform = FALSE) {
   }
 }
 
+# Adjust kt for one year so that FUN(kt, ...), the observed value (target) minus
+# the fitted value, is zero. previous is the adjusted kt of the previous year,
+# if there is one. Returns the adjusted kt, and the relative difference between
+# the fitted and observed values if they differ by more than 0.1% (NA otherwise).
+adjust_kt <- function(FUN, kt, previous, target, margin, ...) {
+  root <- findroot(FUN, guess = mean(c(previous, kt)), margin = margin, ...)
+  # Use the unadjusted kt if it is closer than the value found
+  candidates <- c(root, kt)
+  errors <- vapply(candidates, function(p) FUN(p, ...), numeric(1))
+  best <- which.min(abs(errors))
+  reldiff <- -errors[best] / target
+  if (abs(reldiff) < 1e-3) {
+    reldiff <- NA_real_
+  }
+  list(kt = candidates[best], reldiff = reldiff)
+}
+
+# Find p such that FUN(p, ...) = 0. If no root is found, returns the value
+# minimising FUN^2, or NA if that fails too.
 findroot <- function(FUN, guess, margin, attempt = 1, ...) {
   # First try in successively larger intervals around best guess
   for (i in 1:5) {
@@ -508,22 +556,17 @@ findroot <- function(FUN, guess, margin, attempt = 1, ...) {
   }
 
   # Finally try optimization
-  root <- try(newroot(FUN, guess, ...), silent = TRUE)
-  if (!(inherits(root, "try-error"))) {
-    return(root)
-  } else {
-    root <- try(newroot(FUN, guess - margin, ...), silent = TRUE)
+  for (start in guess + c(0, -1, 1) * margin) {
+    root <- try(newroot(FUN, start, ...), silent = TRUE)
+    if (!(inherits(root, "try-error"))) {
+      if (isTRUE(FUN(guess, ...) * FUN(root, ...) < 0)) {
+        # The search passed over a root, which must lie between these values
+        root <- stats::uniroot(FUN, interval = sort(c(guess, root)), ...)$root
+      }
+      return(root)
+    }
   }
-  if (!(inherits(root, "try-error"))) {
-    return(root)
-  } else {
-    root <- try(newroot(FUN, guess + margin, ...), silent = TRUE)
-  }
-  if (!(inherits(root, "try-error"))) {
-    return(root)
-  } else {
-    stop("Unable to find root")
-  }
+  NA_real_
 }
 
 quadroot <- function(FUN, guess, margin, ...) {
@@ -557,11 +600,9 @@ newroot <- function(FUN, guess, ...) {
   fred <- function(x, ...) {
     (FUN(x, ...)^2)
   }
-  junk <- stats::nlm(fred, guess, ...)
-  if (abs(junk$minimum) / fred(guess, ...) > 1e-6) {
-    warning("No root exists. Returning closest")
-  }
-  return(junk$estimate)
+  # nlm() warns whenever FUN overflows during the search
+  junk <- suppressWarnings(stats::nlm(fred, guess, ...))
+  junk$estimate
 }
 
 #' @export

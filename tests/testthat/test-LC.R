@@ -396,3 +396,51 @@ test_that("report() describes an LC model", {
   varprop <- round(fit$lc[[1]]$fit$model$varprop * 100, 2)
   expect_match(out, paste0("Variance explained: ", varprop, "%"), all = FALSE, fixed = TRUE)
 })
+
+test_that("LC records years where kt cannot be adjusted", {
+  # bx changes sign with deaths on both sides, so no kt gives few deaths
+  ages <- 0:100
+  years <- 1961:2020
+  mx <- 0.0003 + exp(-10 + 0.1 * ages)
+  mx[1] <- 0.01
+  pop <- 10000 * exp(-cumsum(c(0, head(mx, -1))))
+  trend <- dplyr::if_else(ages < 73, 0.02, -0.02)
+  x <- tidyr::expand_grid(Year = years, Age = ages)
+  x$Pop <- rep(pop, 60)
+  x$Mx <- mx[x$Age + 1] * exp(trend[x$Age + 1] * (x$Year - 1990))
+  low <- x$Year == 1990
+  x$Mx[low] <- 0.8 * x$Mx[low]
+  x$Deaths <- x$Mx * x$Pop
+  observed <- sum(x$Deaths[low])
+  x <- tsibble::as_tsibble(x, index = Year, key = Age) |>
+    as_vital(.age = "Age", .population = "Pop", .deaths = "Deaths")
+  expect_warning(
+    fit <- model(x, lc = LC(log(Mx))),
+    "No kt reproduces the observed deaths in 1990"
+  )
+  lc <- fit$lc[[1]]$fit$model
+  expect_identical(lc$adjust_failed$Year, 1990L)
+  fitted <- sum(exp(lc$by_x$ax + lc$by_t$kt[30] * lc$by_x$bx) * pop)
+  expect_equal(lc$adjust_failed$reldiff, fitted / observed - 1)
+  expect_output(report(fit), "Years not adjusted exactly: 1990")
+  # The unadjusted kt is never closer
+  unadjusted <- model(x, lc = LC(log(Mx), adjust = "none"))$lc[[1]]$fit$model
+  fitted0 <- sum(exp(lc$by_x$ax + unadjusted$by_t$kt[30] * lc$by_x$bx) * pop)
+  expect_lte(fitted, fitted0)
+
+  expect_no_warning(fit <- model(dplyr::filter(x, Year > 1990), lc = LC(log(Mx))))
+  expect_identical(NROW(fit$lc[[1]]$fit$model$adjust_failed), 0L)
+})
+
+test_that("findroot finds distant roots", {
+  FUN <- function(p) 1 - 1000 * exp(0.01 * p)
+  out <- findroot(FUN, guess = 0, margin = 1)
+  expect_equal(out, -100 * log(1000), tolerance = 1e-5)
+})
+
+test_that("adjust_kt uses the unadjusted kt if nothing closer is found", {
+  # No root, and never finite away from kt
+  FUN <- function(p) if (p == 2) 1 else NaN
+  out <- adjust_kt(FUN, kt = 2, previous = NULL, target = 4, margin = 1)
+  expect_identical(out, list(kt = 2, reldiff = -0.25))
+})
