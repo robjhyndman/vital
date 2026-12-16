@@ -140,3 +140,16 @@ test_that("collapse_ages recomputes rates from population when counts are missin
 test_that("collapse_ages requires a vital", {
   expect_error(collapse_ages(tibble::tibble(Age = 1:3)), "needs to be a vital object")
 })
+
+test_that("collapse_ages keeps the units of fertility rates", {
+  f <- norway_fertility |>
+    filter(Year > 2015) |>
+    mutate(Births = Fertility * Exposures) |>
+    as_vital(.births = "Births")
+  per_woman <- collapse_ages(f, max_age = 45)
+  per_1000 <- f |>
+    mutate(Fertility = 1000 * Fertility) |>
+    collapse_ages(max_age = 45)
+  expect_equal(per_1000$Fertility, 1000 * per_woman$Fertility)
+  expect_equal(per_1000$Births, per_woman$Births)
+})

@@ -10,6 +10,7 @@
 #' unchanged (and a warning is generated). Rates are identified using the mortality
 #' and fertility variables of the object, or by names such as `Mortality`, `mx`,
 #' `Fertility` or `fx`. Any other numeric variables are assumed to be counts.
+#' Fertility rates can be per woman or per 1000 women.
 #'
 #' @param .data A vital object including an age variable
 #' @param max_age Maximum age to include in the collapsed age group.
@@ -92,7 +93,8 @@ collapse_ages <- function(.data, max_age = 100) {
       counts <- NULL
     }
     if (!is.null(pop) && !is.null(counts)) {
-      collapsed[[i]][upper_ages] <- collapsed[[counts]][upper_ages] /
+      per <- if (i %in% fertility) fertility_units(.data, i, pop, counts) else 1
+      collapsed[[i]][upper_ages] <- per * collapsed[[counts]][upper_ages] /
         collapsed[[pop]][upper_ages]
     } else {
       # Rates were truncated, so keep the value at max_age
@@ -102,6 +104,15 @@ collapse_ages <- function(.data, max_age = 100) {
 
   # Return result
   restore_vital(collapsed, attr_data, reorder = TRUE)[, colnames]
+}
+
+# Fertility rates can be per woman or per 1000 women. The latter imply about 1000
+# times as many births as observed, so anything well above 1 is per 1000.
+fertility_units <- function(.data, fertility, exposure, births) {
+  expected <- .data[[fertility]] * .data[[exposure]]
+  observed <- .data[[births]]
+  ok <- !is.na(expected) & !is.na(observed)
+  if (sum(expected[ok]) > 30 * sum(observed[ok])) 1000 else 1
 }
 
 collapse_age_vector <- function(x, ages, max_age, truncate = FALSE) {

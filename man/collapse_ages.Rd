@@ -29,6 +29,7 @@ mortality rates but neither exposures nor population, then the last rate remains
 unchanged (and a warning is generated). Rates are identified using the mortality
 and fertility variables of the object, or by names such as \code{Mortality}, \code{mx},
 \code{Fertility} or \code{fx}. Any other numeric variables are assumed to be counts.
+Fertility rates can be per woman or per 1000 women.
 }
 \examples{
 norway_mortality |>
