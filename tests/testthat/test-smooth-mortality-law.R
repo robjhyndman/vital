@@ -2,7 +2,7 @@ test_that("smooth_mortality_law", {
   sm <- norway_mortality |>
     dplyr::filter(Year <= 1910, Sex == "Male") |>
     smooth_mortality_law(Mortality)
-  expect_identical(dim(sm), c(1221L, 9L))
+  expect_identical(dim(sm), c(1221L, 10L))
   expect_no_error(ggplot2::ggplot_build(autoplot(sm, .smooth) + ggplot2::scale_y_log10()))
 })
 
@@ -13,7 +13,7 @@ test_that("smooth_mortality_law uses deaths and population when available", {
   fit <- MortalityLaws::MortalityLaw(
     x = nor$Age,
     Dx = nor$Deaths,
-    Ex = nor$Population,
+    Ex = nor$Exposures,
     law = "gompertz"
   )
   expect_equal(unname(sm$.smooth), unname(fit$fitted.values))

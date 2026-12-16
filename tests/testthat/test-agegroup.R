@@ -14,7 +14,7 @@ test_that("life tables ignore age group keys", {
 
 test_that("total fertility rates keep keys other than age", {
   tfr <- total_fertility_rate(nor_ag, Mortality)
-  expect_identical(NROW(tfr), 8L)
+  expect_identical(NROW(tfr), 9L)
   expect_identical(key_vars(tfr), "Sex")
   expect_equal(tfr$tfr, total_fertility_rate(nor, Mortality)$tfr)
 })

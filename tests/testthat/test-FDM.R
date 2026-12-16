@@ -24,7 +24,7 @@ test_that("Functional data model", {
     fc |>
       dplyr::filter(Sex == "Female", Age == 0, Year == 2025) |>
       dplyr::pull(.mean),
-    0.001695867,
+    0.0017302247,
     tolerance = 1e-5
   )
   expect_identical(
@@ -167,7 +167,7 @@ test_that("autoplot shows no more components than were fitted", {
 test_that("FDM reports an order that is too large for the data", {
   expect_warning(
     model(
-      norway_mortality |> filter(Sex == "Female", Year > 2018, Age < 90),
+      norway_mortality |> filter(Sex == "Female", Year > 2019, Age < 90),
       FDM(log(Mortality), order = 6)
     ),
     "order must be less than the number of time periods \\(5\\)"

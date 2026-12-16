@@ -25,11 +25,11 @@ test_that("Lee Carter", {
       fc,
       Sex == "Female",
       Age == 0,
-      Year == 2024,
+      Year == 2025,
       .model == "actual"
     ) |>
       dplyr::pull(.mean),
-    0.00172968,
+    0.0016814447,
     tolerance = 1e-5
   )
   expect_identical(
@@ -248,13 +248,13 @@ test_that("LC does not adjust product-ratios to deaths by default", {
 
 test_that("LC deviances omit ages with no population", {
   nf <- norway_mortality |> filter(Sex == "Female", Year > 1990)
-  expect_identical(sum(nf$Population == 0) > 0, TRUE)
+  expect_identical(sum(nf$Exposures == 0) > 0, TRUE)
   gl <- glance(model(nf, LC(log(Mortality))))
   expect_true(is.finite(gl$base_deviance))
   expect_true(is.finite(gl$total_deviance))
   # Unchanged when all populations are positive
   gl2 <- glance(model(nf |> filter(Age < 100), LC(log(Mortality))))
-  expect_equal(unname(gl2$base_deviance), 1.357878, tolerance = 1e-6)
+  expect_equal(unname(gl2$base_deviance), 1.1436947, tolerance = 1e-6)
 })
 
 test_that("LC with actual jump-off uses fitted rates for zero final rates", {
@@ -262,7 +262,7 @@ test_that("LC with actual jump-off uses fitted rates for zero final rates", {
   nz$Mortality[nz$Year == max(nz$Year) & nz$Age == 5] <- 0
   expect_warning(
     fit <- model(nz, actual = LC(log(Mortality), jump_choice = "actual")),
-    "final year for ages 5, 10, 13\\."
+    "final year for ages 5, 17\\."
   )
   fit_fit <- model(nz, fit = LC(log(Mortality)))
   fc <- forecast(fit, h = 2)
@@ -277,13 +277,13 @@ test_that("LC with actual jump-off uses fitted rates for zero final rates", {
 test_that("LC dxt adjustment only drops cells with zero population", {
   small <- norway_mortality |>
     filter(Sex == "Female", Year > 2010, Age < 80) |>
-    mutate(Population = Population / 1000, Deaths = Deaths / 1000)
+    mutate(Exposures = Exposures / 1000, Deaths = Deaths / 1000)
   fit <- model(small, LC(log(Mortality), adjust = "dxt"))
   ax <- age_components(fit)$ax
   bx <- age_components(fit)$bx
   yr <- small |> filter(Year == 2011)
   kt <- stats::glm(
-    yr$Deaths ~ offset(log(yr$Population) + ax) - 1 + bx,
+    yr$Deaths ~ offset(log(yr$Exposures) + ax) - 1 + bx,
     family = stats::poisson
   ) |>
     suppressWarnings() |>
@@ -359,7 +359,7 @@ test_that("augment, fitted and residuals work with NULL models", {
 
 test_that("LC deviances are missing with two years and scale gives drift -1", {
   g <- norway_mortality |>
-    dplyr::filter(Sex == "Female", Year > 2021) |>
+    dplyr::filter(Sex == "Female", Year > 2022) |>
     model(LC(log(Mortality))) |>
     glance()
   expect_true(is.na(g$base_deviance))

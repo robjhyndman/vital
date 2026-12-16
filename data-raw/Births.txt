@@ -1,4 +1,4 @@
-Norway,  Births (1-year)	Last modified: 01 Aug 2024;  Methods Protocol: v6 (2017)
+Norway,  Births (1-year)	Last modified: 09 Sep 2025;  Methods Protocol: v6 (2017)
 
 Year          Female      Male     Total
 1846           20156     21372     41528
@@ -179,3 +179,4 @@ Year          Female      Male     Total
 2021           27376     28684     56060
 2022           25035     26445     51480
 2023           25416     26564     51980
+2024           26129     27884     54013

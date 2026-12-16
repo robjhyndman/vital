@@ -14,14 +14,18 @@ Human Mortality Database \url{https://mortality.org}
 Human Fertility Database \url{https://www.humanfertility.org}
 }
 \description{
-\code{norway_births} is an annual \code{vital} object covering the years 1900-2023, as provided
-by the Human Mortality Database on 19 August 2025.
+\code{norway_births} is an annual \code{vital} object covering the years 1900-2024, from the
+Human Mortality Database (last modified 9 September 2025).
 
-\code{norway_fertility} is an annual \code{vital} covering the years 1967-2022, as provided
-by the Human Fertility Database on 19 August 2025.
+\code{norway_fertility} is an annual \code{vital} covering the years 1967-2024. Fertility rates
+(births per woman) are from the Human Fertility Database (last modified 9 March 2026), and
+\code{Exposures} contains the female exposures to risk from the Human Mortality Database.
+Ages 12 and 55 are open age groups (12 and under, 55 and over).
 
-\code{norway_mortality} is an annual \code{vital} covering the years 1900-2023, as provided
-by the Human Mortality Database on 19 August 2025.
+\code{norway_mortality} is an annual \code{vital} covering the years 1900-2024, from the
+Human Mortality Database (last modified 9 September 2025). \code{Exposures} contains the exposures
+to risk used to compute the mortality rates, and is the population variable of the object
+(see \code{\link[=vital_vars]{vital_vars()}}). \code{Population} contains the population on 1 January.
 }
 \examples{
 library(ggplot2)

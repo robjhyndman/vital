@@ -159,10 +159,10 @@ test_that("life_table computes rates from deaths and population when needed", {
   nor <- norway_mortality |>
     dplyr::filter(Year == 2000, Sex == "Female", Age < 100)
   from_counts <- life_table(dplyr::select(nor, -Mortality))
-  expect_equal(from_counts$mx, nor$Deaths / nor$Population)
+  expect_equal(from_counts$mx, nor$Deaths / nor$Exposures)
   expect_equal(
     from_counts$ex,
-    life_table(dplyr::mutate(nor, Mortality = Deaths / Population))$ex
+    life_table(dplyr::mutate(nor, Mortality = Deaths / Exposures))$ex
   )
   expect_error(
     life_table(dplyr::select(nor, -Mortality) |> as_vital(.deaths = NULL)),

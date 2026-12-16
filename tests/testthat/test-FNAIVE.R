@@ -20,10 +20,11 @@ test_that("Functional naive", {
   expect_identical(NROW(fc), 444L)
   expect_equal(
     fc |>
-      dplyr::filter(Sex == "Female", Age == 0, Year == 2024) |>
+      dplyr::filter(Sex == "Female", Age == 0, Year == 2025) |>
       dplyr::pull(.mean),
-    0.001777,
-    tolerance = 1e-7
+    norway_mortality |>
+      dplyr::filter(Sex == "Female", Age == 0, Year == 2024) |>
+      dplyr::pull(Mortality)
   )
   expect_identical(
     forecast(fnaive, bootstrap = TRUE, times = 7L) |>

@@ -48,7 +48,7 @@ test_that("glance at GAPC models", {
     colnames(gl),
     c("Sex", ".model", "loglik", "deviance", "nobs", "npar")
   )
-  expect_true(all(gl$nobs == 1150L))
+  expect_true(all(gl$nobs == 1200L))
 })
 
 test_that("report a GAPC model", {
@@ -58,7 +58,7 @@ test_that("report a GAPC model", {
 test_that("time_components from GAPC model", {
   tc <- mod |> select(apc) |> time_components()
   expect_equal(colnames(tc), c("Year", "kt"))
-  expect_equal(dim(tc), c(23L, 2L))
+  expect_equal(dim(tc), c(24L, 2L))
   expect_s3_class(tc, "tbl_ts")
 })
 
@@ -71,7 +71,7 @@ test_that("age_components from GAPC model", {
 
 test_that("cohort_components from GAPC model", {
   cohort_comp <- mod |> select(apc) |> cohort_components()
-  expect_equal(dim(cohort_comp), c(72L, 2L))
+  expect_equal(dim(cohort_comp), c(73L, 2L))
   expect_equal(colnames(cohort_comp), c("Birth_Year", "gc"))
   expect_s3_class(cohort_comp, "tbl_ts")
 })
@@ -191,8 +191,10 @@ test_that("APC and CBD models fit and forecast", {
 
 test_that("GAPC models zero-weight deaths with no exposure without a warning", {
   x <- norway_mortality |>
-    dplyr::filter(Sex == "Female", Year > 2000, Age >= 60)
-  expect_true(any(x$Population == 0 & x$Deaths > 0))
+    dplyr::filter(Sex == "Female", Year > 2000, Age >= 60) |>
+    # Some deaths occur at ages with no population on 1 January
+    dplyr::mutate(Exposures = dplyr::if_else(Population == 0, 0, Exposures))
+  expect_true(any(x$Exposures == 0 & x$Deaths > 0))
   expect_no_warning(fit <- model(x, m = LC2(Mortality)))
   expect_s3_class(fit, "mdl_vtl_df")
 })
@@ -250,7 +252,7 @@ test_that("GAPC models can be fitted without weights", {
 
 test_that("GAPC models check their data", {
   # Deaths exceeding the population give rates above 1
-  too_high <- dplyr::mutate(nor, Deaths = Population * 2)
+  too_high <- dplyr::mutate(nor, Deaths = Exposures * 2)
   expect_error(
     model(too_high, cbd = CBD(Mortality, link = "logit"), .safely = FALSE),
     "Mortality rates must be less than 1 for logit link"

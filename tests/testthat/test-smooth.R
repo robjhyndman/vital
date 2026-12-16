@@ -3,19 +3,19 @@ test_that("smoothing functions", {
     smooth_fertility(Fertility)
   expect_identical(
     colnames(sm),
-    c("Year", "Age", "Fertility", "OpenInterval", ".smooth", ".smooth_se")
+    c("Year", "Age", "Fertility", "OpenInterval", "Exposures", ".smooth", ".smooth_se")
   )
   sm <- norway_mortality |>
     dplyr::filter(Year <= 1903, Sex == "Male") |>
     smooth_mortality(Mortality)
-  expect_identical(dim(sm), c(444L, 9L))
+  expect_identical(dim(sm), c(444L, 10L))
   expect_no_error(ggplot2::ggplot_build(autoplot(sm, .smooth) + ggplot2::scale_y_log10()))
   sm <- norway_fertility |>
     smooth_spline(Fertility, k = -1)
   expect_no_error(ggplot2::ggplot_build(autoplot(sm, .smooth)))
   sm <- norway_fertility |>
     smooth_loess(Fertility, span = 0.3)
-  expect_identical(NROW(sm), 2464L)
+  expect_identical(NROW(sm), 2552L)
 
 })
 
@@ -61,7 +61,7 @@ test_that("smooth_loess weights rates by population over rate", {
   nor <- norway_mortality |>
     dplyr::filter(Year == 2000, Sex == "Female", Age >= 30, Age <= 90)
   sm <- smooth_loess(nor, Mortality)
-  w <- nor$Population / nor$Mortality
+  w <- nor$Exposures / nor$Mortality
   fit <- stats::loess(
     Mortality ~ Age,
     data = nor,
@@ -100,7 +100,7 @@ test_that("smooth_mortality works without population and below the monotonic age
 test_that("smooth_spline weights rates by population", {
   nf <- norway_mortality |> dplyr::filter(Sex == "Female", Year == 2000, Age >= 30, Age <= 90)
   sm <- smooth_spline(nf, Mortality)
-  w <- nf$Population / max(nf$Population) * nf$Mortality^(-1)
+  w <- nf$Exposures / max(nf$Exposures) * nf$Mortality^(-1)
   fit <- mgcv::gam(Mortality ~ s(Age, k = -1), weights = w / sum(w), data = nf)
   expect_equal(sm$.smooth, as.vector(stats::predict(fit, newdata = nf)))
 })

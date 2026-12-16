@@ -1,8 +1,10 @@
 library(dplyr)
 
 test_that("Coherent forecasts are close to independent forecasts", {
+  # With data to 2024, the ARIMA models selected have drift for some series but not
+  # others, so the forecasts diverge
   nor <- norway_mortality |>
-    filter(Sex != "Total", Year > 2000) |>
+    filter(Sex != "Total", Year > 2000, Year <= 2023) |>
     collapse_ages() |>
     smooth_mortality(Mortality)
   # Regular forecasts

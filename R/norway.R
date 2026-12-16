@@ -1,7 +1,7 @@
 #' Norwegian mortality and births data
 #'
-#' `norway_births` is an annual `vital` object covering the years 1900-2023, as provided
-#' by the Human Mortality Database on 19 August 2025.
+#' `norway_births` is an annual `vital` object covering the years 1900-2024, from the
+#' Human Mortality Database (last modified 9 September 2025).
 #' @source
 #' Human Mortality Database <https://mortality.org>
 #'
@@ -28,8 +28,10 @@ NULL
 
 #' Norwegian fertility data
 #'
-#' `norway_fertility` is an annual `vital` covering the years 1967-2022, as provided
-#' by the Human Fertility Database on 19 August 2025.
+#' `norway_fertility` is an annual `vital` covering the years 1967-2024. Fertility rates
+#' (births per woman) are from the Human Fertility Database (last modified 9 March 2026), and
+#' `Exposures` contains the female exposures to risk from the Human Mortality Database.
+#' Ages 12 and 55 are open age groups (12 and under, 55 and over).
 #' @source Human Fertility Database <https://www.humanfertility.org>
 #'
 #' @name norway_fertility
@@ -39,8 +41,10 @@ NULL
 
 #' Norwegian mortality data
 #'
-#' `norway_mortality` is an annual `vital` covering the years 1900-2023, as provided
-#' by the Human Mortality Database on 19 August 2025.
+#' `norway_mortality` is an annual `vital` covering the years 1900-2024, from the
+#' Human Mortality Database (last modified 9 September 2025). `Exposures` contains the exposures
+#' to risk used to compute the mortality rates, and is the population variable of the object
+#' (see [vital_vars()]). `Population` contains the population on 1 January.
 #'
 #' @name norway_mortality
 #' @rdname norway_births

@@ -1,7 +1,7 @@
 test_that("autoplot() selects the first numeric variable when none is given", {
   x <- norway_mortality |> dplyr::filter(Year > 2015, Sex == "Female")
   # OpenInterval comes first but is logical, so it is skipped
-  expect_message(p <- autoplot(x), "automatically selected `.vars = Population`")
+  expect_message(p <- autoplot(x), "automatically selected `.vars = Deaths`")
   expect_no_error(ggplot2::ggplot_build(p))
 })
 

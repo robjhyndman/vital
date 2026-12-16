@@ -41,7 +41,7 @@ test_that("collapse_ages works with abridged age groups", {
   top <- x |> dplyr::filter(Age == 85)
   upper <- ab |> dplyr::filter(Age >= 85)
   expect_equal(top$Deaths, sum(upper$Deaths))
-  expect_equal(top$Mortality, sum(upper$Deaths) / sum(upper$Population))
+  expect_equal(top$Mortality, sum(upper$Deaths) / sum(upper$Exposures))
 })
 
 test_that("collapse_ages keeps the open interval at the top age", {
@@ -94,7 +94,7 @@ test_that("collapse_ages() sums count columns even when they are constant over a
   n_upper <- sum(x$Age >= 100)
   expect_equal(out$Deaths[out$Age == 100], n_upper)
   expect_equal(out$Extra[out$Age == 100], 2 * n_upper)
-  expect_equal(out$Mortality[out$Age == 100], n_upper / sum(x$Population[x$Age >= 100]))
+  expect_equal(out$Mortality[out$Age == 100], n_upper / sum(x$Exposures[x$Age >= 100]))
 })
 
 test_that("collapse_ages works when a group is missing an age", {
@@ -120,7 +120,7 @@ test_that("collapse_ages recomputes rates from population when counts are missin
   top <- x |> filter(Age >= 90, Year == 2016)
   expect_equal(
     out$Mortality[out$Age == 90 & out$Year == 2016],
-    sum(top$Mortality * top$Population) / sum(top$Population)
+    sum(top$Mortality * top$Exposures) / sum(top$Exposures)
   )
   # The temporary counts are not returned
   expect_identical(colnames(out), colnames(x))
