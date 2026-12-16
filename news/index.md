@@ -1,5 +1,55 @@
 # Changelog
 
+## vital (development version)
+
+- [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
+  and
+  [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
+  now accept a vector of countries, or `country = "all"`, and return a
+  single `vital` object. `Country` is now always included as a key, even
+  for a single country.
+  ([\#64](https://github.com/robjhyndman/vital/issues/64))
+- [`read_hmd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hmd_files.md)
+  and
+  [`read_hfd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hfd_files.md)
+  have a new `country` argument, so files for several countries can be
+  read at once ([\#64](https://github.com/robjhyndman/vital/issues/64))
+- [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
+  now accepts country names as well as codes
+- [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
+  and
+  [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
+  now try again when there is a temporary connection problem
+- `norway_mortality`, `norway_births` and `norway_fertility` now include
+  data up to 2024, using the latest releases from the HMD and HFD
+- `norway_mortality` and `norway_fertility` now include `Exposures`,
+  which is the population variable of each. `Population` in
+  `norway_mortality` is still the population on 1 January.
+- [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md)
+  and
+  [`generate_population()`](https://pkg.robjhyndman.com/vital/reference/generate_population.md)
+  have a new `population` argument to specify the variable containing
+  the population on 1 January. By default, they use the variable named
+  `Population` if there is one, rather than exposures.
+- [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
+  now maximises a Poisson likelihood when the data include population,
+  so ages with no deaths are kept in the fit and smoothed rates of small
+  populations are no longer biased upwards
+- [`smooth_fertility()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
+  also maximises a Poisson likelihood when the data include population,
+  so ages with no births are kept in the fit and smoothed rates
+  reproduce the observed number of births
+- [`LC()`](https://pkg.robjhyndman.com/vital/reference/LC.md) gives a
+  single warning naming any years in which no k_t reproduces the
+  observed deaths or life expectancy, and
+  [`report()`](https://fabletools.tidyverts.org/reference/report.html)
+  lists them. Such years no longer affect the adjustment of later years.
+- [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md)
+  and
+  [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md)
+  now work when the mortality rate at age 0 is missing
+- Updated a test for compatibility with the next release of demography
+
 ## vital 2.1.1
 
 CRAN release: 2026-11-04

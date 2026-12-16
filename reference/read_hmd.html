@@ -19,7 +19,7 @@ they are not age-specific."><link rel="stylesheet" href="https://cdn.jsdelivr.ne
 
     <a class="navbar-brand me-2" href="../index.html">vital</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,7 @@ they are not age-specific."><link rel="stylesheet" href="https://cdn.jsdelivr.ne
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Read data directly from HMD and construct a <code>vital</code> object for use in other functions</h1>
-      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/v2.1.1/R/hmd.R" class="external-link"><code>R/hmd.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/main/R/hmd.R" class="external-link"><code>R/hmd.R</code></a></small>
       <div class="d-none name"><code>read_hmd.Rd</code></div>
     </div>
 
@@ -76,7 +76,11 @@ they are not age-specific.</p>
 
 <dl><dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
 <dd><p>Country name or country code as specified by the HMD. For instance, Australian
-data can be obtained using <code>country = "Australia"</code> or <code>country = "AUS"</code>.</p></dd>
+data can be obtained using <code>country = "Australia"</code> or <code>country = "AUS"</code>.
+A vector of names or codes can be given to obtain data for several countries.
+Use <code>country = "all"</code> to obtain data for every population in the HMD. This
+downloads many files, so it is slow. It also includes overlapping populations, such as
+East Germany, West Germany and Germany.</p></dd>
 
 
 <dt id="arg-username">username<a class="anchor" aria-label="anchor" href="#arg-username"></a></dt>
@@ -95,7 +99,9 @@ the non-age-specific data will be repeated for each age.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><code>read_hmd</code> returns a <code>vital</code> object combining the downloaded data.</p>
+    <p><code>read_hmd</code> returns a <code>vital</code> object combining the downloaded data. The
+key variable <code>Country</code> contains the names or codes as given in <code>country</code>, or the
+country names when <code>country = "all"</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -120,6 +126,11 @@ HMD website (<a href="https://www.mortality.org" class="external-link">https://w
 <span class="r-in"><span>  username <span class="op">=</span> <span class="st">"Nora.Weigh@mymail.com"</span>,</span></span>
 <span class="r-in"><span>  password <span class="op">=</span> <span class="st">"FF!5xeEFa6"</span>,</span></span>
 <span class="r-in"><span>  variables <span class="op">=</span> <span class="st">"Births"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">nordic</span> <span class="op">&lt;-</span> <span class="fu">read_hmd</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Denmark"</span>, <span class="st">"Norway"</span>, <span class="st">"Sweden"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  username <span class="op">=</span> <span class="st">"Nora.Weigh@mymail.com"</span>,</span></span>
+<span class="r-in"><span>  password <span class="op">=</span> <span class="st">"FF!5xeEFa6"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">vital</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,7 +34,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Calculate net migration from a vital object</h1>
-      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/v2.1.1/R/net_migration.R" class="external-link"><code>R/net_migration.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/main/R/net_migration.R" class="external-link"><code>R/net_migration.R</code></a></small>
       <div class="d-none name"><code>net_migration.Rd</code></div>
     </div>
 
@@ -44,7 +44,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">net_migration</span><span class="op">(</span><span class="va">deaths</span>, <span class="va">births</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">net_migration</span><span class="op">(</span><span class="va">deaths</span>, <span class="va">births</span>, population <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -58,9 +58,15 @@ population at 1 January, and death rates.</p></dd>
 
 <dt id="arg-births">births<a class="anchor" aria-label="anchor" href="#arg-births"></a></dt>
 <dd><p>A vital object containing at least a time index and number of births per time period.
-It is assumed that
-the population variable is the same as in the deaths object, and that the same keys other than age
+It is assumed that the same keys other than age
 are present in both objects.</p></dd>
+
+
+<dt id="arg-population">population<a class="anchor" aria-label="anchor" href="#arg-population"></a></dt>
+<dd><p>Character string giving the name of the variable in <code>deaths</code> containing the
+population at 1 January. If <code>NULL</code>, the variable named <code>Population</code> is used if there is one,
+and otherwise the population variable of <code>deaths</code> (see <code><a href="vital_vars.html">vital_vars()</a></code>). Mid-year exposures
+should not be used.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -81,7 +87,7 @@ models for mortality, fertility and migration. <em>International Journal of Fore
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">net_migration</span><span class="op">(</span><span class="va">norway_mortality</span>, <span class="va">norway_births</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A vital: 40,959 x 6 [1Y]</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A vital: 41,292 x 6 [1Y]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># Key:     Age x Sex [111 x 3]</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Year   Age Sex    Population Deaths NetMigration</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
@@ -95,7 +101,7 @@ models for mortality, fertility and migration. <em>International Journal of Fore
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>  <span style="text-decoration: underline;">1</span>900     7 Female      <span style="text-decoration: underline;">24</span>314  102.          4.64</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>  <span style="text-decoration: underline;">1</span>900     8 Female      <span style="text-decoration: underline;">24</span>979   91.7        -<span style="color: #BB0000;">5.27</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>  <span style="text-decoration: underline;">1</span>900     9 Female      <span style="text-decoration: underline;">24</span>428   92.9       -<span style="color: #BB0000;">11.1</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 40,949 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 41,282 more rows</span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># Files downloaded from the [Human Mortality Database](https://mortality.org)</span></span></span>
 <span class="r-in"><span><span class="va">deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="read_hmd_files.html">read_hmd_files</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Population.txt"</span>, <span class="st">"Mx_1x1.txt"</span><span class="op">)</span><span class="op">)</span></span></span>

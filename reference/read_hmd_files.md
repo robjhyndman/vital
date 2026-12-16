@@ -10,7 +10,7 @@ to parse the files.
 ## Usage
 
 ``` r
-read_hmd_files(files)
+read_hmd_files(files, country = NULL)
 ```
 
 ## Arguments
@@ -27,6 +27,13 @@ read_hmd_files(files)
   countries, all with the same names, then you should put them in
   separate folders to avoid confusion, and to save changing all the
   filenames.
+
+- country:
+
+  Optional vector of country names, one for each file (or a single name
+  applying to all files). If given, it is added to the data as a key
+  variable `Country`, so files for several countries can be read at
+  once. The same variables must be provided for every country.
 
 ## Value
 
@@ -45,5 +52,10 @@ mortality <- read_hmd_files(
   c("Deaths_1x1.txt", "Exposures_1x1.txt", "Population.txt", "Mx_1x1.txt")
 )
 births <- read_hmd_files("Births.txt")
+# Files for two countries, saved in separate folders
+mx <- read_hmd_files(
+  c("AUS/Mx_1x1.txt", "NOR/Mx_1x1.txt"),
+  country = c("Australia", "Norway")
+)
 } # }
 ```

@@ -30,7 +30,7 @@ norway_mortality |>
   dplyr::filter(Sex == "Female") |>
   model(lee_carter = LC(log(Mortality))) |>
   time_components()
-#> # A tsibble: 124 x 3 [1Y]
+#> # A tsibble: 125 x 3 [1Y]
 #> # Key:       Sex [1]
 #>    Sex     Year    kt
 #>    <chr>  <int> <dbl>
@@ -44,5 +44,5 @@ norway_mortality |>
 #>  8 Female  1907  111.
 #>  9 Female  1908  110.
 #> 10 Female  1909  104.
-#> # ℹ 114 more rows
+#> # ℹ 115 more rows
 ```

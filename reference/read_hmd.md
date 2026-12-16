@@ -26,7 +26,11 @@ read_hmd(
 
   Country name or country code as specified by the HMD. For instance,
   Australian data can be obtained using `country = "Australia"` or
-  `country = "AUS"`.
+  `country = "AUS"`. A vector of names or codes can be given to obtain
+  data for several countries. Use `country = "all"` to obtain data for
+  every population in the HMD. This downloads many files, so it is slow.
+  It also includes overlapping populations, such as East Germany, West
+  Germany and Germany.
 
 - username:
 
@@ -44,7 +48,9 @@ read_hmd(
 
 ## Value
 
-`read_hmd` returns a `vital` object combining the downloaded data.
+`read_hmd` returns a `vital` object combining the downloaded data. The
+key variable `Country` contains the names or codes as given in
+`country`, or the country names when `country = "all"`.
 
 ## Details
 
@@ -70,6 +76,11 @@ norway_births <- read_hmd(
   username = "Nora.Weigh@mymail.com",
   password = "FF!5xeEFa6",
   variables = "Births"
+)
+nordic <- read_hmd(
+  country = c("Denmark", "Norway", "Sweden"),
+  username = "Nora.Weigh@mymail.com",
+  password = "FF!5xeEFa6"
 )
 } # }
 ```

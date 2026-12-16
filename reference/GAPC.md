@@ -223,8 +223,8 @@ glance(gapc)
 #> # A tibble: 2 × 6
 #>   Sex    .model loglik deviance  nobs  npar
 #>   <chr>  <chr>   <dbl>    <dbl> <int> <int>
-#> 1 Female cbd1   -7766.    6056.  1345    46
-#> 2 Female cbd2   -7766.    6056.  1345    46
+#> 1 Female cbd1   -7770.    5606.  1420    48
+#> 2 Female cbd2   -7770.    5606.  1420    48
 gapc |>
   dplyr::select(cbd2) |>
   report()
@@ -238,12 +238,12 @@ gapc |>
 #> 
 #> Data:  vital
 #> Series:  Female
-#> Years in fit: 2001 - 2023
+#> Years in fit: 2001 - 2024
 #> Ages in fit: 51 - 110 
 #> 
-#> Log-likelihood:  -7765.57
-#> Deviance:  6055.75
-#> Number of parameters:  46
+#> Log-likelihood:  -7770.24
+#> Deviance:  5605.9
+#> Number of parameters:  48
 gapc |>
   dplyr::select(cbd2) |>
   autoplot()

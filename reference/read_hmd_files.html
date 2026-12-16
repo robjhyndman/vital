@@ -13,7 +13,7 @@ to parse the files."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/h
 
     <a class="navbar-brand me-2" href="../index.html">vital</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +40,7 @@ to parse the files."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/h
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Read data from files downloaded from HMD and construct a <code>vital</code> object for use in other functions</h1>
-      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/v2.1.1/R/hmd.R" class="external-link"><code>R/hmd.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/main/R/hmd.R" class="external-link"><code>R/hmd.R</code></a></small>
       <div class="d-none name"><code>read_hmd_files.Rd</code></div>
     </div>
 
@@ -53,7 +53,7 @@ to parse the files.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">read_hmd_files</span><span class="op">(</span><span class="va">files</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">read_hmd_files</span><span class="op">(</span><span class="va">files</span>, country <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -69,6 +69,13 @@ If the data contains a mixture of age-specific and non-age-specific variables,
 then the non-age-specific data will be repeated for each age. If you have HMD files
 for many countries, all with the same names, then you should put them in separate
 folders to avoid confusion, and to save changing all the filenames.</p></dd>
+
+
+<dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
+<dd><p>Optional vector of country names, one for each file (or a single name
+applying to all files). If given, it is added to the data as a key variable <code>Country</code>,
+so files for several countries can be read at once. The same variables must be
+provided for every country.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -88,6 +95,11 @@ folders to avoid confusion, and to save changing all the filenames.</p></dd>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Deaths_1x1.txt"</span>, <span class="st">"Exposures_1x1.txt"</span>, <span class="st">"Population.txt"</span>, <span class="st">"Mx_1x1.txt"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">births</span> <span class="op">&lt;-</span> <span class="fu">read_hmd_files</span><span class="op">(</span><span class="st">"Births.txt"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Files for two countries, saved in separate folders</span></span></span>
+<span class="r-in"><span><span class="va">mx</span> <span class="op">&lt;-</span> <span class="fu">read_hmd_files</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AUS/Mx_1x1.txt"</span>, <span class="st">"NOR/Mx_1x1.txt"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Australia"</span>, <span class="st">"Norway"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

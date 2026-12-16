@@ -15,7 +15,7 @@ It may be extended to handle other types of data in the future."><link rel="styl
 
     <a class="navbar-brand me-2" href="../index.html">vital</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,7 +42,7 @@ It may be extended to handle other types of data in the future."><link rel="styl
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Read data directly from HFD and construct a <code>vital</code> object for use in other functions</h1>
-      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/v2.1.1/R/hfd.R" class="external-link"><code>R/hfd.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/robjhyndman/vital/blob/main/R/hfd.R" class="external-link"><code>R/hfd.R</code></a></small>
       <div class="d-none name"><code>read_hfd.Rd</code></div>
     </div>
 
@@ -64,7 +64,12 @@ It may be extended to handle other types of data in the future.</p>
 
 
 <dl><dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
-<dd><p>Country code as used by the HFD. For instance, Norway = "NOR".</p></dd>
+<dd><p>Country name or country code as used by the HFD. For instance, Norwegian
+data can be obtained using <code>country = "Norway"</code> or <code>country = "NOR"</code>.
+A vector of names or codes can be given to obtain data for several countries.
+Use <code>country = "all"</code> to obtain data for every population in the HFD. This
+downloads many files, so it is slow. It also includes overlapping populations, such as
+East Germany, West Germany and Germany.</p></dd>
 
 
 <dt id="arg-username">username<a class="anchor" aria-label="anchor" href="#arg-username"></a></dt>
@@ -82,7 +87,9 @@ age-specific fertility rate (asfrRR) is downloaded.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><code>read_hfd</code> returns a <code>vital</code> object combining the downloaded data.</p>
+    <p><code>read_hfd</code> returns a <code>vital</code> object combining the downloaded data. The
+key variable <code>Country</code> contains the names or codes as given in <code>country</code>, or the
+country names when <code>country = "all"</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -99,6 +106,11 @@ HFD website (<a href="https://www.humanfertility.org" class="external-link">http
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">norway</span> <span class="op">&lt;-</span> <span class="fu">read_hfd</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  country <span class="op">=</span> <span class="st">"NOR"</span>,</span></span>
+<span class="r-in"><span>  username <span class="op">=</span> <span class="st">"Nora.Weigh@mymail.com"</span>,</span></span>
+<span class="r-in"><span>  password <span class="op">=</span> <span class="st">"FF!5xeEFa6"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">nordic</span> <span class="op">&lt;-</span> <span class="fu">read_hfd</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  country <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Denmark"</span>, <span class="st">"Norway"</span>, <span class="st">"Sweden"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  username <span class="op">=</span> <span class="st">"Nora.Weigh@mymail.com"</span>,</span></span>
 <span class="r-in"><span>  password <span class="op">=</span> <span class="st">"FF!5xeEFa6"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>

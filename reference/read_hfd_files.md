@@ -10,7 +10,7 @@ to parse the files.
 ## Usage
 
 ``` r
-read_hfd_files(files)
+read_hfd_files(files, country = NULL)
 ```
 
 ## Arguments
@@ -28,6 +28,13 @@ read_hfd_files(files)
   separate folders to avoid confusion, and to save changing all the
   filenames.
 
+- country:
+
+  Optional vector of country names, one for each file (or a single name
+  applying to all files). If given, it is added to the data as a key
+  variable `Country`, so files for several countries can be read at
+  once. The same variables must be provided for every country.
+
 ## Value
 
 `read_hfd_files` returns a `vital` object combining the downloaded data.
@@ -42,5 +49,10 @@ Rob J Hyndman
 if (FALSE) { # \dontrun{
 # File downloaded from the [Human Fertility Database](https://www.humanfertility.org)
 fertility <- read_hfd_files("NORasfrRR.txt")
+# Files for two countries
+fertility <- read_hfd_files(
+  c("NORasfrRR.txt", "SWEasfrRR.txt"),
+  country = c("Norway", "Sweden")
+)
 } # }
 ```

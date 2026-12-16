@@ -18,7 +18,13 @@ read_hfd(country, username, password, variables = "asfrRR")
 
 - country:
 
-  Country code as used by the HFD. For instance, Norway = "NOR".
+  Country name or country code as used by the HFD. For instance,
+  Norwegian data can be obtained using `country = "Norway"` or
+  `country = "NOR"`. A vector of names or codes can be given to obtain
+  data for several countries. Use `country = "all"` to obtain data for
+  every population in the HFD. This downloads many files, so it is slow.
+  It also includes overlapping populations, such as East Germany, West
+  Germany and Germany.
 
 - username:
 
@@ -35,7 +41,9 @@ read_hfd(country, username, password, variables = "asfrRR")
 
 ## Value
 
-`read_hfd` returns a `vital` object combining the downloaded data.
+`read_hfd` returns a `vital` object combining the downloaded data. The
+key variable `Country` contains the names or codes as given in
+`country`, or the country names when `country = "all"`.
 
 ## Details
 
@@ -53,6 +61,11 @@ Rob J Hyndman
 if (FALSE) { # \dontrun{
 norway <- read_hfd(
   country = "NOR",
+  username = "Nora.Weigh@mymail.com",
+  password = "FF!5xeEFa6"
+)
+nordic <- read_hfd(
+  country = c("Denmark", "Norway", "Sweden"),
   username = "Nora.Weigh@mymail.com",
   password = "FF!5xeEFa6"
 )
