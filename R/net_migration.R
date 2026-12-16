@@ -29,6 +29,8 @@ net_migration <- function(deaths, births) {
   # Stop if not vital objects
   stopifnot(inherits(deaths, "vital"))
   stopifnot(inherits(births, "vital"))
+  deaths <- ungroup(deaths)
+  births <- ungroup(births)
   # Get keys and index variables
   death_keys <- key_vars(deaths)
   death_idx <- index_var(deaths)

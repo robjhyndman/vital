@@ -206,3 +206,12 @@ test_that("a missing infant mortality rate is interpolated", {
   expect_warning(ex <- life_expectancy(nf)$ex, "interpolated")
   expect_equal(ex, life_expectancy(filled)$ex)
 })
+
+test_that("life_table() and net_migration() ignore grouping", {
+  nor <- norway_mortality |>
+    dplyr::filter(Year > 2020, Sex != "Total")
+  grouped <- dplyr::group_by(nor, Sex)
+  expect_equal(life_table(grouped), life_table(nor))
+  births <- norway_births |> dplyr::filter(Year > 2020, Sex != "Total")
+  expect_equal(net_migration(grouped, births), net_migration(nor, births))
+})

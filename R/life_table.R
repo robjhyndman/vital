@@ -29,6 +29,7 @@
 #' @export
 
 life_table <- function(.data, mortality) {
+  .data <- ungroup(.data)
   # Mortality variable
   mortality_quo <- enquo(mortality)
   if (!quo_is_missing(mortality_quo)) {

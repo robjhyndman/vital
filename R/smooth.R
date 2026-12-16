@@ -463,6 +463,7 @@ smooth_vital <- function(.data, .var, age_spacing, smooth_fn, ...) {
   index <- tsibble::index_var(.data)
   # Keys including age
   keys <- tsibble::key_vars(.data)
+  .data <- ungroup(.data)
   attrx <- vital_var_list(.data)
   age <- attrx$age
   if (is.null(age)) {
