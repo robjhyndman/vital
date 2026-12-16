@@ -115,15 +115,11 @@ undo_centred <- function(.data, .var, key, times, combine, label) {
   }
   .data$.gm <- NULL
   vvar <- v$attr_data
-  output <- as_vital(
+  output <- restore_vital(
     .data,
+    vvar,
     index = v$index,
     key = all_of(v$keys),
-    .age = vvar$age,
-    .population = vvar$population,
-    .sex = vvar$sex,
-    .deaths = vvar$deaths,
-    .births = vvar$births,
     reorder = TRUE
   )
   if (fable) {

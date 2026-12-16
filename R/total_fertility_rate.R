@@ -55,10 +55,5 @@ total_fertility_rate <- function(.data, fertility) {
   out$tfr <- tfr
   out |>
     as_tsibble(index = index, key = all_of(keys_noage)) |>
-    as_vital(
-      .sex = vital_names$sex,
-      .births = vital_names$births,
-      .population = vital_names$population,
-      reorder = TRUE
-    )
+    restore_vital(vital_names, reorder = TRUE)
 }

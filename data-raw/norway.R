@@ -5,7 +5,7 @@ library(dplyr)
 # HFD Norwegian data as downloaded from humanfertility.org (last modified 9 March 2026)
 # Only include data from 1900 onwards to keep size down
 
-# The population variable is Exposures, as used to compute the mortality rates.
+# Exposures are used to compute the mortality rates.
 # Population contains the population on 1 January. It is available for one more year
 # than the other variables, but that year is omitted as it has no deaths or rates.
 norway_mortality <- read_hmd_files(here::here(
@@ -30,7 +30,7 @@ norway_fertility <- read_hfd_files(here::here("data-raw", "NORasfrRR.txt")) |>
       select(Year, Age, Exposures),
     by = c("Year", "Age")
   ) |>
-  as_vital(.population = "Exposures", reorder = TRUE)
+  as_vital(.exposure = "Exposures", reorder = TRUE)
 
 usethis::use_data(norway_mortality, overwrite = TRUE)
 usethis::use_data(norway_births, overwrite = TRUE)

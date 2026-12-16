@@ -128,7 +128,7 @@ test_that("collapse_ages recomputes rates from population when counts are missin
   f <- norway_fertility |>
     filter(Year == 2000) |>
     mutate(Population = 1000 + Age) |>
-    as_vital(.population = "Population")
+    as_vital(.exposure = "Population")
   out_f <- collapse_ages(f, max_age = 45)
   top_f <- f |> filter(Age >= 45)
   expect_equal(

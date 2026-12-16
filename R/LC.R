@@ -15,9 +15,9 @@
 #'   `"dxt"` (BMS method),
 #'   `"e0"` (Lee-Miller method based on life expectancy) and
 #'   `"none"`. If omitted, `"dt"` is used when the data contain deaths and
-#'   population (see [vital_vars()]), and `"none"` otherwise, or when the data
+#'   exposures or population (see [vital_vars()]), and `"none"` otherwise, or when the data
 #'   contain product-ratios from [make_pr()]. The `"dt"` and
-#'   `"dxt"` methods require deaths and population. With `"dt"` and `"e0"`, there
+#'   `"dxt"` methods require deaths and exposures (or population). With `"dt"` and `"e0"`, there
 #'   may be years in which no \eqn{k_t} reproduces the observed deaths or life
 #'   expectancy. A warning names these years, and they are listed by `report()`;
 #'   they use the closest \eqn{k_t} found, or the unadjusted value if it is closer.
@@ -85,8 +85,7 @@ train_lc <- function(
   # Variable names
   indexvar <- index_var(.data)
   vvar <- vital_var_list(.data)
-  measures <- measured_vars(.data)
-  measures <- measures[!(measures %in% c(vvar$age, vvar$population))]
+  measures <- setdiff(measured_vars(.data), vvar$age)
   measures <- measures[1]
 
   # Compute Lee-Carter model
@@ -94,7 +93,7 @@ train_lc <- function(
     .data,
     sex = sex,
     age = vvar$age,
-    pop = vvar$population,
+    pop = exposure_var(.data),
     deaths = vvar$deaths,
     rates = measures,
     adjust = adjust,
@@ -260,7 +259,7 @@ lca <- function(
     adjust <- if (counts_available) "dt" else "none"
   } else if (adjust %in% c("dt", "dxt") && !counts_available) {
     stop(
-      "adjust = \"", adjust, "\" requires deaths and population variables. ",
+      "adjust = \"", adjust, "\" requires deaths and exposure variables. ",
       "Use adjust = \"none\" or \"e0\" instead."
     )
   }

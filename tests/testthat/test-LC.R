@@ -220,7 +220,7 @@ test_that("LC only adjusts to deaths when deaths and population are available", 
   expect_true(all(is.na(unlist(glance(fit)[c("base_deviance", "total_deviance")]))))
   expect_error(
     fert |> model(lc = LC(log(Fertility), adjust = "dt"), .safely = FALSE),
-    "requires deaths and population"
+    "requires deaths and exposure"
   )
   mort <- norway_mortality |>
     dplyr::filter(Sex == "Female", Year > 2000)

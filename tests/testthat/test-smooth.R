@@ -90,7 +90,7 @@ test_that("smoothing checks its inputs", {
 
 test_that("smooth_mortality works without population and below the monotonic age", {
   nf <- norway_mortality |> dplyr::filter(Sex == "Female", Year == 2000)
-  no_pop <- smooth_mortality(as_vital(nf, .population = NULL), Mortality)
+  no_pop <- smooth_mortality(as_vital(nf, .population = NULL, .exposure = NULL), Mortality)
   expect_true(all(is.finite(no_pop$.smooth)))
   young <- smooth_mortality(dplyr::filter(nf, Age < 60), Mortality, b = 65)
   expect_true(all(is.finite(young$.smooth)))
@@ -161,7 +161,7 @@ test_that("smooth_fertility reproduces the observed births", {
     dplyr::mutate(Pop = 200)
   set.seed(1)
   nf$Rate <- stats::rpois(NROW(nf), nf$Fertility * nf$Pop) / nf$Pop
-  nf <- as_vital(nf, .age = "Age", .population = "Pop")
+  nf <- as_vital(nf, .age = "Age", .exposure = "Pop")
   expect_gt(mean(nf$Rate == 0), 0.1)
   sm <- smooth_fertility(nf, Rate)
   expect_equal(

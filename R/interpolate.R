@@ -100,8 +100,7 @@ interpolate_fitted <- function(object, new_data) {
   vvar <- vital_var_list(new_data)
   agevar <- vvar$age
   timevar <- index_var(new_data)
-  measures <- measured_vars(new_data)
-  measures <- measures[!(measures %in% c(agevar, vvar$population))]
+  measures <- setdiff(measured_vars(new_data), agevar)
   measure <- measures[1]
   fits <- as_tibble(object$fitted)[c(agevar, timevar, ".fitted")]
   output <- as_tibble(new_data) |>

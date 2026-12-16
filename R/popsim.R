@@ -10,7 +10,9 @@
 #' Hyndman and Booth (2008) Stochastic population forecasts using functional data
 #' models for mortality, fertility and migration. *International Journal of Forecasting*, 24(3), 323-342.
 #'
-#' @param starting_population A `vital` object with the age-sex-specific starting population.
+#' @param starting_population A `vital` object with the age-sex-specific starting population
+#' on 1 January. This must be the population variable of the object (see [vital_vars()]),
+#' which can be set using `as_vital(.population = )`. Mid-year exposures should not be used.
 #' @param mortality_model A `mable` object containing an age-sex-specific model for mortality rates,
 #' trained on data up to the year of the starting population. If NULL, there are zero future deaths.
 #' @param fertility_model A `mable` object containing an age-specific model for fertility rates,
@@ -24,9 +26,6 @@
 #' variable of the `starting_population`. This is needed when computing births
 #' from the fertility rates. If missing, the function will try to identify the
 #' most likely value automatically.
-#' @param population Character string giving the name of the variable in `starting_population`
-#' containing the population at 1 January. If `NULL`, the variable named `Population` is used if
-#' there is one, and otherwise the population variable of `starting_population` (see [vital_vars()]).
 #' @return A `vital` object containing the simulated future population.
 #' @examples
 #' # Norwegian data, with ages above 100 combined
@@ -60,8 +59,7 @@ generate_population <- function(
   migration_model = NULL,
   h = 10,
   n_reps = 1000,
-  female = NULL,
-  population = NULL
+  female = NULL
 ) {
   # Check inputs
   if (!inherits(starting_population, "vital")) {
@@ -99,7 +97,7 @@ generate_population <- function(
   }
   indexvar <- index_var(starting_population)
   vvars <- vital_var_list(starting_population)
-  vvars$population <- january_population(starting_population, population)
+  vvars$population <- population_var(starting_population)
   # Populations are advanced one year of age per year
   ages <- sort(unique(starting_population[[vvars$age]]))
   if (length(ages) < 3 || any(diff(ages) != 1)) {

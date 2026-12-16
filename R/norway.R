@@ -43,8 +43,8 @@ NULL
 #'
 #' `norway_mortality` is an annual `vital` covering the years 1900-2024, from the
 #' Human Mortality Database (last modified 9 September 2025). `Exposures` contains the exposures
-#' to risk used to compute the mortality rates, and is the population variable of the object
-#' (see [vital_vars()]). `Population` contains the population on 1 January.
+#' to risk used to compute the mortality rates, while `Population` contains the population on
+#' 1 January (see [vital_vars()]).
 #'
 #' @name norway_mortality
 #' @rdname norway_births

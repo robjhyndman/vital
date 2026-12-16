@@ -7,13 +7,13 @@
 #'
 #' `smooth_mortality()` use penalized regression splines applied to log mortality
 #' with a monotonicity constraint above age `b`. The methodology is based on Wood (1994).
-#' If `.data` has a population variable (see [vital_vars()]), the curves maximise the
-#' penalized Poisson likelihood of the deaths (rate times population), so ages with
+#' If `.data` has an exposure or population variable (see [vital_vars()]), the curves maximise the
+#' penalized Poisson likelihood of the deaths (rate times exposure), so ages with
 #' no deaths are included in the fit. Otherwise, the log rates are smoothed directly,
 #' with rates of zero replaced by half the smallest positive rate.
 #' `smooth_fertility()` uses penalized regression splines applied to log fertility with a
 #' concavity constraint, maximising the penalized Poisson likelihood of the births (rate
-#' times population). Rates can be per woman or per 1000 women. If there is no population
+#' times exposure). Rates can be per woman or per 1000 women. If there is neither
 #' variable, weighted regression B-splines with a concavity constraint are used instead,
 #' based on He and Ng (1999). The function `smooth_loess()` uses locally quadratic
 #' regression, while `smooth_spline()` uses penalized regression splines.
@@ -24,7 +24,7 @@
 #' @param b Lower age for monotonicity. Above this, the smooth curve is assumed to be monotonically increasing.
 #' @param k Number of knots to use for penalized regression spline estimate.
 #' @param span Span for loess smooth.
-#' @param lambda Penalty for constrained regression spline. Only used if `.data` has no population variable.
+#' @param lambda Penalty for constrained regression spline. Only used if `.data` has no exposure or population variable.
 #' @return vital with added columns containing smoothed values and their standard errors
 #' @references Hyndman, R.J., and Ullah, S. (2007) Robust forecasting of
 #' mortality and fertility rates: a functional data approach.
@@ -468,7 +468,7 @@ smooth_vital <- function(.data, .var, age_spacing, smooth_fn, ...) {
   if (is.null(age)) {
     stop("No age variable found")
   }
-  pop <- attrx$population
+  pop <- exposure_var(.data)
   # Drop Age as a key and nest results
   keys_noage <- non_age_keys(.data)
   # Turn .var into character
@@ -501,16 +501,7 @@ smooth_vital <- function(.data, .var, age_spacing, smooth_fn, ...) {
   out <- left_join(out, as_tibble(.data), by = c(index, keys_noage, age))
   cols <- c(colnames(.data), ".smooth", ".smooth_se")
   out[cols] |>
-    as_vital(
-      index = index,
-      key = all_of(keys),
-      .age = age,
-      .sex = attrx$sex,
-      .population = attrx$population,
-      .deaths = attrx$deaths,
-      .births = attrx$births,
-      reorder = TRUE
-    )
+    restore_vital(attrx, index = index, key = all_of(keys), reorder = TRUE)
 }
 
 # Weights for smoothing rates, inversely proportional to their variances on

@@ -126,15 +126,11 @@ make_centred <- function(.data, .var, key, centre, deviation, label) {
   gm$.gm <- NULL
   .data <- dplyr::bind_rows(.data, gm)
 
-  as_vital(
+  restore_vital(
     .data,
+    v$attr_data,
     index = v$index,
     key = all_of(v$keys),
-    .age = v$attr_data$age,
-    .population = v$attr_data$population,
-    .sex = v$attr_data$sex,
-    .deaths = v$attr_data$deaths,
-    .births = v$attr_data$births,
     reorder = TRUE
   )
 }

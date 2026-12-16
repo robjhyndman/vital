@@ -11,12 +11,13 @@ generate_population(
   migration_model = NULL,
   h = 10,
   n_reps = 1000,
-  female = NULL,
-  population = NULL
+  female = NULL
 )
 }
 \arguments{
-\item{starting_population}{A \code{vital} object with the age-sex-specific starting population.}
+\item{starting_population}{A \code{vital} object with the age-sex-specific starting population
+on 1 January. This must be the population variable of the object (see \code{\link[=vital_vars]{vital_vars()}}),
+which can be set using \code{as_vital(.population = )}. Mid-year exposures should not be used.}
 
 \item{mortality_model}{A \code{mable} object containing an age-sex-specific model for mortality rates,
 trained on data up to the year of the starting population. If NULL, there are zero future deaths.}
@@ -36,10 +37,6 @@ end of the year, as returned by \code{\link[=net_migration]{net_migration()}}. I
 variable of the \code{starting_population}. This is needed when computing births
 from the fertility rates. If missing, the function will try to identify the
 most likely value automatically.}
-
-\item{population}{Character string giving the name of the variable in \code{starting_population}
-containing the population at 1 January. If \code{NULL}, the variable named \code{Population} is used if
-there is one, and otherwise the population variable of \code{starting_population} (see \code{\link[=vital_vars]{vital_vars()}}).}
 }
 \value{
 A \code{vital} object containing the simulated future population.

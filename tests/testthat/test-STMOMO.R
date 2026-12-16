@@ -262,7 +262,7 @@ test_that("GAPC models check their data", {
     "Deaths variable is required"
   )
   expect_error(
-    model(as_vital(nor, .population = NULL), lc2 = LC2(Mortality), .safely = FALSE),
-    "Population variable is required"
+    model(as_vital(nor, .population = NULL, .exposure = NULL), lc2 = LC2(Mortality), .safely = FALSE),
+    "Exposure variable is required"
   )
 })

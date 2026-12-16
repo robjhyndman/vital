@@ -431,8 +431,7 @@ train_stmomo <- function(
 
   # Variable names
   vvar <- vital_var_list(.data)
-  measures <- measured_vars(.data)
-  measures <- measures[!(measures %in% c(vvar$age, vvar$population))]
+  measures <- setdiff(measured_vars(.data), vvar$age)
   measures <- measures[1]
 
   # Compute StMoMo model
@@ -606,8 +605,9 @@ vital_to_stmomo <- function(.data) {
   if (!("deaths" %in% names(vvar))) {
     stop("Deaths variable is required")
   }
-  if (!("population" %in% names(vvar))) {
-    stop("Population variable is required")
+  exposure <- exposure_var(.data)
+  if (is.null(exposure)) {
+    stop("Exposure variable is required")
   }
   ages <- sort(unique(.data[[vvar$age]]))
   years <- sort(unique(.data[[indexvar]]))
@@ -623,7 +623,7 @@ vital_to_stmomo <- function(.data) {
     ncol = length(years)
   ))
   Ext <- matrix(
-    .data[[vvar$population]],
+    .data[[exposure]],
     nrow = length(ages),
     ncol = length(years)
   )

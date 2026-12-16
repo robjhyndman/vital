@@ -264,20 +264,9 @@ estimate.vital <- function(.data, .model, sex, ...) {
   parsed <- parse_model(.model)
   .dt_attr <- attributes(.data)
   vvar <- vital_var_list(.data)
-  agevar <- vvar$age
-  popvar <- vvar$population
-  deathsvar <- vvar$deaths
-  birthsvar <- vvar$births
-  age <- .data[[agevar]]
-  if (!is.null(popvar)) {
-    pop <- .data[[popvar]]
-  }
-  if (!is.null(deathsvar)) {
-    deaths <- .data[[deathsvar]]
-  }
-  if (!is.null(birthsvar)) {
-    births <- .data[[birthsvar]]
-  }
+  # Variables needed by some models, in addition to the response
+  extra <- unlist(vvar[c("age", "population", "exposure", "deaths", "births")])
+  extra <- as.list(as_tibble(.data))[extra]
   resp <- map(
     parsed$expressions,
     eval_tidy,
@@ -286,16 +275,7 @@ estimate.vital <- function(.data, .model, sex, ...) {
   )
   .data <- unclass(.data)[c(index_var(.data), key_vars(.data))]
   .data[map_chr(parsed$expressions, rlang::expr_name)] <- resp
-  .data[[agevar]] <- age
-  if (!is.null(popvar)) {
-    .data[[popvar]] <- pop
-  }
-  if (!is.null(deathsvar)) {
-    .data[[deathsvar]] <- deaths
-  }
-  if (!is.null(birthsvar)) {
-    .data[[birthsvar]] <- births
-  }
+  .data[names(extra)] <- extra
   attributes(.data) <- c(
     attributes(.data),
     .dt_attr[setdiff(

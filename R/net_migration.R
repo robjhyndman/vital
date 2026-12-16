@@ -1,14 +1,12 @@
 #' Calculate net migration from a vital object
 #'
 #' @param deaths A vital object containing at least a time index, age,
-#' population at 1 January, and death rates.
+#' population at 1 January, and death rates. The population must be the population variable
+#' of the object (see [vital_vars()]), which can be set using `as_vital(.population = )`.
+#' Mid-year exposures should not be used.
 #' @param births A vital object containing at least a time index and number of births per time period.
 #' It is assumed that the same keys other than age
 #' are present in both objects.
-#' @param population Character string giving the name of the variable in `deaths` containing the
-#' population at 1 January. If `NULL`, the variable named `Population` is used if there is one,
-#' and otherwise the population variable of `deaths` (see [vital_vars()]). Mid-year exposures
-#' should not be used.
 #' @return A vital object containing population, estimated deaths (not actual deaths) and net migration.
 #' Net migration at age x in year t is for the cohort aged x at the end of year t (on 1 January
 #' of year t+1), so it equals the population aged x on 1 January of year t+1, minus the cohort's
@@ -27,7 +25,7 @@
 #' mig <- net_migration(deaths, births)
 #' }
 #' @export
-net_migration <- function(deaths, births, population = NULL) {
+net_migration <- function(deaths, births) {
   # Stop if not vital objects
   stopifnot(inherits(deaths, "vital"))
   stopifnot(inherits(births, "vital"))
@@ -45,7 +43,7 @@ net_migration <- function(deaths, births, population = NULL) {
     deathsvar <- "Deaths"
   }
   agevar <- dvvar$age
-  popvar <- january_population(deaths, population)
+  popvar <- population_var(deaths)
   birthsvar <- bvvar$births
   bpopvar <- bvvar$population
 
@@ -123,30 +121,4 @@ net_migration <- function(deaths, births, population = NULL) {
       .population = popvar,
       reorder = TRUE
     )
-}
-
-# Name of the variable containing the population at 1 January. The population
-# variable of a vital is often the exposures, as used to compute rates.
-january_population <- function(.data, population = NULL) {
-  if (!is.null(population)) {
-    if (!is.character(population) || length(population) != 1L || !(population %in% colnames(.data))) {
-      stop("population must be the name of a variable in the data", call. = FALSE)
-    }
-    return(population)
-  }
-  if ("Population" %in% colnames(.data)) {
-    return("Population")
-  }
-  population <- vital_var_list(.data)$population
-  if (is.null(population)) {
-    stop("No population variable found", call. = FALSE)
-  }
-  if (grepl("^exposure", population, ignore.case = TRUE)) {
-    warning(
-      "Using ", population, " as the population at 1 January. ",
-      "Use the population argument to specify a different variable.",
-      call. = FALSE
-    )
-  }
-  population
 }

@@ -13,6 +13,7 @@ vital(
   .deaths = NULL,
   .births = NULL,
   .population = NULL,
+  .exposure = NULL,
   regular = TRUE,
   .drop = TRUE
 )
@@ -34,7 +35,13 @@ and \code{\link[=c]{c()}} for multiple variables. It works with tidy selector
 
 \item{.births}{Character string with name of births variable}
 
-\item{.population}{Character string with name of population variable}
+\item{.population}{Character string with name of variable containing the population
+on 1 January, as needed by \code{\link[=net_migration]{net_migration()}} and \code{\link[=generate_population]{generate_population()}}.}
+
+\item{.exposure}{Character string with name of variable containing the exposure to
+risk (often the mid-year population), as needed when computing rates, smoothing
+rates and fitting some models. If there is no exposure variable, the population
+variable is used instead.}
 
 \item{regular}{Regular time interval (\code{TRUE}) or irregular (\code{FALSE}). The interval
 is determined by the greatest common divisor of index column, if \code{TRUE}.}
@@ -49,7 +56,7 @@ A vital object is a type of tsibble that contains vital statistics such as
 births, deaths, and population counts, and mortality and fertility rates.
 It is a tsibble with a special class that allows for special methods to be used.
 The object has an attribute that stores variables names needed for some functions,
-including age, sex, births, deaths and population.
+including age, sex, births, deaths, population and exposure.
 }
 \examples{
 # create a vital with only age as a key

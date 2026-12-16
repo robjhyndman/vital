@@ -88,8 +88,7 @@ train_fdm <- function(
   indexvar <- index_var(.data)
   vvar <- vital_var_list(.data)
   agevar <- vvar$age
-  measures <- measured_vars(.data)
-  measures <- measures[!(measures %in% c(agevar, vvar$population))]
+  measures <- setdiff(measured_vars(.data), agevar)
   measures <- measures[1]
   out <- fdm(
     .data,
@@ -283,8 +282,7 @@ fdm <- function(
   indexvar <- index_var(data)
   vvar <- vital_var_list(data)
   agevar <- vvar$age
-  measures <- measured_vars(data)
-  measures <- measures[!(measures %in% c(agevar, vvar$population))]
+  measures <- setdiff(measured_vars(data), agevar)
   measures <- measures[1]
 
   # Create rates matrix

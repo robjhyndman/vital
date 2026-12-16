@@ -4,20 +4,17 @@
 \alias{net_migration}
 \title{Calculate net migration from a vital object}
 \usage{
-net_migration(deaths, births, population = NULL)
+net_migration(deaths, births)
 }
 \arguments{
 \item{deaths}{A vital object containing at least a time index, age,
-population at 1 January, and death rates.}
+population at 1 January, and death rates. The population must be the population variable
+of the object (see \code{\link[=vital_vars]{vital_vars()}}), which can be set using \code{as_vital(.population = )}.
+Mid-year exposures should not be used.}
 
 \item{births}{A vital object containing at least a time index and number of births per time period.
 It is assumed that the same keys other than age
 are present in both objects.}
-
-\item{population}{Character string giving the name of the variable in \code{deaths} containing the
-population at 1 January. If \code{NULL}, the variable named \code{Population} is used if there is one,
-and otherwise the population variable of \code{deaths} (see \code{\link[=vital_vars]{vital_vars()}}). Mid-year exposures
-should not be used.}
 }
 \value{
 A vital object containing population, estimated deaths (not actual deaths) and net migration.

@@ -23,9 +23,9 @@ Possibilities are
 \code{"dxt"} (BMS method),
 \code{"e0"} (Lee-Miller method based on life expectancy) and
 \code{"none"}. If omitted, \code{"dt"} is used when the data contain deaths and
-population (see \code{\link[=vital_vars]{vital_vars()}}), and \code{"none"} otherwise, or when the data
+exposures or population (see \code{\link[=vital_vars]{vital_vars()}}), and \code{"none"} otherwise, or when the data
 contain product-ratios from \code{\link[=make_pr]{make_pr()}}. The \code{"dt"} and
-\code{"dxt"} methods require deaths and population. With \code{"dt"} and \code{"e0"}, there
+\code{"dxt"} methods require deaths and exposures (or population). With \code{"dt"} and \code{"e0"}, there
 may be years in which no \eqn{k_t} reproduces the observed deaths or life
 expectancy. A warning names these years, and they are listed by \code{report()};
 they use the closest \eqn{k_t} found, or the unadjusted value if it is closer.}

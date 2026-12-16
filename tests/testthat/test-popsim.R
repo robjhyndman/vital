@@ -96,7 +96,7 @@ test_that("generate_population uses the vital variable names", {
   births2 <- norway_births |>
     dplyr::filter(Year > 2015) |>
     dplyr::rename(year = Year, sex = Sex)
-  mig2 <- net_migration(pop2, births2, population = "jan_pop") |>
+  mig2 <- net_migration(pop2, births2) |>
     make_sd(NetMigration, key = sex) |>
     model(m = FMEAN(NetMigration))
   set.seed(1)
@@ -106,8 +106,7 @@ test_that("generate_population uses the vital variable names", {
     fertility_model = fert2,
     migration_model = mig2,
     h = 2,
-    n_reps = 3,
-    population = "jan_pop"
+    n_reps = 3
   ) |>
     suppressWarnings()
   expect_identical(tsibble::index_var(out), "year")
@@ -344,16 +343,17 @@ test_that("generate_population identifies the female sex", {
 
 test_that("generate_population starts from the population at 1 January", {
   start <- pop |> dplyr::filter(Year == max(Year))
-  expect_identical(vital_vars(start)[["population"]], "Exposures")
   # With no births, deaths or migration, everyone gets one year older
-  survivors <- function(...) {
-    out <- generate_population(..., h = 1, n_reps = 1)
-    names(out)[names(out) == vital_vars(out)[["population"]]] <- "N"
-    out$N[out$Age == 51 & out$Sex == "Female"]
-  }
   row <- start |> dplyr::filter(Age == 50, Sex == "Female")
   expect_false(round(row$Exposures) == row$Population)
-  expect_equal(survivors(start), row$Population)
-  # Any variable can be used
-  expect_equal(survivors(start, population = "Exposures"), round(row$Exposures))
+  out <- start |>
+    dplyr::rename(Befolkning = Population) |>
+    generate_population(h = 1, n_reps = 1)
+  expect_identical(vital_vars(out)[["population"]], "Befolkning")
+  expect_equal(out$Befolkning[out$Age == 51 & out$Sex == "Female"], row$Population)
+  # Exposures are not used instead
+  expect_error(
+    generate_population(dplyr::select(start, -Population), h = 1, n_reps = 1),
+    "No population variable found"
+  )
 })

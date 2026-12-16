@@ -24,8 +24,8 @@ Ages 12 and 55 are open age groups (12 and under, 55 and over).
 
 \code{norway_mortality} is an annual \code{vital} covering the years 1900-2024, from the
 Human Mortality Database (last modified 9 September 2025). \code{Exposures} contains the exposures
-to risk used to compute the mortality rates, and is the population variable of the object
-(see \code{\link[=vital_vars]{vital_vars()}}). \code{Population} contains the population on 1 January.
+to risk used to compute the mortality rates, while \code{Population} contains the population on
+1 January (see \code{\link[=vital_vars]{vital_vars()}}).
 }
 \examples{
 library(ggplot2)

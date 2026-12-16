@@ -3,9 +3,10 @@
 #' Collapse upper ages into a single age group. Counts are summed while
 #' rates are recomputed where possible.
 #' @details If the object includes deaths,
-#' population and mortality rates, then deaths and population are summed and
-#' mortality rates are recomputed as deaths/population. But if the object contains
-#' mortality rates but not deaths and population, then the last rate remains
+#' exposures and mortality rates, then deaths and exposures are summed and
+#' mortality rates are recomputed as deaths/exposures. The population variable is used
+#' if there is no exposure variable (see [vital_vars()]). But if the object contains
+#' mortality rates but neither exposures nor population, then the last rate remains
 #' unchanged (and a warning is generated).
 #'
 #' @param .data A vital object including an age variable
@@ -37,10 +38,9 @@ collapse_ages <- function(.data, max_age = 100) {
   keys_noage <- non_age_keys(.data)
 
   # Identify other columns
-  pop <- attr_data$population
+  pop <- exposure_var(.data)
   deaths <- attr_data$deaths
   births <- attr_data$births
-  sex <- attr_data$sex
   rates <- find_measures(.data, c("mx", "mortality", "fx", "fertility", "rate"))
 
   # Compute death and birth counts if they are missing
@@ -97,15 +97,7 @@ collapse_ages <- function(.data, max_age = 100) {
   }
 
   # Return result
-  return(as_vital(
-    collapsed,
-    .age = age,
-    .sex = sex,
-    .deaths = deaths,
-    .births = births,
-    .population = pop,
-    reorder = TRUE
-  )[, colnames])
+  restore_vital(collapsed, attr_data, reorder = TRUE)[, colnames]
 }
 
 collapse_age_vector <- function(x, ages, max_age, truncate = FALSE) {

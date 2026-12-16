@@ -22,9 +22,10 @@ rates are recomputed where possible.
 }
 \details{
 If the object includes deaths,
-population and mortality rates, then deaths and population are summed and
-mortality rates are recomputed as deaths/population. But if the object contains
-mortality rates but not deaths and population, then the last rate remains
+exposures and mortality rates, then deaths and exposures are summed and
+mortality rates are recomputed as deaths/exposures. The population variable is used
+if there is no exposure variable (see \code{\link[=vital_vars]{vital_vars()}}). But if the object contains
+mortality rates but neither exposures nor population, then the last rate remains
 unchanged (and a warning is generated).
 }
 \examples{

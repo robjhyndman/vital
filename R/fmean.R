@@ -35,8 +35,7 @@ train_fmean <- function(.data, ...) {
   indexvar <- index_var(.data)
   vvar <- vital_var_list(.data)
   agevar <- vvar$age
-  measures <- measured_vars(.data)
-  measures <- measures[!(measures %in% c(agevar, vvar$population))]
+  measures <- setdiff(measured_vars(.data), agevar)
   measure <- measures[1]
   ave_measure <- .data |>
     as_tibble() |>

@@ -222,7 +222,7 @@ benchmarks |>
   forecast(h = 10)
 ```
 
-Generalized age-period-cohort (GAPC) models [@stmomo] are fitted using the StMoMo package. These include `LC2()` (an alternative Lee-Carter model that allows zero rates), `CBD()`, `APC()`, `RH()`, `M7()`, `PLAT()`, and the general `GAPC()` function. They are fitted to the deaths and population variables, and require annual data. For example, the Cairns-Blake-Dowd model is designed for older ages.
+Generalized age-period-cohort (GAPC) models [@stmomo] are fitted using the StMoMo package. These include `LC2()` (an alternative Lee-Carter model that allows zero rates), `CBD()`, `APC()`, `RH()`, `M7()`, `PLAT()`, and the general `GAPC()` function. They are fitted to the deaths and exposure variables, and require annual data. For example, the Cairns-Blake-Dowd model is designed for older ages.
 
 ```{r cbd, fig.cap="", fig.alt="Components of the Cairns-Blake-Dowd model for mortality in Norway."}
 cbd <- nor |>

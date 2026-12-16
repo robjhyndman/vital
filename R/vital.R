@@ -4,7 +4,7 @@
 #' births, deaths, and population counts, and mortality and fertility rates.
 #' It is a tsibble with a special class that allows for special methods to be used.
 #' The object has an attribute that stores variables names needed for some functions,
-#' including age, sex, births, deaths and population.
+#' including age, sex, births, deaths, population and exposure.
 #' @param key Variable(s) that uniquely determine time indices. NULL for empty key,
 #' and [c()] for multiple variables. It works with tidy selector
 #' (e.g. [tidyselect::starts_with()])
@@ -14,7 +14,12 @@
 #' @param .sex Character string with name of sex variable
 #' @param .deaths Character string with name of deaths variable
 #' @param .births Character string with name of births variable
-#' @param .population Character string with name of population variable
+#' @param .population Character string with name of variable containing the population
+#' on 1 January, as needed by [net_migration()] and [generate_population()].
+#' @param .exposure Character string with name of variable containing the exposure to
+#' risk (often the mid-year population), as needed when computing rates, smoothing
+#' rates and fitting some models. If there is no exposure variable, the population
+#' variable is used instead.
 #' @param regular	Regular time interval (`TRUE`) or irregular (`FALSE`). The interval
 #' is determined by the greatest common divisor of index column, if `TRUE`.
 #' @param .drop If `TRUE`, empty key groups are dropped.
@@ -41,6 +46,7 @@ vital <- function(
   .deaths = NULL,
   .births = NULL,
   .population = NULL,
+  .exposure = NULL,
   regular = TRUE,
   .drop = TRUE
 ) {
@@ -56,7 +62,8 @@ vital <- function(
       .sex = .sex,
       .deaths = .deaths,
       .births = .births,
-      .population = .population
+      .population = .population,
+      .exposure = .exposure
     )
 }
 
@@ -72,7 +79,8 @@ as_vital.vital <- function(x, index, key, ...) {
     .sex = vvar$sex,
     .deaths = vvar$deaths,
     .births = vvar$births,
-    .population = vvar$population
+    .population = vvar$population,
+    .exposure = vvar$exposure
   )
   dots <- c(dots, vital_args[setdiff(names(vital_args), names(dots))])
   if (missing(index) && missing(key)) {
@@ -91,7 +99,7 @@ as_vital.vital <- function(x, index, key, ...) {
 #' births, deaths, and population counts, and mortality and fertility rates.
 #' It is a tsibble with a special class that allows for special methods to be used.
 #' The object has an attribute that stores variables names needed for some
-#' functions, including age, sex, births, deaths and population.
+#' functions, including age, sex, births, deaths, population and exposure.
 #'
 #' @param x Object to be coerced to a vital format.
 #' @param ... Other arguments passed to methods. For data frames, these are
@@ -194,7 +202,7 @@ as_vital.demogdata <- function(x, sex_groups = TRUE, ...) {
     ) |>
     as_tsibble(index = Year, key = c(AgeGroup, Age, Group), ...) |>
     arrange(Group, Year, Age)
-  sexvar <- deathsvar <- birthsvar <- popvar <- NULL
+  sexvar <- deathsvar <- birthsvar <- exposurevar <- NULL
   if (sex_groups) {
     output <- output |>
       rename(Sex = Group)
@@ -207,9 +215,7 @@ as_vital.demogdata <- function(x, sex_groups = TRUE, ...) {
     birthsvar <- "Births"
   }
   if ("Exposure" %in% colnames(output)) {
-    popvar <- "Exposure"
-  } else if ("Population" %in% colnames(output)) {
-    popvar <- "Population"
+    exposurevar <- "Exposure"
   }
   as_vital(
     output,
@@ -217,7 +223,7 @@ as_vital.demogdata <- function(x, sex_groups = TRUE, ...) {
     .sex = sexvar,
     .deaths = deathsvar,
     .births = birthsvar,
-    .population = popvar
+    .exposure = exposurevar
   )
 }
 
@@ -225,7 +231,12 @@ as_vital.demogdata <- function(x, sex_groups = TRUE, ...) {
 #' @param .sex Character string with name of sex variable
 #' @param .deaths Character string with name of deaths variable
 #' @param .births Character string with name of births variable
-#' @param .population Character string with name of population variable
+#' @param .population Character string with name of variable containing the population
+#' on 1 January, as needed by [net_migration()] and [generate_population()].
+#' @param .exposure Character string with name of variable containing the exposure to
+#' risk (often the mid-year population), as needed when computing rates, smoothing
+#' rates and fitting some models. If there is no exposure variable, the population
+#' variable is used instead.
 #' @param reorder Logical indicating if the rows should be sorted by the index,
 #' the keys other than age, and then age. The default is `TRUE` for data frames
 #' and `FALSE` for tsibbles.
@@ -238,6 +249,7 @@ as_vital.tbl_ts <- function(
   .deaths = NULL,
   .births = NULL,
   .population = NULL,
+  .exposure = NULL,
   reorder = FALSE,
   ...
 ) {
@@ -248,7 +260,8 @@ as_vital.tbl_ts <- function(
     sex = .sex,
     deaths = .deaths,
     births = .births,
-    population = .population
+    population = .population,
+    exposure = .exposure
   )
   vvar <- vvar[vapply(vvar, function(v) isTRUE(v %in% colnames(x)), logical(1L))]
   attr(x, "vital") <- unlist(vvar)
@@ -306,6 +319,7 @@ as_vital.data.frame <- function(
   .deaths = NULL,
   .births = NULL,
   .population = NULL,
+  .exposure = NULL,
   reorder = TRUE,
   ...
 ) {
@@ -316,6 +330,7 @@ as_vital.data.frame <- function(
       .deaths = .deaths,
       .births = .births,
       .population = .population,
+      .exposure = .exposure,
       reorder = reorder
     )
 }

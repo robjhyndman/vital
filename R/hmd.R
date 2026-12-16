@@ -258,13 +258,14 @@ hmd_to_vital <- function(object) {
   }
 
   # Find which variables are present to be added as attributes
-  deaths <- population <- births <- NULL
+  deaths <- population <- exposure <- births <- NULL
   if ("Deaths" %in% variables) {
     deaths <- "Deaths"
   }
   if ("Exposures" %in% variables) {
-    population <- "Exposures"
-  } else if ("Population" %in% variables) {
+    exposure <- "Exposures"
+  }
+  if ("Population" %in% variables) {
     population <- "Population"
   }
   if ("Births" %in% variables) {
@@ -292,6 +293,7 @@ hmd_to_vital <- function(object) {
         .sex = sex,
         .deaths = deaths,
         .population = population,
+        .exposure = exposure,
         reorder = TRUE
       )
   }
@@ -303,6 +305,7 @@ hmd_to_vital <- function(object) {
         .sex = sex,
         .deaths = deaths,
         .population = population,
+        .exposure = exposure,
         .births = births,
         reorder = TRUE
       )
@@ -317,6 +320,7 @@ hmd_to_vital <- function(object) {
           .sex = sex,
           .deaths = deaths,
           .population = population,
+          .exposure = exposure,
           .births = births,
           reorder = TRUE
         )

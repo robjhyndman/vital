@@ -37,10 +37,11 @@ life_table <- function(.data, mortality) {
     mortality <- find_measure(.data, c("mx", "mortality", "rate"))
   }
   if (is.na(mortality) || !(mortality %in% colnames(.data))) {
-    vvar <- vital_var_list(.data)
-    if (!is.null(vvar$deaths) && !is.null(vvar$population)) {
-      # Compute Mx from deaths and population
-      .data$Mx <- .data[[vvar$deaths]] / .data[[vvar$population]]
+    deaths <- vital_var_list(.data)$deaths
+    exposure <- exposure_var(.data)
+    if (!is.null(deaths) && !is.null(exposure)) {
+      # Compute Mx from deaths and exposures
+      .data$Mx <- .data[[deaths]] / .data[[exposure]]
       mortality <- "Mx"
     } else {
       stop("Mortality variable not found in data")
