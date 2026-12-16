@@ -34,6 +34,7 @@ reference:
       - vital_vars
       - read_hmd
       - read_hmd_files
+      - read_ahmd
       - read_hfd
       - read_hfd_files
       - read_stmf

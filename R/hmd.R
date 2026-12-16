@@ -239,8 +239,8 @@ hmd_to_vital <- function(object) {
   } else {
     sex <- NULL
   }
-  # Country is a key if it is known
-  country <- if ("Country" %in% colnames(object[[1]])) "Country" else NULL
+  # Country or Region is a key if it is known
+  country <- intersect(c("Country", "Region"), colnames(object[[1]]))
   for (i in seq_along(object)) {
     # Remove columns ending with "2"
     object[[i]] <- object[[i]] |>

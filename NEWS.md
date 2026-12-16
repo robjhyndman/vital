@@ -2,6 +2,7 @@
 
 - `read_hmd()` and `read_hfd()` now accept a vector of countries, or `country = "all"`, and return a single `vital` object. `Country` is now always included as a key, even for a single country. (#64)
 - `read_hmd_files()` and `read_hfd_files()` have a new `country` argument, so files for several countries can be read at once (#64)
+- New functions `read_ahmd()` and `read_chmd()` read data for Australian states and Canadian provinces from the Australian and Canadian Human Mortality Databases (#42)
 - `read_hfd()` now accepts country names as well as codes
 - `read_hmd()` and `read_hfd()` now try again when there is a temporary connection problem
 - `norway_mortality`, `norway_births` and `norway_fertility` now include data up to 2024, using the latest releases from the HMD and HFD
