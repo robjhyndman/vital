@@ -1,6 +1,7 @@
 # vital (development version)
 
 - `smooth_mortality()` now maximises a Poisson likelihood when the data include population, so ages with no deaths are kept in the fit and smoothed rates of small populations are no longer biased upwards
+- `smooth_fertility()` also maximises a Poisson likelihood when the data include population, so ages with no births are kept in the fit and smoothed rates reproduce the observed number of births
 - `LC()` gives a single warning naming any years in which no k_t reproduces the observed deaths or life expectancy, and `report()` lists them. Such years no longer affect the adjustment of later years.
 - `life_table()` and `life_expectancy()` now work when the mortality rate at age 0 is missing
 - Updated a test for compatibility with the next release of demography

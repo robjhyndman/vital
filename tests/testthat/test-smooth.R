@@ -154,3 +154,28 @@ test_that("smooth_mortality returns missing values when there are no deaths", {
   expect_true(all(is.na(sm$.smooth[sm$Year == 2000])))
   expect_true(all(is.finite(sm$.smooth[sm$Year == 2001])))
 })
+
+test_that("smooth_fertility reproduces the observed births", {
+  nf <- norway_fertility |>
+    dplyr::filter(Year %in% 2000:2004, Age >= 15, Age <= 49) |>
+    dplyr::mutate(Pop = 200)
+  set.seed(1)
+  nf$Rate <- stats::rpois(NROW(nf), nf$Fertility * nf$Pop) / nf$Pop
+  nf <- as_vital(nf, .age = "Age", .population = "Pop")
+  expect_gt(mean(nf$Rate == 0), 0.1)
+  sm <- smooth_fertility(nf, Rate)
+  expect_equal(
+    c(tapply(sm$.smooth, sm$Year, sum)),
+    c(tapply(sm$Rate, sm$Year, sum)),
+    tolerance = 1e-4
+  )
+  expect_lt(
+    sqrt(mean((sm$.smooth - sm$Fertility)^2)),
+    sqrt(mean((sm$Rate - sm$Fertility)^2)) / 2
+  )
+  expect_true(all(is.finite(sm$.smooth_se)))
+  # Rates per 1000 women give the same curves
+  sm1000 <- smooth_fertility(dplyr::mutate(nf, Rate = Rate * 1000), Rate)
+  expect_equal(sm1000$.smooth, sm$.smooth * 1000)
+  expect_equal(sm1000$.smooth_se, sm$.smooth_se * 1000)
+})
