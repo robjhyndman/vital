@@ -7,6 +7,10 @@
 #'
 #' `smooth_mortality()` use penalized regression splines applied to log mortality
 #' with a monotonicity constraint above age `b`. The methodology is based on Wood (1994).
+#' If `.data` has a population variable (see [vital_vars()]), the curves maximise the
+#' penalized Poisson likelihood of the deaths (rate times population), so ages with
+#' no deaths are included in the fit. Otherwise, the log rates are smoothed directly,
+#' with rates of zero replaced by half the smallest positive rate.
 #' `smooth_fertility()` uses weighted regression B-splines with a concavity constraint,
 #' based on He and Ng (1999). The function `smooth_loess()` uses locally quadratic
 #' regression, while `smooth_spline()` uses penalized regression splines.
@@ -101,29 +105,32 @@ smooth_mortality_x <- function(
   power = 0.4,
   k = 30
 ) {
-  x <- data[[age]]
-  x_trans <- x^power
+  x_trans <- data[[age]]^power
   age_grid <- seq(min(data[[age]]), max(data[[age]]), by = age_spacing)
   xgrid <- age_grid^power
-
   y <- data[[var]]
-  # Replace 0 rates with half of smallest available
-  y[y == 0] <- min(y[y > 0], na.rm = TRUE) / 2
-  y_trans <- log(y)
+
   if (is.null(popvar)) {
-    pop <- rep(1, NROW(data))
+    # Replace 0 rates with half of smallest available
+    y[y == 0] <- min(y[y > 0], na.rm = TRUE) / 2
+    smooth.fit <- smooth.monotonic(
+      x_trans,
+      log(y),
+      b^power,
+      w = smooth_weights(data[[var]], rep(1, NROW(data)), lambda = 0),
+      k = k,
+      newx = xgrid
+    )
   } else {
-    pop <- data[[popvar]]
+    smooth.fit <- smooth_poisson(
+      x_trans,
+      deaths = y * data[[popvar]],
+      exposure = data[[popvar]],
+      b = b^power,
+      k = k,
+      newx = xgrid
+    )
   }
-  weights <- smooth_weights(data[[var]], pop, lambda = 0)
-  smooth.fit <- smooth.monotonic(
-    x_trans,
-    y_trans,
-    b^power,
-    w = weights,
-    k = k,
-    newx = xgrid
-  )
   out <- tibble(
     age = age_grid,
     .smooth = exp(as.vector(smooth.fit$fit)),
@@ -309,6 +316,108 @@ smooth.monotonic <- function(x, y, b, k = -1, w = NULL, newx = x) {
     newdata = data.frame(xx = newx),
     se.fit = TRUE
   ))
+}
+
+# Smooth log mortality rates against x by maximising the penalized Poisson
+# likelihood of the deaths given the exposures, with the curve constrained to
+# be increasing for x > b. Returns the fit and its standard errors at newx.
+smooth_poisson <- function(x, deaths, exposure, b, k = -1, newx = x) {
+  keep <- !is.na(deaths) & !is.na(exposure) & exposure > 0
+  x <- x[keep]
+  deaths <- deaths[keep]
+  exposure <- exposure[keep]
+  if (sum(deaths) <= 0) {
+    # Log rates cannot be estimated without any deaths
+    return(list(fit = rep(NA_real_, length(newx)), se.fit = rep(NA_real_, length(newx))))
+  }
+
+  # Unconstrained fit, with the smoothing parameter chosen by REML. Deaths are
+  # rates times population, so need not be integers as poisson() requires.
+  # With scale = 1, quasipoisson() has the same likelihood.
+  fit <- mgcv::gam(
+    deaths ~ s(x, k = k) + offset(log(exposure)),
+    family = stats::quasipoisson(),
+    scale = 1,
+    method = "REML"
+  )
+  # With no offset, so these give the log rates
+  lpmatrix <- function(x) {
+    mgcv::predict.gam(fit, data.frame(x = x, exposure = 1), type = "lpmatrix")
+  }
+  if (max(x) > b) {
+    # Gradients of the curve at the points where it is constrained
+    xc <- seq(b, max(x), length.out = 201)
+    gradient <- (lpmatrix(xc + 1e-6) - lpmatrix(xc)) / 1e-6
+    if (any(gradient %*% fit$coefficients < 0)) {
+      fit$coefficients <- constrain_poisson(fit, x, deaths, exposure, gradient)
+    }
+  }
+  X <- lpmatrix(newx)
+  list(
+    fit = drop(X %*% fit$coefficients),
+    se.fit = sqrt(rowSums((X %*% fit$Vp) * X))
+  )
+}
+
+# Coefficients of a Poisson gam with a single smooth of x, refitted with the same
+# smoothing parameter subject to gradient %*% coefficients >= 0.
+# Uses iteratively reweighted least squares, halving any step that does not
+# reduce the penalized deviance, so that it cannot diverge.
+constrain_poisson <- function(fit, x, deaths, exposure, gradient) {
+  X <- stats::model.matrix(fit)
+  smooth <- fit$smooth[[1]]
+  penalized <- smooth$first.para:smooth$last.para
+  penalized_deviance <- function(p) {
+    mu <- exposure * exp(drop(X %*% p))
+    log_ratio <- ifelse(deaths > 0, deaths * log(deaths / mu), 0)
+    2 * sum(log_ratio - (deaths - mu)) +
+      fit$sp * drop(p[penalized] %*% smooth$S[[1]] %*% p[penalized])
+  }
+  # Feasible starting parameters: an increasing straight line, which the
+  # spline basis can represent exactly
+  start <- qr.coef(
+    qr(X),
+    log(sum(deaths) / sum(exposure)) + 0.1 * (x - mean(x))
+  )
+  start[is.na(start)] <- 0
+  p <- start
+  objective <- penalized_deviance(p)
+  for (iter in seq_len(100)) {
+    eta <- drop(X %*% p)
+    mu <- exposure * exp(eta)
+    proposal <- mgcv::pcls(list(
+      y = eta + (deaths - mu) / mu,
+      w = mu,
+      X = X,
+      C = matrix(0, 0, 0),
+      S = smooth$S,
+      off = smooth$first.para - 1,
+      sp = fit$sp,
+      p = start,
+      Ain = gradient,
+      bin = rep(0, NROW(gradient))
+    ))
+    # Any point between two feasible points is also feasible
+    step <- proposal - p
+    improvement <- -Inf
+    for (halving in 0:20) {
+      new_p <- p + step / 2^halving
+      new_objective <- penalized_deviance(new_p)
+      if (is.finite(new_objective) && new_objective < objective) {
+        improvement <- objective - new_objective
+        break
+      }
+    }
+    if (improvement <= 0) {
+      break
+    }
+    p <- new_p
+    objective <- new_objective
+    if (improvement < 1e-7 * (abs(objective) + 0.1)) {
+      break
+    }
+  }
+  p
 }
 
 smooth_vital <- function(.data, .var, age_spacing, smooth_fn, ...) {

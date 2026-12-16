@@ -112,3 +112,45 @@ test_that("smoothed values are plain numeric vectors", {
     expect_null(attributes(sm$.smooth_se))
   }
 })
+
+test_that("smooth_mortality is unbiased for small populations", {
+  # Stationary population with many cells having no deaths
+  ages <- 0:100
+  mx <- 0.0003 + exp(-10 + 0.1 * ages)
+  mx[1] <- 0.01
+  pop <- 200 * exp(-cumsum(c(0, head(mx, -1))))
+  x <- tibble::tibble(
+    Year = rep(2001:2020, each = 101),
+    Age = rep(ages, 20),
+    Pop = rep(pop, 20)
+  )
+  set.seed(3)
+  x$Mx <- stats::rpois(NROW(x), rep(mx * pop, 20)) / x$Pop
+  expect_gt(mean(x$Mx == 0), 0.4)
+  sm <- tsibble::as_tsibble(x, index = Year, key = Age) |>
+    as_vital(.age = "Age", .population = "Pop") |>
+    smooth_mortality(Mx)
+  expect_true(all(is.finite(sm$.smooth) & sm$.smooth > 0))
+  expect_true(all(is.finite(sm$.smooth_se)))
+  # Fitted deaths match observed deaths in every year
+  expect_equal(
+    c(tapply(sm$.smooth * sm$Pop, sm$Year, sum)),
+    c(tapply(sm$Mx * sm$Pop, sm$Year, sum)),
+    tolerance = 1e-4
+  )
+  # Rates where deaths are rare are not too high
+  young <- sm$Age %in% 5:14
+  expect_lt(mean(sm$.smooth[young]), 2 * mean(mx[6:15]))
+  # Monotonic above age 65
+  slopes <- tapply(sm$.smooth, sm$Year, function(y) min(diff(y[66:101])))
+  expect_gte(min(slopes), 0)
+})
+
+test_that("smooth_mortality returns missing values when there are no deaths", {
+  nf <- norway_mortality |>
+    dplyr::filter(Sex == "Female", Year %in% 2000:2001) |>
+    dplyr::mutate(Mortality = dplyr::if_else(Year == 2000, 0, Mortality))
+  sm <- smooth_mortality(nf, Mortality)
+  expect_true(all(is.na(sm$.smooth[sm$Year == 2000])))
+  expect_true(all(is.finite(sm$.smooth[sm$Year == 2001])))
+})
