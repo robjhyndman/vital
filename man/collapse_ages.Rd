@@ -26,7 +26,9 @@ exposures and mortality rates, then deaths and exposures are summed and
 mortality rates are recomputed as deaths/exposures. The population variable is used
 if there is no exposure variable (see \code{\link[=vital_vars]{vital_vars()}}). But if the object contains
 mortality rates but neither exposures nor population, then the last rate remains
-unchanged (and a warning is generated).
+unchanged (and a warning is generated). Rates are identified using the mortality
+and fertility variables of the object, or by names such as \code{Mortality}, \code{mx},
+\code{Fertility} or \code{fx}. Any other numeric variables are assumed to be counts.
 }
 \examples{
 norway_mortality |>

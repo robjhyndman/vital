@@ -9,7 +9,7 @@ total_fertility_rate(.data, fertility)
 \arguments{
 \item{.data}{A vital object including an age variable and a variable containing fertility rates.}
 
-\item{fertility}{Variable in \code{.data} containing fertility rates. If omitted, the variable with name  \code{fx}, \code{Fertility} or \code{Rate} will be used (not case sensitive).}
+\item{fertility}{Variable in \code{.data} containing fertility rates. If omitted, the fertility variable of \code{.data} is used (see \code{\link[=vital_vars]{vital_vars()}}), or otherwise the variable with name \code{fx}, \code{Fertility} or \code{Rate} (not case sensitive).}
 }
 \value{
 A vital object with total fertility in column \code{tfr}.

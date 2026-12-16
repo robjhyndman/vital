@@ -4,7 +4,7 @@
 #'
 #' @param .data A vital object including an age variable and a variable containing mortality rates.
 #' @param from_age Age at which life expectancy to be calculated. Either a scalar or a vector of ages.
-#' @param mortality Variable in `.data` containing Mortality rates (mx). If omitted, the variable with name  `mx`, `Mortality` or `Rate` will be used (not case sensitive).
+#' @param mortality Variable in `.data` containing Mortality rates (mx). If omitted, the mortality variable of `.data` is used (see [vital_vars()]), or otherwise the variable with name `mx`, `Mortality` or `Rate` (not case sensitive).
 #'
 #' @return A `vital` object with life expectancy in column `ex`.
 #' @rdname life_expectancy

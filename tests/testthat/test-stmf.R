@@ -10,7 +10,7 @@ test_that("read_stmf_files", {
   )
   expect_true(tsibble::is_tsibble(z))
   expect_true(inherits(z, "vital"))
-  expect_identical(vital_vars(z), c(sex = "Sex", deaths = "Deaths"))
+  expect_identical(vital_vars(z), c(sex = "Sex", deaths = "Deaths", mortality = "Mortality"))
   # Read 0 files
   expect_error(read_stmf_files(), "argument \"file\" is missing")
 })

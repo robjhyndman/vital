@@ -9,8 +9,13 @@ test_that("total_fertility_rate accepts bare and quoted variable names", {
 })
 
 test_that("total_fertility_rate() reports a missing fertility variable", {
+  renamed <- dplyr::rename(norway_fertility, F = Fertility)
+  expect_equal(
+    total_fertility_rate(renamed)$tfr,
+    total_fertility_rate(norway_fertility)$tfr
+  )
   expect_error(
-    total_fertility_rate(dplyr::rename(norway_fertility, F = Fertility)),
+    total_fertility_rate(as_vital(renamed, .fertility = NULL)),
     "Fertility variable not found"
   )
 })

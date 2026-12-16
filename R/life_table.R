@@ -8,7 +8,7 @@
 #' neighbouring ages, with a warning.
 #'
 #' @param .data A `vital` including an age variable and a variable containing mortality rates.
-#' @param mortality Variable in `.data` containing Mortality rates (mx). If omitted, the variable with name  `mx`, `Mortality` or `Rate` will be used (not case sensitive).
+#' @param mortality Variable in `.data` containing Mortality rates (mx). If omitted, the mortality variable of `.data` is used (see [vital_vars()]), or otherwise the variable with name `mx`, `Mortality` or `Rate` (not case sensitive).
 #'
 #' @author Rob J Hyndman
 #' @return A vital object containing the index, keys, and the new life table
@@ -34,7 +34,7 @@ life_table <- function(.data, mortality) {
   if (!quo_is_missing(mortality_quo)) {
     mortality <- as_name(mortality_quo)
   } else {
-    mortality <- find_measure(.data, c("mx", "mortality", "rate"))
+    mortality <- find_rates(.data, "mortality", c("mx", "mortality", "rate"))[1]
   }
   if (is.na(mortality) || !(mortality %in% colnames(.data))) {
     deaths <- vital_var_list(.data)$deaths

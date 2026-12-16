@@ -1,8 +1,10 @@
 # Find column in data frame
 # names contains vector of names to search for
 
-find_measure <- function(.data, names) {
-  find_measures(.data, names)[1]
+# Rate variables of a vital, where type is "mortality" or "fertility". The variable
+# identified in the vital attributes comes first, then any with the given names.
+find_rates <- function(.data, type, names) {
+  unique(c(vital_var_list(.data)[[type]], find_measures(.data, names)))
 }
 
 find_measures <- function(.data, names) {

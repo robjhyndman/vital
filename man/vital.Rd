@@ -14,6 +14,8 @@ vital(
   .births = NULL,
   .population = NULL,
   .exposure = NULL,
+  .mortality = NULL,
+  .fertility = NULL,
   regular = TRUE,
   .drop = TRUE
 )
@@ -43,6 +45,14 @@ risk (often the mid-year population), as needed when computing rates, smoothing
 rates and fitting some models. If there is no exposure variable, the population
 variable is used instead.}
 
+\item{.mortality}{Character string with name of variable containing mortality rates.
+If it is not given, functions needing mortality rates look for a variable with a
+name such as \code{Mortality} or \code{mx}.}
+
+\item{.fertility}{Character string with name of variable containing fertility rates.
+If it is not given, functions needing fertility rates look for a variable with a
+name such as \code{Fertility} or \code{fx}.}
+
 \item{regular}{Regular time interval (\code{TRUE}) or irregular (\code{FALSE}). The interval
 is determined by the greatest common divisor of index column, if \code{TRUE}.}
 
@@ -56,7 +66,8 @@ A vital object is a type of tsibble that contains vital statistics such as
 births, deaths, and population counts, and mortality and fertility rates.
 It is a tsibble with a special class that allows for special methods to be used.
 The object has an attribute that stores variables names needed for some functions,
-including age, sex, births, deaths, population and exposure.
+including age, sex, births, deaths, population, exposure, and mortality
+and fertility rates.
 }
 \examples{
 # create a vital with only age as a key

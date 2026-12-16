@@ -11,7 +11,7 @@ life_expectancy(.data, from_age = 0, mortality)
 
 \item{from_age}{Age at which life expectancy to be calculated. Either a scalar or a vector of ages.}
 
-\item{mortality}{Variable in \code{.data} containing Mortality rates (mx). If omitted, the variable with name  \code{mx}, \code{Mortality} or \code{Rate} will be used (not case sensitive).}
+\item{mortality}{Variable in \code{.data} containing Mortality rates (mx). If omitted, the mortality variable of \code{.data} is used (see \code{\link[=vital_vars]{vital_vars()}}), or otherwise the variable with name \code{mx}, \code{Mortality} or \code{Rate} (not case sensitive).}
 }
 \value{
 A \code{vital} object with life expectancy in column \code{ex}.

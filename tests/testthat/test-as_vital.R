@@ -88,7 +88,7 @@ test_that("as_vital converts fertility demogdata objects", {
   v <- as_vital(fert)
   expect_identical(
     vital_vars(v),
-    c(age = "Age", sex = "Sex", births = "Births", exposure = "Exposure")
+    c(age = "Age", sex = "Sex", births = "Births", exposure = "Exposure", fertility = "Fertility")
   )
   # Fertility rates are per 1000 women
   ok <- !is.na(v$Fertility)
@@ -114,18 +114,18 @@ test_that("as_vital checks the types of vital variables", {
 
 test_that("exposure and population variables are used where each is needed", {
   nor <- norway_mortality |>
-    dplyr::filter(Sex == "Female", Year > 2015)
+    dplyr::filter(Sex == "Female", Year > 2015, Age <= 100)
   expect_identical(vital_vars(nor)[["exposure"]], "Exposures")
   expect_identical(vital_vars(nor)[["population"]], "Population")
   no_rates <- dplyr::select(nor, -Mortality)
   # Population is only used for rates if there are no exposures
   expect_equal(
-    life_table(no_rates)$mx[1:100],
-    (nor$Deaths / nor$Exposures)[1:100]
+    life_table(no_rates)$mx,
+    nor$Deaths / nor$Exposures
   )
   expect_equal(
-    life_table(as_vital(no_rates, .exposure = NULL))$mx[1:100],
-    (nor$Deaths / nor$Population)[1:100]
+    life_table(as_vital(no_rates, .exposure = NULL))$mx,
+    nor$Deaths / nor$Population
   )
   # Both are kept by verbs and by models
   expect_identical(
@@ -137,4 +137,35 @@ test_that("exposure and population variables are used where each is needed", {
     augment(fit)$.fitted[1],
     mean(nor$Population[nor$Age == 0])
   )
+})
+
+test_that("variable names can be in any language", {
+  nor <- norway_mortality |>
+    dplyr::filter(Sex != "Total", Year > 2015)
+  norsk <- nor |>
+    dplyr::rename(
+      Dode = Deaths,
+      Eksponering = Exposures,
+      Befolkning = Population,
+      Dodelighet = Mortality
+    )
+  expect_equal(life_expectancy(norsk)$ex, life_expectancy(nor)$ex)
+  expect_equal(
+    life_table(dplyr::select(norsk, -Dode))$mx,
+    life_table(nor)$mx
+  )
+  expect_equal(
+    collapse_ages(norsk, 90)$Dodelighet,
+    collapse_ages(nor, 90)$Mortality
+  )
+  expect_equal(
+    net_migration(norsk, norway_births)$NetMigration,
+    net_migration(nor, norway_births)$NetMigration
+  )
+  # Rates are identified in forecasts, where they are distributions
+  fc <- norsk |>
+    model(m = FMEAN(Dodelighet)) |>
+    forecast(h = 1)
+  expect_identical(vital_vars(fc)[["mortality"]], "Dodelighet")
+  expect_s3_class(dplyr::mutate(fc, x = 1), "fbl_vtl_ts")
 })

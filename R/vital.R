@@ -4,7 +4,8 @@
 #' births, deaths, and population counts, and mortality and fertility rates.
 #' It is a tsibble with a special class that allows for special methods to be used.
 #' The object has an attribute that stores variables names needed for some functions,
-#' including age, sex, births, deaths, population and exposure.
+#' including age, sex, births, deaths, population, exposure, and mortality
+#' and fertility rates.
 #' @param key Variable(s) that uniquely determine time indices. NULL for empty key,
 #' and [c()] for multiple variables. It works with tidy selector
 #' (e.g. [tidyselect::starts_with()])
@@ -20,6 +21,12 @@
 #' risk (often the mid-year population), as needed when computing rates, smoothing
 #' rates and fitting some models. If there is no exposure variable, the population
 #' variable is used instead.
+#' @param .mortality Character string with name of variable containing mortality rates.
+#' If it is not given, functions needing mortality rates look for a variable with a
+#' name such as `Mortality` or `mx`.
+#' @param .fertility Character string with name of variable containing fertility rates.
+#' If it is not given, functions needing fertility rates look for a variable with a
+#' name such as `Fertility` or `fx`.
 #' @param regular	Regular time interval (`TRUE`) or irregular (`FALSE`). The interval
 #' is determined by the greatest common divisor of index column, if `TRUE`.
 #' @param .drop If `TRUE`, empty key groups are dropped.
@@ -47,6 +54,8 @@ vital <- function(
   .births = NULL,
   .population = NULL,
   .exposure = NULL,
+  .mortality = NULL,
+  .fertility = NULL,
   regular = TRUE,
   .drop = TRUE
 ) {
@@ -63,7 +72,9 @@ vital <- function(
       .deaths = .deaths,
       .births = .births,
       .population = .population,
-      .exposure = .exposure
+      .exposure = .exposure,
+      .mortality = .mortality,
+      .fertility = .fertility
     )
 }
 
@@ -80,7 +91,9 @@ as_vital.vital <- function(x, index, key, ...) {
     .deaths = vvar$deaths,
     .births = vvar$births,
     .population = vvar$population,
-    .exposure = vvar$exposure
+    .exposure = vvar$exposure,
+    .mortality = vvar$mortality,
+    .fertility = vvar$fertility
   )
   dots <- c(dots, vital_args[setdiff(names(vital_args), names(dots))])
   if (missing(index) && missing(key)) {
@@ -99,7 +112,8 @@ as_vital.vital <- function(x, index, key, ...) {
 #' births, deaths, and population counts, and mortality and fertility rates.
 #' It is a tsibble with a special class that allows for special methods to be used.
 #' The object has an attribute that stores variables names needed for some
-#' functions, including age, sex, births, deaths, population and exposure.
+#' functions, including age, sex, births, deaths, population, exposure, and mortality
+#' and fertility rates.
 #'
 #' @param x Object to be coerced to a vital format.
 #' @param ... Other arguments passed to methods. For data frames, these are
@@ -223,7 +237,10 @@ as_vital.demogdata <- function(x, sex_groups = TRUE, ...) {
     .sex = sexvar,
     .deaths = deathsvar,
     .births = birthsvar,
-    .exposure = exposurevar
+    .exposure = exposurevar,
+    # Ignored if not in the data
+    .mortality = "Mortality",
+    .fertility = "Fertility"
   )
 }
 
@@ -237,6 +254,12 @@ as_vital.demogdata <- function(x, sex_groups = TRUE, ...) {
 #' risk (often the mid-year population), as needed when computing rates, smoothing
 #' rates and fitting some models. If there is no exposure variable, the population
 #' variable is used instead.
+#' @param .mortality Character string with name of variable containing mortality rates.
+#' If it is not given, functions needing mortality rates look for a variable with a
+#' name such as `Mortality` or `mx`.
+#' @param .fertility Character string with name of variable containing fertility rates.
+#' If it is not given, functions needing fertility rates look for a variable with a
+#' name such as `Fertility` or `fx`.
 #' @param reorder Logical indicating if the rows should be sorted by the index,
 #' the keys other than age, and then age. The default is `TRUE` for data frames
 #' and `FALSE` for tsibbles.
@@ -250,6 +273,8 @@ as_vital.tbl_ts <- function(
   .births = NULL,
   .population = NULL,
   .exposure = NULL,
+  .mortality = NULL,
+  .fertility = NULL,
   reorder = FALSE,
   ...
 ) {
@@ -261,7 +286,9 @@ as_vital.tbl_ts <- function(
     deaths = .deaths,
     births = .births,
     population = .population,
-    exposure = .exposure
+    exposure = .exposure,
+    mortality = .mortality,
+    fertility = .fertility
   )
   vvar <- vvar[vapply(vvar, function(v) isTRUE(v %in% colnames(x)), logical(1L))]
   attr(x, "vital") <- unlist(vvar)
@@ -273,9 +300,10 @@ as_vital.tbl_ts <- function(
   } else {
     class(x) <- c("vital", cls)
   }
-  # Check class of variables
+  # Check class of variables. Forecast variables are distributions.
   for (v in setdiff(names(vvar), "sex")) {
-    if (!is.numeric(x[[vvar[[v]]]])) {
+    column <- x[[vvar[[v]]]]
+    if (!is.numeric(column) && !distributional::is_distribution(column)) {
       stop(toupper(substring(v, 1, 1)), substring(v, 2), " variable must be numeric")
     }
   }
@@ -320,6 +348,8 @@ as_vital.data.frame <- function(
   .births = NULL,
   .population = NULL,
   .exposure = NULL,
+  .mortality = NULL,
+  .fertility = NULL,
   reorder = TRUE,
   ...
 ) {
@@ -331,6 +361,8 @@ as_vital.data.frame <- function(
       .births = .births,
       .population = .population,
       .exposure = .exposure,
+      .mortality = .mortality,
+      .fertility = .fertility,
       reorder = reorder
     )
 }

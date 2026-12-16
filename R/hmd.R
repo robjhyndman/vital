@@ -294,6 +294,8 @@ hmd_to_vital <- function(object) {
         .deaths = deaths,
         .population = population,
         .exposure = exposure,
+        .mortality = "Mortality",
+        .fertility = "ASFR",
         reorder = TRUE
       )
   }
@@ -321,6 +323,8 @@ hmd_to_vital <- function(object) {
           .deaths = deaths,
           .population = population,
           .exposure = exposure,
+          .mortality = "Mortality",
+          .fertility = "ASFR",
           .births = births,
           reorder = TRUE
         )

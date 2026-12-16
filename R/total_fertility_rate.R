@@ -6,7 +6,7 @@
 #' each group, with the oldest group assumed to be as wide as the one before it.
 #'
 #' @param .data A vital object including an age variable and a variable containing fertility rates.
-#' @param fertility Variable in `.data` containing fertility rates. If omitted, the variable with name  `fx`, `Fertility` or `Rate` will be used (not case sensitive).
+#' @param fertility Variable in `.data` containing fertility rates. If omitted, the fertility variable of `.data` is used (see [vital_vars()]), or otherwise the variable with name `fx`, `Fertility` or `Rate` (not case sensitive).
 #'
 #' @return A vital object with total fertility in column `tfr`.
 #'
@@ -32,7 +32,7 @@ total_fertility_rate <- function(.data, fertility) {
   if (!quo_is_missing(fertility_quo)) {
     fertility <- as_name(fertility_quo)
   } else {
-    fertility <- find_measure(.data, c("fx", "fertility", "rate"))
+    fertility <- find_rates(.data, "fertility", c("fx", "fertility", "rate"))[1]
   }
   if (is.na(fertility) || !(fertility %in% colnames(.data))) {
     stop("Fertility variable not found in data")

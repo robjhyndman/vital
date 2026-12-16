@@ -7,7 +7,9 @@
 #' mortality rates are recomputed as deaths/exposures. The population variable is used
 #' if there is no exposure variable (see [vital_vars()]). But if the object contains
 #' mortality rates but neither exposures nor population, then the last rate remains
-#' unchanged (and a warning is generated).
+#' unchanged (and a warning is generated). Rates are identified using the mortality
+#' and fertility variables of the object, or by names such as `Mortality`, `mx`,
+#' `Fertility` or `fx`. Any other numeric variables are assumed to be counts.
 #'
 #' @param .data A vital object including an age variable
 #' @param max_age Maximum age to include in the collapsed age group.
@@ -41,15 +43,17 @@ collapse_ages <- function(.data, max_age = 100) {
   pop <- exposure_var(.data)
   deaths <- attr_data$deaths
   births <- attr_data$births
-  rates <- find_measures(.data, c("mx", "mortality", "fx", "fertility", "rate"))
+  mortality <- find_rates(.data, "mortality", c("mx", "mortality"))
+  fertility <- find_rates(.data, "fertility", c("fx", "fertility"))
+  rates <- unique(c(mortality, fertility, find_measures(.data, "rate")))
 
   # Compute death and birth counts if they are missing
   for (i in rates) {
     if (!is.null(pop)) {
-      if (tolower(i) %in% c("mx", "mortality") && is.null(deaths)) {
+      if (i %in% mortality && is.null(deaths)) {
         .data[[".Deaths"]] <- .data[[i]] * .data[[pop]]
         deaths <- ".Deaths"
-      } else if (tolower(i) %in% c("fx", "fertility") && is.null(births)) {
+      } else if (i %in% fertility && is.null(births)) {
         .data[[".Births"]] <- .data[[i]] * .data[[pop]]
         births <- ".Births"
       }
@@ -80,9 +84,9 @@ collapse_ages <- function(.data, max_age = 100) {
 
   # Recompute rates where possible
   for (i in rates) {
-    if (tolower(i) %in% c("mx", "mortality")) {
+    if (i %in% mortality) {
       counts <- deaths
-    } else if (tolower(i) %in% c("fx", "fertility")) {
+    } else if (i %in% fertility) {
       counts <- births
     } else {
       counts <- NULL

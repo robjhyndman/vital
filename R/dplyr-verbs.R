@@ -10,7 +10,9 @@ restore_vital <- function(x, vvar, ...) {
     .deaths = vvar$deaths,
     .births = vvar$births,
     .population = vvar$population,
-    .exposure = vvar$exposure
+    .exposure = vvar$exposure,
+    .mortality = vvar$mortality,
+    .fertility = vvar$fertility
   )
 }
 

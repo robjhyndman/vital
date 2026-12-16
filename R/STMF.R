@@ -152,7 +152,8 @@ stmf_to_vital <- function(stmf_data) {
     index = c("YearWeek"),
     key = c("Sex", "Age_group"),
     .sex = "Sex",
-    .deaths = "Deaths"
+    .deaths = "Deaths",
+    .mortality = "Mortality"
   )
 
   return(vital_data)
