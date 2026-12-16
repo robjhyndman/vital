@@ -17,7 +17,7 @@ vital_vars(x)
 
 - x:
 
-  A tsibble object.
+  A vital object.
 
 ## Value
 

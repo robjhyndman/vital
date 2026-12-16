@@ -208,6 +208,10 @@ shows the fitted values on the square root scale.</p>
 net migration values can be positive or negative, we can’t take products
 and ratios. Instead, we need to compute the means and corresponding
 differences using the <code><a href="../reference/make_sd.html">make_sd()</a></code> function.</p>
+<p>The population on 1 January must be the population variable of the
+mortality object, as it is for <code>norway_mortality</code>. Otherwise,
+set it using <code>as_vital(.population = )</code>. Exposures should not
+be used here.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">netmig</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/net_migration.html">net_migration</a></span><span class="op">(</span></span>
 <span>  <span class="va">norway_mortality</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">Sex</span> <span class="op">!=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
@@ -253,8 +257,9 @@ historical data.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span><span class="va">.</span> <span class="op">~</span> <span class="va">Sex</span><span class="op">)</span></span></code></pre></div>
 <p><img src="population_forecasting_files/figure-html/population_plot-1.png" class="r-plt" alt="Simulated population for the first replicate." width="100%"></p>
 <p>The simulated populations can be used to compute any quantities that
-can be derived from populations numbers by sex and age. For example, the
-mean age of the population for the next 10 years</p>
+can be derived from population numbers by sex and age. For example, the
+mean age of the population for the next 10 years is computed as
+follows.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">future</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">Sex</span>, <span class="va">.rep</span><span class="op">)</span> <span class="op">|&gt;</span></span>

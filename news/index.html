@@ -39,35 +39,62 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vital-development-version">vital (development version)<a class="anchor" aria-label="anchor" href="#vital-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
 <ul><li>
-<code><a href="../reference/read_hmd.html">read_hmd()</a></code> and <code><a href="../reference/read_hfd.html">read_hfd()</a></code> now accept a vector of countries, or <code>country = "all"</code>, and return a single <code>vital</code> object. <code>Country</code> is now always included as a key, even for a single country. (<a href="https://github.com/robjhyndman/vital/issues/64" class="external-link">#64</a>)</li>
+<code><a href="../reference/net_migration.html">net_migration()</a></code> and <code><a href="../reference/generate_population.html">generate_population()</a></code> now need a population variable containing the population on 1 January, and give an error if there isn’t one. If your object has exposures as its population variable, correct it using <code>as_vital(.population = , .exposure = )</code>.</li>
 <li>
-<code><a href="../reference/read_hmd_files.html">read_hmd_files()</a></code> and <code><a href="../reference/read_hfd_files.html">read_hfd_files()</a></code> have a new <code>country</code> argument, so files for several countries can be read at once (<a href="https://github.com/robjhyndman/vital/issues/64" class="external-link">#64</a>)</li>
-<li>New functions <code><a href="../reference/read_ahmd.html">read_ahmd()</a></code> and <code><a href="../reference/read_ahmd.html">read_chmd()</a></code> read data for Australian states and Canadian provinces from the Australian and Canadian Human Mortality Databases (<a href="https://github.com/robjhyndman/vital/issues/42" class="external-link">#42</a>)</li>
+<code><a href="../reference/as_vital.html">as_vital()</a></code> now stores the <code>pop</code> component of a <code>demogdata</code> object as the exposure variable, so the population variable must be specified separately.</li>
 <li>
-<code><a href="../reference/read_hfd.html">read_hfd()</a></code> now accepts country names as well as codes</li>
+<code><a href="../reference/read_hmd.html">read_hmd()</a></code> and <code><a href="../reference/read_hfd.html">read_hfd()</a></code> now always include <code>Country</code> as a key, even for a single country (<a href="https://github.com/robjhyndman/vital/issues/64" class="external-link">#64</a>).</li>
 <li>
-<code><a href="../reference/read_hmd.html">read_hmd()</a></code> and <code><a href="../reference/read_hfd.html">read_hfd()</a></code> now try again when there is a temporary connection problem</li>
+<code><a href="../reference/read_hmd.html">read_hmd()</a></code> and <code><a href="../reference/read_hmd_files.html">read_hmd_files()</a></code> now return <code>Exposures</code> as the exposure variable, and <code>Population</code> as the population variable.</li>
 <li>
-<code>norway_mortality</code>, <code>norway_births</code> and <code>norway_fertility</code> now include data up to 2024, using the latest releases from the HMD and HFD</li>
-<li>
-<code>norway_mortality</code> and <code>norway_fertility</code> now include <code>Exposures</code>. <code>Population</code> in <code>norway_mortality</code> is still the population on 1 January.</li>
-<li>A <code>vital</code> object can now have an exposure variable, specified using the new <code>.exposure</code> argument of <code><a href="../reference/vital.html">vital()</a></code> and <code><a href="../reference/as_vital.html">as_vital()</a></code>, in addition to a population variable. Exposures are used when computing rates, smoothing and fitting models, with the population used instead if there is no exposure variable. Data from <code><a href="../reference/read_hmd.html">read_hmd()</a></code> and <code><a href="../reference/read_hmd_files.html">read_hmd_files()</a></code> now have <code>Exposures</code> as the exposure variable, and <code>Population</code> as the population variable.</li>
-<li>A <code>vital</code> object can also have mortality and fertility rate variables, specified using the new <code>.mortality</code> and <code>.fertility</code> arguments of <code><a href="../reference/vital.html">vital()</a></code> and <code><a href="../reference/as_vital.html">as_vital()</a></code>. <code><a href="../reference/life_table.html">life_table()</a></code>, <code><a href="../reference/life_expectancy.html">life_expectancy()</a></code>, <code><a href="../reference/total_fertility_rate.html">total_fertility_rate()</a></code> and <code><a href="../reference/collapse_ages.html">collapse_ages()</a></code> use them, so rates no longer need English names. Previously, <code><a href="../reference/collapse_ages.html">collapse_ages()</a></code> summed rates with other names.</li>
-<li>
-<code><a href="../reference/net_migration.html">net_migration()</a></code> and <code><a href="../reference/generate_population.html">generate_population()</a></code> use the population variable, which should contain the population on 1 January. They now give an error if there is no population variable. If your object has exposures as its population variable, use <code>as_vital(.population = , .exposure = )</code> to correct it. Objects converted from <code>demogdata</code> objects have an exposure variable but no population variable, so the population needs to be specified.</li>
-<li>
-<code><a href="../reference/smooth_vital.html">smooth_mortality()</a></code> now maximises a Poisson likelihood when the data include population, so ages with no deaths are kept in the fit and smoothed rates of small populations are no longer biased upwards</li>
-<li>
-<code><a href="../reference/smooth_vital.html">smooth_fertility()</a></code> also maximises a Poisson likelihood when the data include population, so ages with no births are kept in the fit and smoothed rates reproduce the observed number of births</li>
-<li>
-<code><a href="../reference/LC.html">LC()</a></code> gives a single warning naming any years in which no k_t reproduces the observed deaths or life expectancy, and <code><a href="https://fabletools.tidyverts.org/reference/report.html" class="external-link">report()</a></code> lists them. Such years no longer affect the adjustment of later years.</li>
-<li>
-<code><a href="../reference/collapse_ages.html">collapse_ages()</a></code> now keeps the units of fertility rates per 1000 women. Previously, the rate of the upper age group was per woman.</li>
-<li>
-<code><a href="../reference/life_table.html">life_table()</a></code> and <code><a href="../reference/life_expectancy.html">life_expectancy()</a></code> now work when the mortality rate at age 0 is missing</li>
-<li>Updated a test for compatibility with the next release of demography</li>
+<code><a href="../reference/smooth_vital.html">smooth_mortality()</a></code> and <code><a href="../reference/smooth_vital.html">smooth_fertility()</a></code> now maximise a Poisson likelihood when the data include exposures or population. Ages with no deaths or births are kept in the fit, so smoothed rates of small populations are no longer biased.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/read_ahmd.html">read_ahmd()</a></code> and <code><a href="../reference/read_ahmd.html">read_chmd()</a></code> are new functions that read data from the Australian and Canadian Human Mortality Databases (<a href="https://github.com/robjhyndman/vital/issues/42" class="external-link">#42</a>).</li>
+<li>
+<code><a href="../reference/read_hmd.html">read_hmd()</a></code> and <code><a href="../reference/read_hfd.html">read_hfd()</a></code> accept a vector of countries, or <code>country = "all"</code>, and return a single <code>vital</code> object (<a href="https://github.com/robjhyndman/vital/issues/64" class="external-link">#64</a>).</li>
+<li>
+<code><a href="../reference/read_hmd_files.html">read_hmd_files()</a></code> and <code><a href="../reference/read_hfd_files.html">read_hfd_files()</a></code> gain a <code>country</code> argument, so files for several countries can be read at once (<a href="https://github.com/robjhyndman/vital/issues/64" class="external-link">#64</a>).</li>
+<li>
+<code><a href="../reference/vital.html">vital()</a></code> and <code><a href="../reference/as_vital.html">as_vital()</a></code> gain an <code>.exposure</code> argument. Exposures are used when computing rates, smoothing and fitting models, with the population used if there is no exposure variable.</li>
+<li>
+<code><a href="../reference/vital.html">vital()</a></code> and <code><a href="../reference/as_vital.html">as_vital()</a></code> gain <code>.mortality</code> and <code>.fertility</code> arguments to specify the rate variables. These are used by <code><a href="../reference/life_table.html">life_table()</a></code>, <code><a href="../reference/life_expectancy.html">life_expectancy()</a></code>, <code><a href="../reference/total_fertility_rate.html">total_fertility_rate()</a></code> and <code><a href="../reference/collapse_ages.html">collapse_ages()</a></code>, so rates no longer need English names.</li>
+<li>
+<code>norway_mortality</code>, <code>norway_births</code> and <code>norway_fertility</code> include data up to 2024, and <code>norway_mortality</code> and <code>norway_fertility</code> now include <code>Exposures</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-improvements-and-fixes-development-version">Minor improvements and fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-fixes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/collapse_ages.html">collapse_ages()</a></code> keeps the units of fertility rates per 1000 women. Previously, the rate of the upper age group was per woman.</li>
+<li>
+<code><a href="../reference/life_table.html">life_table()</a></code> and <code><a href="../reference/life_expectancy.html">life_expectancy()</a></code> give correct results when the mortality rate at age 0 is missing.</li>
+<li>
+<code><a href="../reference/LC.html">LC()</a></code> gives a single warning naming any years in which no k_t reproduces the observed deaths or life expectancy, and <code><a href="https://fabletools.tidyverts.org/reference/report.html" class="external-link">report()</a></code> lists them. These years no longer affect the adjustment of later years.</li>
+<li>
+<code>LC(adjust = "e0")</code> uses the sex-specific life table formula for infant mortality, which changes k_t very slightly.</li>
+<li>
+<code><a href="../reference/smooth_vital.html">smooth_mortality()</a></code> works with fewer ages than knots, such as data in 5-year age groups.</li>
+<li>
+<code><a href="../reference/life_table.html">life_table()</a></code>, <code><a href="../reference/life_expectancy.html">life_expectancy()</a></code>, <code><a href="../reference/net_migration.html">net_migration()</a></code> and the smoothing functions work with grouped <code>vital</code> objects.</li>
+<li>
+<code><a href="https://fabletools.tidyverts.org/reference/model.html" class="external-link">model()</a></code> allows transformations to use variables defined inside a function, such as <code>box_cox(Mortality, lambda)</code>.</li>
+<li>
+<code><a href="../reference/read_hfd.html">read_hfd()</a></code> accepts country names as well as codes.</li>
+<li>
+<code><a href="../reference/read_hmd.html">read_hmd()</a></code> and <code><a href="../reference/read_hfd.html">read_hfd()</a></code> try again when there is a temporary connection problem.</li>
+<li>
+<code><a href="../reference/life_table.html">life_table()</a></code>, <code><a href="../reference/life_expectancy.html">life_expectancy()</a></code>, <code><a href="../reference/net_migration.html">net_migration()</a></code>, <code><a href="https://generics.r-lib.org/reference/generate.html" class="external-link">generate()</a></code>, and <code>LC(adjust = "e0")</code> are faster.</li>
+<li>Now requires dplyr 1.1.0, fable 0.5.0 and tidyr 1.3.0 or later.</li>
+<li>Updated for compatibility with the next release of demography.</li>
+<li>Bug fixes.</li>
+<li>Documentation improvements.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.1" id="vital-211">vital 2.1.1<a class="anchor" aria-label="anchor" href="#vital-211"></a></h2><p class="text-muted">CRAN release: 2026-11-04</p>
 <ul><li>Bug fix in tests that fail on MKL</li>

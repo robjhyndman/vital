@@ -2,90 +2,114 @@
 
 ## vital (development version)
 
+### Breaking changes
+
+- [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md)
+  and
+  [`generate_population()`](https://pkg.robjhyndman.com/vital/reference/generate_population.md)
+  now need a population variable containing the population on 1 January,
+  and give an error if there isn’t one. If your object has exposures as
+  its population variable, correct it using
+  `as_vital(.population = , .exposure = )`.
+- [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.md)
+  now stores the `pop` component of a `demogdata` object as the exposure
+  variable, so the population variable must be specified separately.
 - [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
   and
   [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
-  now accept a vector of countries, or `country = "all"`, and return a
-  single `vital` object. `Country` is now always included as a key, even
-  for a single country.
-  ([\#64](https://github.com/robjhyndman/vital/issues/64))
+  now always include `Country` as a key, even for a single country
+  ([\#64](https://github.com/robjhyndman/vital/issues/64)).
+- [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
+  and
+  [`read_hmd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hmd_files.md)
+  now return `Exposures` as the exposure variable, and `Population` as
+  the population variable.
+- [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
+  and
+  [`smooth_fertility()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
+  now maximise a Poisson likelihood when the data include exposures or
+  population. Ages with no deaths or births are kept in the fit, so
+  smoothed rates of small populations are no longer biased.
+
+### New features
+
+- [`read_ahmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
+  and
+  [`read_chmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
+  are new functions that read data from the Australian and Canadian
+  Human Mortality Databases
+  ([\#42](https://github.com/robjhyndman/vital/issues/42)).
+- [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
+  and
+  [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
+  accept a vector of countries, or `country = "all"`, and return a
+  single `vital` object
+  ([\#64](https://github.com/robjhyndman/vital/issues/64)).
 - [`read_hmd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hmd_files.md)
   and
   [`read_hfd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hfd_files.md)
-  have a new `country` argument, so files for several countries can be
-  read at once ([\#64](https://github.com/robjhyndman/vital/issues/64))
-- New functions
-  [`read_ahmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
-  and
-  [`read_chmd()`](https://pkg.robjhyndman.com/vital/reference/read_ahmd.md)
-  read data for Australian states and Canadian provinces from the
-  Australian and Canadian Human Mortality Databases
-  ([\#42](https://github.com/robjhyndman/vital/issues/42))
-- [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
-  now accepts country names as well as codes
-- [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
-  and
-  [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
-  now try again when there is a temporary connection problem
-- `norway_mortality`, `norway_births` and `norway_fertility` now include
-  data up to 2024, using the latest releases from the HMD and HFD
-- `norway_mortality` and `norway_fertility` now include `Exposures`.
-  `Population` in `norway_mortality` is still the population on 1
-  January.
-- A `vital` object can now have an exposure variable, specified using
-  the new `.exposure` argument of
-  [`vital()`](https://pkg.robjhyndman.com/vital/reference/vital.md) and
-  [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.md),
-  in addition to a population variable. Exposures are used when
-  computing rates, smoothing and fitting models, with the population
-  used instead if there is no exposure variable. Data from
-  [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
-  and
-  [`read_hmd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hmd_files.md)
-  now have `Exposures` as the exposure variable, and `Population` as the
-  population variable.
-- A `vital` object can also have mortality and fertility rate variables,
-  specified using the new `.mortality` and `.fertility` arguments of
-  [`vital()`](https://pkg.robjhyndman.com/vital/reference/vital.md) and
-  [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.md).
+  gain a `country` argument, so files for several countries can be read
+  at once ([\#64](https://github.com/robjhyndman/vital/issues/64)).
+- [`vital()`](https://pkg.robjhyndman.com/vital/reference/vital.md) and
+  [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.md)
+  gain an `.exposure` argument. Exposures are used when computing rates,
+  smoothing and fitting models, with the population used if there is no
+  exposure variable.
+- [`vital()`](https://pkg.robjhyndman.com/vital/reference/vital.md) and
+  [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.md)
+  gain `.mortality` and `.fertility` arguments to specify the rate
+  variables. These are used by
   [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md),
   [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md),
   [`total_fertility_rate()`](https://pkg.robjhyndman.com/vital/reference/total_fertility_rate.md)
   and
-  [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md)
-  use them, so rates no longer need English names. Previously,
-  [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md)
-  summed rates with other names.
-- [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md)
-  and
-  [`generate_population()`](https://pkg.robjhyndman.com/vital/reference/generate_population.md)
-  use the population variable, which should contain the population on 1
-  January. They now give an error if there is no population variable. If
-  your object has exposures as its population variable, use
-  `as_vital(.population = , .exposure = )` to correct it. Objects
-  converted from `demogdata` objects have an exposure variable but no
-  population variable, so the population needs to be specified.
-- [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
-  now maximises a Poisson likelihood when the data include population,
-  so ages with no deaths are kept in the fit and smoothed rates of small
-  populations are no longer biased upwards
-- [`smooth_fertility()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
-  also maximises a Poisson likelihood when the data include population,
-  so ages with no births are kept in the fit and smoothed rates
-  reproduce the observed number of births
-- [`LC()`](https://pkg.robjhyndman.com/vital/reference/LC.md) gives a
-  single warning naming any years in which no k_t reproduces the
-  observed deaths or life expectancy, and
-  [`report()`](https://fabletools.tidyverts.org/reference/report.html)
-  lists them. Such years no longer affect the adjustment of later years.
+  [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md),
+  so rates no longer need English names.
+- `norway_mortality`, `norway_births` and `norway_fertility` include
+  data up to 2024, and `norway_mortality` and `norway_fertility` now
+  include `Exposures`.
+
+### Minor improvements and fixes
+
 - [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md)
-  now keeps the units of fertility rates per 1000 women. Previously, the
+  keeps the units of fertility rates per 1000 women. Previously, the
   rate of the upper age group was per woman.
 - [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md)
   and
   [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md)
-  now work when the mortality rate at age 0 is missing
-- Updated a test for compatibility with the next release of demography
+  give correct results when the mortality rate at age 0 is missing.
+- [`LC()`](https://pkg.robjhyndman.com/vital/reference/LC.md) gives a
+  single warning naming any years in which no k_t reproduces the
+  observed deaths or life expectancy, and
+  [`report()`](https://fabletools.tidyverts.org/reference/report.html)
+  lists them. These years no longer affect the adjustment of later
+  years.
+- `LC(adjust = "e0")` uses the sex-specific life table formula for
+  infant mortality, which changes k_t very slightly.
+- [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
+  works with fewer ages than knots, such as data in 5-year age groups.
+- [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md),
+  [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md),
+  [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md)
+  and the smoothing functions work with grouped `vital` objects.
+- [`model()`](https://fabletools.tidyverts.org/reference/model.html)
+  allows transformations to use variables defined inside a function,
+  such as `box_cox(Mortality, lambda)`.
+- [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
+  accepts country names as well as codes.
+- [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
+  and
+  [`read_hfd()`](https://pkg.robjhyndman.com/vital/reference/read_hfd.md)
+  try again when there is a temporary connection problem.
+- [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md),
+  [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md),
+  [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md),
+  [`generate()`](https://generics.r-lib.org/reference/generate.html),
+  and `LC(adjust = "e0")` are faster.
+- Now requires dplyr 1.1.0, fable 0.5.0 and tidyr 1.3.0 or later.
+- Updated for compatibility with the next release of demography.
+- Bug fixes.
+- Documentation improvements.
 
 ## vital 2.1.1
 

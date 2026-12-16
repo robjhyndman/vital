@@ -174,8 +174,7 @@ Data sets included in the package
 Functions for computing on vital objects
 
 - [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md)
-  : Collapse upper ages into a single age group. Counts are summed while
-  rates are recomputed where possible.
+  : Collapse upper ages into a single age group
 - [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md)
   : Compute period life tables from age-specific mortality rates
 - [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md)
@@ -193,7 +192,7 @@ Functions for smoothing vital objects
   [`smooth_loess()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
   : Functions to smooth demographic data
 - [`smooth_mortality_law()`](https://pkg.robjhyndman.com/vital/reference/smooth_mortality_law.md)
-  : Function to smooth mortality rates using MortalityLaw package
+  : Smooth mortality rates using the MortalityLaws package
 
 ## Modelling
 

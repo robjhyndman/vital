@@ -1,10 +1,10 @@
 # Compute period life tables from age-specific mortality rates
 
-All available years and ages are included in the tables. \$qx = mx/(1 +
-((1-ax) \* mx))\$ as per Chiang (1984). Ages can be single years,
-abridged (0, 1, 5, 10, ...), or 5-year groups starting at age 5 or
-above. Missing mortality rates are interpolated (on the log scale) from
-neighbouring ages, with a warning.
+All available years and ages are included in the tables. \\q_x =
+m_x/(1 + (1-a_x) m_x)\\ for single years of age, as per Chiang (1984).
+Ages can be single years, abridged (0, 1, 5, 10, ...), or 5-year groups
+starting at age 5 or above. Missing mortality rates are interpolated (on
+the log scale) from neighbouring ages, with a warning.
 
 ## Usage
 

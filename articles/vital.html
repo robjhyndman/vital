@@ -85,7 +85,8 @@ the <a href="https://tidyverts.org" class="external-link">tidyverts</a> packages
 </h2>
 <p>The basic data object is a <code>vital</code>, which is a
 time-indexed tibble that contains vital statistics such as births,
-deaths, population counts, and mortality and fertility rates.</p>
+deaths, population counts, exposures, and mortality and fertility
+rates.</p>
 <p>We will use Norwegian data in the following examples. First, let’s
 remove the “Total” Sex category and collapse the upper ages into a final
 age group of 100+.</p>
@@ -124,6 +125,15 @@ vital:</p>
 <span><span class="fu"><a href="../reference/vital_vars.html">vital_vars</a></span><span class="op">(</span><span class="va">nor</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          age          sex       deaths   population     exposure    mortality </span></span>
 <span><span class="co">#&gt;        "Age"        "Sex"     "Deaths" "Population"  "Exposures"  "Mortality"</span></span></code></pre></div>
+<p>The population variable contains the population on 1 January, and is
+used by <code><a href="../reference/net_migration.html">net_migration()</a></code> and
+<code><a href="../reference/generate_population.html">generate_population()</a></code>. The exposure variable contains the
+exposure to risk (often approximated by the mid-year population), and is
+used when computing rates, smoothing, and fitting some models. If there
+is no exposure variable, the population is used instead. When creating a
+vital object using <code><a href="../reference/vital.html">vital()</a></code> or <code><a href="../reference/as_vital.html">as_vital()</a></code>,
+these are specified using the <code>.population</code> and
+<code>.exposure</code> arguments.</p>
 </div>
 <div class="section level2">
 <h2 id="plots">Plots<a class="anchor" aria-label="anchor" href="#plots"></a>

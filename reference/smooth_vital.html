@@ -79,7 +79,8 @@ smoothed values, and <code>.smooth_se</code> containing the corresponding standa
 
 
 <dt id="arg-k">k<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
-<dd><p>Number of knots to use for penalized regression spline estimate.</p></dd>
+<dd><p>Number of knots to use for penalized regression spline estimate. For <code>smooth_mortality()</code>, this is
+reduced if there are fewer ages than knots.</p></dd>
 
 
 <dt id="arg-b">b<a class="anchor" aria-label="anchor" href="#arg-b"></a></dt>
@@ -104,7 +105,7 @@ smoothed values, and <code>.smooth_se</code> containing the corresponding standa
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><code>smooth_mortality()</code> use penalized regression splines applied to log mortality
+    <p><code>smooth_mortality()</code> uses penalized regression splines applied to log mortality
 with a monotonicity constraint above age <code>b</code>. The methodology is based on Wood (1994).
 If <code>.data</code> has an exposure or population variable (see <code><a href="vital_vars.html">vital_vars()</a></code>), the curves maximise the
 penalized Poisson likelihood of the deaths (rate times exposure), so ages with

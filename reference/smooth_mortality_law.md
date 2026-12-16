@@ -1,7 +1,7 @@
-# Function to smooth mortality rates using MortalityLaw package
+# Smooth mortality rates using the MortalityLaws package
 
 This smoothing function allows smoothing of a variable in a vital object
-using the MortalityLaw package. The vital object is returned along with
+using the MortalityLaws package. The vital object is returned along with
 some additional columns containing information about the smoothed
 variable: `.smooth` containing the smoothed values, and `.smooth_se`
 containing the corresponding standard errors. If `.data` has deaths and

@@ -34,7 +34,9 @@ smooth_loess(.data, .var, age_spacing = 1, span = 0.2)
 
 - k:
 
-  Number of knots to use for penalized regression spline estimate.
+  Number of knots to use for penalized regression spline estimate. For
+  `smooth_mortality()`, this is reduced if there are fewer ages than
+  knots.
 
 - b:
 
@@ -62,7 +64,7 @@ errors
 
 ## Details
 
-`smooth_mortality()` use penalized regression splines applied to log
+`smooth_mortality()` uses penalized regression splines applied to log
 mortality with a monotonicity constraint above age `b`. The methodology
 is based on Wood (1994). If `.data` has an exposure or population
 variable (see

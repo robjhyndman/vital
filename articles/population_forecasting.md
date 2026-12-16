@@ -115,6 +115,10 @@ differences using the
 [`make_sd()`](https://pkg.robjhyndman.com/vital/reference/make_sd.md)
 function.
 
+The population on 1 January must be the population variable of the
+mortality object, as it is for `norway_mortality`. Otherwise, set it
+using `as_vital(.population = )`. Exposures should not be used here.
+
 ``` r
 
 netmig <- net_migration(
@@ -174,8 +178,8 @@ future |>
 replicate.](population_forecasting_files/figure-html/population_plot-1.png)
 
 The simulated populations can be used to compute any quantities that can
-be derived from populations numbers by sex and age. For example, the
-mean age of the population for the next 10 years
+be derived from population numbers by sex and age. For example, the mean
+age of the population for the next 10 years is computed as follows.
 
 ``` r
 

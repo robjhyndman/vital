@@ -1,7 +1,6 @@
-# Collapse upper ages into a single age group. Counts are summed while rates are recomputed where possible.
+# Collapse upper ages into a single age group
 
-Collapse upper ages into a single age group. Counts are summed while
-rates are recomputed where possible.
+Counts are summed while rates are recomputed where possible.
 
 ## Usage
 
