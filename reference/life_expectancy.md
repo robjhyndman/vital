@@ -23,8 +23,10 @@ life_expectancy(.data, from_age = 0, mortality)
 - mortality:
 
   Variable in `.data` containing Mortality rates (mx). If omitted, the
-  variable with name `mx`, `Mortality` or `Rate` will be used (not case
-  sensitive).
+  mortality variable of `.data` is used (see
+  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)),
+  or otherwise the variable with name `mx`, `Mortality` or `Rate` (not
+  case sensitive).
 
 ## Value
 

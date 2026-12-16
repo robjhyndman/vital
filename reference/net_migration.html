@@ -44,7 +44,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">net_migration</span><span class="op">(</span><span class="va">deaths</span>, <span class="va">births</span>, population <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">net_migration</span><span class="op">(</span><span class="va">deaths</span>, <span class="va">births</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -53,20 +53,15 @@
 
 <dl><dt id="arg-deaths">deaths<a class="anchor" aria-label="anchor" href="#arg-deaths"></a></dt>
 <dd><p>A vital object containing at least a time index, age,
-population at 1 January, and death rates.</p></dd>
+population at 1 January, and death rates. The population must be the population variable
+of the object (see <code><a href="vital_vars.html">vital_vars()</a></code>), which can be set using <code>as_vital(.population = )</code>.
+Mid-year exposures should not be used.</p></dd>
 
 
 <dt id="arg-births">births<a class="anchor" aria-label="anchor" href="#arg-births"></a></dt>
 <dd><p>A vital object containing at least a time index and number of births per time period.
 It is assumed that the same keys other than age
 are present in both objects.</p></dd>
-
-
-<dt id="arg-population">population<a class="anchor" aria-label="anchor" href="#arg-population"></a></dt>
-<dd><p>Character string giving the name of the variable in <code>deaths</code> containing the
-population at 1 January. If <code>NULL</code>, the variable named <code>Population</code> is used if there is one,
-and otherwise the population variable of <code>deaths</code> (see <code><a href="vital_vars.html">vital_vars()</a></code>). Mid-year exposures
-should not be used.</p></dd>
 
 </dl></div>
     <div class="section level2">

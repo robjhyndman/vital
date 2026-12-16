@@ -49,7 +49,7 @@ smooth_loess(.data, .var, age_spacing = 1, span = 0.2)
 - lambda:
 
   Penalty for constrained regression spline. Only used if `.data` has no
-  population variable.
+  exposure or population variable.
 
 - span:
 
@@ -64,16 +64,17 @@ errors
 
 `smooth_mortality()` use penalized regression splines applied to log
 mortality with a monotonicity constraint above age `b`. The methodology
-is based on Wood (1994). If `.data` has a population variable (see
+is based on Wood (1994). If `.data` has an exposure or population
+variable (see
 [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)),
 the curves maximise the penalized Poisson likelihood of the deaths (rate
-times population), so ages with no deaths are included in the fit.
+times exposure), so ages with no deaths are included in the fit.
 Otherwise, the log rates are smoothed directly, with rates of zero
 replaced by half the smallest positive rate. `smooth_fertility()` uses
 penalized regression splines applied to log fertility with a concavity
 constraint, maximising the penalized Poisson likelihood of the births
-(rate times population). Rates can be per woman or per 1000 women. If
-there is no population variable, weighted regression B-splines with a
+(rate times exposure). Rates can be per woman or per 1000 women. If
+there is neither variable, weighted regression B-splines with a
 concavity constraint are used instead, based on He and Ng (1999). The
 function `smooth_loess()` uses locally quadratic regression, while
 `smooth_spline()` uses penalized regression splines.

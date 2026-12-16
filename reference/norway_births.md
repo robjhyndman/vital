@@ -13,9 +13,8 @@ open age groups (12 and under, 55 and over).
 `norway_mortality` is an annual `vital` covering the years 1900-2024,
 from the Human Mortality Database (last modified 9 September 2025).
 `Exposures` contains the exposures to risk used to compute the mortality
-rates, and is the population variable of the object (see
+rates, while `Population` contains the population on 1 January (see
 [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)).
-`Population` contains the population on 1 January.
 
 ## Format
 

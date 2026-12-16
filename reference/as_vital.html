@@ -3,11 +3,13 @@
 births, deaths, and population counts, and mortality and fertility rates.
 It is a tsibble with a special class that allows for special methods to be used.
 The object has an attribute that stores variables names needed for some
-functions, including age, sex, births, deaths and population."><meta property="og:description" content="A vital object is a type of tsibble that contains vital statistics such as
+functions, including age, sex, births, deaths, population, exposure, and mortality
+and fertility rates."><meta property="og:description" content="A vital object is a type of tsibble that contains vital statistics such as
 births, deaths, and population counts, and mortality and fertility rates.
 It is a tsibble with a special class that allows for special methods to be used.
 The object has an attribute that stores variables names needed for some
-functions, including age, sex, births, deaths and population."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css"></head><body>
+functions, including age, sex, births, deaths, population, exposure, and mortality
+and fertility rates."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack-subset.css"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -51,7 +53,8 @@ functions, including age, sex, births, deaths and population."><link rel="styles
 births, deaths, and population counts, and mortality and fertility rates.
 It is a tsibble with a special class that allows for special methods to be used.
 The object has an attribute that stores variables names needed for some
-functions, including age, sex, births, deaths and population.</p>
+functions, including age, sex, births, deaths, population, exposure, and mortality
+and fertility rates.</p>
     </div>
 
     <div class="section level2">
@@ -69,6 +72,9 @@ functions, including age, sex, births, deaths and population.</p>
 <span>  .deaths <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .births <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .population <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .exposure <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .mortality <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .fertility <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  reorder <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -83,6 +89,9 @@ functions, including age, sex, births, deaths and population.</p>
 <span>  .deaths <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .births <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  .population <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .exposure <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .mortality <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  .fertility <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  reorder <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -122,7 +131,27 @@ passed on to <code><a href="https://tsibble.tidyverts.org/reference/as-tsibble.h
 
 
 <dt id="arg--population">.population<a class="anchor" aria-label="anchor" href="#arg--population"></a></dt>
-<dd><p>Character string with name of population variable</p></dd>
+<dd><p>Character string with name of variable containing the population
+on 1 January, as needed by <code><a href="net_migration.html">net_migration()</a></code> and <code><a href="generate_population.html">generate_population()</a></code>.</p></dd>
+
+
+<dt id="arg--exposure">.exposure<a class="anchor" aria-label="anchor" href="#arg--exposure"></a></dt>
+<dd><p>Character string with name of variable containing the exposure to
+risk (often the mid-year population), as needed when computing rates, smoothing
+rates and fitting some models. If there is no exposure variable, the population
+variable is used instead.</p></dd>
+
+
+<dt id="arg--mortality">.mortality<a class="anchor" aria-label="anchor" href="#arg--mortality"></a></dt>
+<dd><p>Character string with name of variable containing mortality rates.
+If it is not given, functions needing mortality rates look for a variable with a
+name such as <code>Mortality</code> or <code>mx</code>.</p></dd>
+
+
+<dt id="arg--fertility">.fertility<a class="anchor" aria-label="anchor" href="#arg--fertility"></a></dt>
+<dd><p>Character string with name of variable containing fertility rates.
+If it is not given, functions needing fertility rates look for a variable with a
+name such as <code>Fertility</code> or <code>fx</code>.</p></dd>
 
 
 <dt id="arg-reorder">reorder<a class="anchor" aria-label="anchor" href="#arg-reorder"></a></dt>

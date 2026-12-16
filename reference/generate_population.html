@@ -63,8 +63,7 @@ The simulation follows <code><a href="https://pkg.robjhyndman.com/demography/ref
 <span>  migration_model <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  h <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  n_reps <span class="op">=</span> <span class="fl">1000</span>,</span>
-<span>  female <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  population <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  female <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -73,7 +72,9 @@ The simulation follows <code><a href="https://pkg.robjhyndman.com/demography/ref
 
 
 <dl><dt id="arg-starting-population">starting_population<a class="anchor" aria-label="anchor" href="#arg-starting-population"></a></dt>
-<dd><p>A <code>vital</code> object with the age-sex-specific starting population.</p></dd>
+<dd><p>A <code>vital</code> object with the age-sex-specific starting population
+on 1 January. This must be the population variable of the object (see <code><a href="vital_vars.html">vital_vars()</a></code>),
+which can be set using <code>as_vital(.population = )</code>. Mid-year exposures should not be used.</p></dd>
 
 
 <dt id="arg-mortality-model">mortality_model<a class="anchor" aria-label="anchor" href="#arg-mortality-model"></a></dt>
@@ -105,12 +106,6 @@ end of the year, as returned by <code><a href="net_migration.html">net_migration
 variable of the <code>starting_population</code>. This is needed when computing births
 from the fertility rates. If missing, the function will try to identify the
 most likely value automatically.</p></dd>
-
-
-<dt id="arg-population">population<a class="anchor" aria-label="anchor" href="#arg-population"></a></dt>
-<dd><p>Character string giving the name of the variable in <code>starting_population</code>
-containing the population at 1 January. If <code>NULL</code>, the variable named <code>Population</code> is used if
-there is one, and otherwise the population variable of <code>starting_population</code> (see <code><a href="vital_vars.html">vital_vars()</a></code>).</p></dd>
 
 </dl></div>
     <div class="section level2">

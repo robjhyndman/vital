@@ -4,7 +4,7 @@ the MortalityLaw package.
 The vital object is returned along with some additional columns containing
 information about the smoothed variable: .smooth containing the
 smoothed values, and .smooth_se containing the corresponding standard errors.
-If .data has deaths and population variables (see vital_vars()), the law
+If .data has deaths and exposure (or population) variables (see vital_vars()), the law
 is fitted to these; otherwise it is fitted to .var.
 The standard errors are approximate: they are the smoothed values multiplied
 by the residual standard deviation of the log rates and by \(\sqrt{p/n}\),
@@ -14,7 +14,7 @@ the MortalityLaw package.
 The vital object is returned along with some additional columns containing
 information about the smoothed variable: .smooth containing the
 smoothed values, and .smooth_se containing the corresponding standard errors.
-If .data has deaths and population variables (see vital_vars()), the law
+If .data has deaths and exposure (or population) variables (see vital_vars()), the law
 is fitted to these; otherwise it is fitted to .var.
 The standard errors are approximate: they are the smoothed values multiplied
 by the residual standard deviation of the log rates and by \(\sqrt{p/n}\),
@@ -64,7 +64,7 @@ the MortalityLaw package.
 The vital object is returned along with some additional columns containing
 information about the smoothed variable: <code>.smooth</code> containing the
 smoothed values, and <code>.smooth_se</code> containing the corresponding standard errors.
-If <code>.data</code> has deaths and population variables (see <code><a href="vital_vars.html">vital_vars()</a></code>), the law
+If <code>.data</code> has deaths and exposure (or population) variables (see <code><a href="vital_vars.html">vital_vars()</a></code>), the law
 is fitted to these; otherwise it is fitted to <code>.var</code>.
 The standard errors are approximate: they are the smoothed values multiplied
 by the residual standard deviation of the log rates and by \(\sqrt{p/n}\),

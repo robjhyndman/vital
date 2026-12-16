@@ -70,10 +70,13 @@ ages collapsed into a single age group.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>If the object includes deaths,
-population and mortality rates, then deaths and population are summed and
-mortality rates are recomputed as deaths/population. But if the object contains
-mortality rates but not deaths and population, then the last rate remains
-unchanged (and a warning is generated).</p>
+exposures and mortality rates, then deaths and exposures are summed and
+mortality rates are recomputed as deaths/exposures. The population variable is used
+if there is no exposure variable (see <code><a href="vital_vars.html">vital_vars()</a></code>). But if the object contains
+mortality rates but neither exposures nor population, then the last rate remains
+unchanged (and a warning is generated). Rates are identified using the mortality
+and fertility variables of the object, or by names such as <code>Mortality</code>, <code>mx</code>,
+<code>Fertility</code> or <code>fx</code>. Any other numeric variables are assumed to be counts.</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

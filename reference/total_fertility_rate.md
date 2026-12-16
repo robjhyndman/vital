@@ -22,8 +22,10 @@ total_fertility_rate(.data, fertility)
 - fertility:
 
   Variable in `.data` containing fertility rates. If omitted, the
-  variable with name `fx`, `Fertility` or `Rate` will be used (not case
-  sensitive).
+  fertility variable of `.data` is used (see
+  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)),
+  or otherwise the variable with name `fx`, `Fertility` or `Rate` (not
+  case sensitive).
 
 ## Value
 

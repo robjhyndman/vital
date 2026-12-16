@@ -29,15 +29,40 @@
   now try again when there is a temporary connection problem
 - `norway_mortality`, `norway_births` and `norway_fertility` now include
   data up to 2024, using the latest releases from the HMD and HFD
-- `norway_mortality` and `norway_fertility` now include `Exposures`,
-  which is the population variable of each. `Population` in
-  `norway_mortality` is still the population on 1 January.
+- `norway_mortality` and `norway_fertility` now include `Exposures`.
+  `Population` in `norway_mortality` is still the population on 1
+  January.
+- A `vital` object can now have an exposure variable, specified using
+  the new `.exposure` argument of
+  [`vital()`](https://pkg.robjhyndman.com/vital/reference/vital.md) and
+  [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.md),
+  in addition to a population variable. Exposures are used when
+  computing rates, smoothing and fitting models, with the population
+  used instead if there is no exposure variable. Data from
+  [`read_hmd()`](https://pkg.robjhyndman.com/vital/reference/read_hmd.md)
+  and
+  [`read_hmd_files()`](https://pkg.robjhyndman.com/vital/reference/read_hmd_files.md)
+  now have `Exposures` as the exposure variable, and `Population` as the
+  population variable.
+- A `vital` object can also have mortality and fertility rate variables,
+  specified using the new `.mortality` and `.fertility` arguments of
+  [`vital()`](https://pkg.robjhyndman.com/vital/reference/vital.md) and
+  [`as_vital()`](https://pkg.robjhyndman.com/vital/reference/as_vital.md).
+  [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md),
+  [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md),
+  [`total_fertility_rate()`](https://pkg.robjhyndman.com/vital/reference/total_fertility_rate.md)
+  and
+  [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md)
+  use them, so rates no longer need English names. Previously,
+  [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md)
+  summed rates with other names.
 - [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md)
   and
   [`generate_population()`](https://pkg.robjhyndman.com/vital/reference/generate_population.md)
-  have a new `population` argument to specify the variable containing
-  the population on 1 January. By default, they use the variable named
-  `Population` if there is one, rather than exposures.
+  use the population variable, which should contain the population on 1
+  January. They now give an error if there is no population variable. If
+  your object has exposures as its population variable, use
+  `as_vital(.population = , .exposure = )` to correct it.
 - [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
   now maximises a Poisson likelihood when the data include population,
   so ages with no deaths are kept in the fit and smoothed rates of small

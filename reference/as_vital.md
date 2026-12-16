@@ -4,8 +4,8 @@ A vital object is a type of tsibble that contains vital statistics such
 as births, deaths, and population counts, and mortality and fertility
 rates. It is a tsibble with a special class that allows for special
 methods to be used. The object has an attribute that stores variables
-names needed for some functions, including age, sex, births, deaths and
-population.
+names needed for some functions, including age, sex, births, deaths,
+population, exposure, and mortality and fertility rates.
 
 ## Usage
 
@@ -23,6 +23,9 @@ as_vital(
   .deaths = NULL,
   .births = NULL,
   .population = NULL,
+  .exposure = NULL,
+  .mortality = NULL,
+  .fertility = NULL,
   reorder = FALSE,
   ...
 )
@@ -37,6 +40,9 @@ as_vital(
   .deaths = NULL,
   .births = NULL,
   .population = NULL,
+  .exposure = NULL,
+  .mortality = NULL,
+  .fertility = NULL,
   reorder = TRUE,
   ...
 )
@@ -76,7 +82,30 @@ as_vital(
 
 - .population:
 
-  Character string with name of population variable
+  Character string with name of variable containing the population on 1
+  January, as needed by
+  [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md)
+  and
+  [`generate_population()`](https://pkg.robjhyndman.com/vital/reference/generate_population.md).
+
+- .exposure:
+
+  Character string with name of variable containing the exposure to risk
+  (often the mid-year population), as needed when computing rates,
+  smoothing rates and fitting some models. If there is no exposure
+  variable, the population variable is used instead.
+
+- .mortality:
+
+  Character string with name of variable containing mortality rates. If
+  it is not given, functions needing mortality rates look for a variable
+  with a name such as `Mortality` or `mx`.
+
+- .fertility:
+
+  Character string with name of variable containing fertility rates. If
+  it is not given, functions needing fertility rates look for a variable
+  with a name such as `Fertility` or `fx`.
 
 - reorder:
 

@@ -30,14 +30,15 @@ LC(
   method to use for adjustment of coefficients \\k_t\\. Possibilities
   are `"dt"` (Lee-Carter method), `"dxt"` (BMS method), `"e0"`
   (Lee-Miller method based on life expectancy) and `"none"`. If omitted,
-  `"dt"` is used when the data contain deaths and population (see
+  `"dt"` is used when the data contain deaths and exposures or
+  population (see
   [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)),
   and `"none"` otherwise, or when the data contain product-ratios from
   [`make_pr()`](https://pkg.robjhyndman.com/vital/reference/make_pr.md).
-  The `"dt"` and `"dxt"` methods require deaths and population. With
-  `"dt"` and `"e0"`, there may be years in which no \\k_t\\ reproduces
-  the observed deaths or life expectancy. A warning names these years,
-  and they are listed by
+  The `"dt"` and `"dxt"` methods require deaths and exposures (or
+  population). With `"dt"` and `"e0"`, there may be years in which no
+  \\k_t\\ reproduces the observed deaths or life expectancy. A warning
+  names these years, and they are listed by
   [`report()`](https://fabletools.tidyverts.org/reference/report.html);
   they use the closest \\k_t\\ found, or the unadjusted value if it is
   closer.

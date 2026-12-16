@@ -91,7 +91,7 @@ smoothed values, and <code>.smooth_se</code> containing the corresponding standa
 
 
 <dt id="arg-lambda">lambda<a class="anchor" aria-label="anchor" href="#arg-lambda"></a></dt>
-<dd><p>Penalty for constrained regression spline. Only used if <code>.data</code> has no population variable.</p></dd>
+<dd><p>Penalty for constrained regression spline. Only used if <code>.data</code> has no exposure or population variable.</p></dd>
 
 
 <dt id="arg-span">span<a class="anchor" aria-label="anchor" href="#arg-span"></a></dt>
@@ -106,13 +106,13 @@ smoothed values, and <code>.smooth_se</code> containing the corresponding standa
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><code>smooth_mortality()</code> use penalized regression splines applied to log mortality
 with a monotonicity constraint above age <code>b</code>. The methodology is based on Wood (1994).
-If <code>.data</code> has a population variable (see <code><a href="vital_vars.html">vital_vars()</a></code>), the curves maximise the
-penalized Poisson likelihood of the deaths (rate times population), so ages with
+If <code>.data</code> has an exposure or population variable (see <code><a href="vital_vars.html">vital_vars()</a></code>), the curves maximise the
+penalized Poisson likelihood of the deaths (rate times exposure), so ages with
 no deaths are included in the fit. Otherwise, the log rates are smoothed directly,
 with rates of zero replaced by half the smallest positive rate.
 <code>smooth_fertility()</code> uses penalized regression splines applied to log fertility with a
 concavity constraint, maximising the penalized Poisson likelihood of the births (rate
-times population). Rates can be per woman or per 1000 women. If there is no population
+times exposure). Rates can be per woman or per 1000 women. If there is neither
 variable, weighted regression B-splines with a concavity constraint are used instead,
 based on He and Ng (1999). The function <code>smooth_loess()</code> uses locally quadratic
 regression, while <code>smooth_spline()</code> uses penalized regression splines.</p>

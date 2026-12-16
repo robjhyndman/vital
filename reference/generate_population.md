@@ -18,8 +18,7 @@ generate_population(
   migration_model = NULL,
   h = 10,
   n_reps = 1000,
-  female = NULL,
-  population = NULL
+  female = NULL
 )
 ```
 
@@ -27,7 +26,11 @@ generate_population(
 
 - starting_population:
 
-  A `vital` object with the age-sex-specific starting population.
+  A `vital` object with the age-sex-specific starting population on 1
+  January. This must be the population variable of the object (see
+  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)),
+  which can be set using `as_vital(.population = )`. Mid-year exposures
+  should not be used.
 
 - mortality_model:
 
@@ -65,14 +68,6 @@ generate_population(
   variable of the `starting_population`. This is needed when computing
   births from the fertility rates. If missing, the function will try to
   identify the most likely value automatically.
-
-- population:
-
-  Character string giving the name of the variable in
-  `starting_population` containing the population at 1 January. If
-  `NULL`, the variable named `Population` is used if there is one, and
-  otherwise the population variable of `starting_population` (see
-  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)).
 
 ## Value
 

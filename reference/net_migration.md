@@ -5,7 +5,7 @@ Calculate net migration from a vital object
 ## Usage
 
 ``` r
-net_migration(deaths, births, population = NULL)
+net_migration(deaths, births)
 ```
 
 ## Arguments
@@ -13,22 +13,17 @@ net_migration(deaths, births, population = NULL)
 - deaths:
 
   A vital object containing at least a time index, age, population at 1
-  January, and death rates.
+  January, and death rates. The population must be the population
+  variable of the object (see
+  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)),
+  which can be set using `as_vital(.population = )`. Mid-year exposures
+  should not be used.
 
 - births:
 
   A vital object containing at least a time index and number of births
   per time period. It is assumed that the same keys other than age are
   present in both objects.
-
-- population:
-
-  Character string giving the name of the variable in `deaths`
-  containing the population at 1 January. If `NULL`, the variable named
-  `Population` is used if there is one, and otherwise the population
-  variable of `deaths` (see
-  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)).
-  Mid-year exposures should not be used.
 
 ## Value
 

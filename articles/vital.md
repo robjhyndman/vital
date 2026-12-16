@@ -64,8 +64,8 @@ index_var(nor)
 key_vars(nor)
 #> [1] "Age" "Sex"
 vital_vars(nor)
-#>         age         sex      deaths  population 
-#>       "Age"       "Sex"    "Deaths" "Exposures"
+#>          age          sex       deaths   population     exposure    mortality 
+#>        "Age"        "Sex"     "Deaths" "Population"  "Exposures"  "Mortality"
 ```
 
 ## Plots
@@ -497,7 +497,7 @@ alternative Lee-Carter model that allows zero rates),
 [`M7()`](https://pkg.robjhyndman.com/vital/reference/GAPC.md),
 [`PLAT()`](https://pkg.robjhyndman.com/vital/reference/GAPC.md), and the
 general [`GAPC()`](https://pkg.robjhyndman.com/vital/reference/GAPC.md)
-function. They are fitted to the deaths and population variables, and
+function. They are fitted to the deaths and exposure variables, and
 require annual data. For example, the Cairns-Blake-Dowd model is
 designed for older ages.
 
