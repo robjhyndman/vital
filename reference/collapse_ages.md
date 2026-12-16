@@ -36,7 +36,7 @@ population, then the last rate remains unchanged (and a warning is
 generated). Rates are identified using the mortality and fertility
 variables of the object, or by names such as `Mortality`, `mx`,
 `Fertility` or `fx`. Any other numeric variables are assumed to be
-counts.
+counts. Fertility rates can be per woman or per 1000 women.
 
 ## Author
 

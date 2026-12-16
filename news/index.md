@@ -62,7 +62,9 @@
   use the population variable, which should contain the population on 1
   January. They now give an error if there is no population variable. If
   your object has exposures as its population variable, use
-  `as_vital(.population = , .exposure = )` to correct it.
+  `as_vital(.population = , .exposure = )` to correct it. Objects
+  converted from `demogdata` objects have an exposure variable but no
+  population variable, so the population needs to be specified.
 - [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
   now maximises a Poisson likelihood when the data include population,
   so ages with no deaths are kept in the fit and smoothed rates of small
@@ -76,6 +78,9 @@
   observed deaths or life expectancy, and
   [`report()`](https://fabletools.tidyverts.org/reference/report.html)
   lists them. Such years no longer affect the adjustment of later years.
+- [`collapse_ages()`](https://pkg.robjhyndman.com/vital/reference/collapse_ages.md)
+  now keeps the units of fertility rates per 1000 women. Previously, the
+  rate of the upper age group was per woman.
 - [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md)
   and
   [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md)
