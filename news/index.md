@@ -1,5 +1,26 @@
 # Changelog
 
+## vital (development version)
+
+- [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
+  now maximises a Poisson likelihood when the data include population,
+  so ages with no deaths are kept in the fit and smoothed rates of small
+  populations are no longer biased upwards
+- [`smooth_fertility()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
+  also maximises a Poisson likelihood when the data include population,
+  so ages with no births are kept in the fit and smoothed rates
+  reproduce the observed number of births
+- [`LC()`](https://pkg.robjhyndman.com/vital/reference/LC.md) gives a
+  single warning naming any years in which no k_t reproduces the
+  observed deaths or life expectancy, and
+  [`report()`](https://fabletools.tidyverts.org/reference/report.html)
+  lists them. Such years no longer affect the adjustment of later years.
+- [`life_table()`](https://pkg.robjhyndman.com/vital/reference/life_table.md)
+  and
+  [`life_expectancy()`](https://pkg.robjhyndman.com/vital/reference/life_expectancy.md)
+  now work when the mortality rate at age 0 is missing
+- Updated a test for compatibility with the next release of demography
+
 ## vital 2.1.1
 
 CRAN release: 2026-11-04

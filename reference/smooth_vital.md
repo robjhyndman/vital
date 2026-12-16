@@ -48,7 +48,8 @@ smooth_loess(.data, .var, age_spacing = 1, span = 0.2)
 
 - lambda:
 
-  Penalty for constrained regression spline.
+  Penalty for constrained regression spline. Only used if `.data` has no
+  population variable.
 
 - span:
 
@@ -63,8 +64,17 @@ errors
 
 `smooth_mortality()` use penalized regression splines applied to log
 mortality with a monotonicity constraint above age `b`. The methodology
-is based on Wood (1994). `smooth_fertility()` uses weighted regression
-B-splines with a concavity constraint, based on He and Ng (1999). The
+is based on Wood (1994). If `.data` has a population variable (see
+[`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)),
+the curves maximise the penalized Poisson likelihood of the deaths (rate
+times population), so ages with no deaths are included in the fit.
+Otherwise, the log rates are smoothed directly, with rates of zero
+replaced by half the smallest positive rate. `smooth_fertility()` uses
+penalized regression splines applied to log fertility with a concavity
+constraint, maximising the penalized Poisson likelihood of the births
+(rate times population). Rates can be per woman or per 1000 women. If
+there is no population variable, weighted regression B-splines with a
+concavity constraint are used instead, based on He and Ng (1999). The
 function `smooth_loess()` uses locally quadratic regression, while
 `smooth_spline()` uses penalized regression splines.
 
@@ -98,16 +108,16 @@ norway_mortality |>
 #> # Key:     Age x Sex [111 x 1]
 #>     Year   Age OpenInterval Sex   Population Deaths Mortality .smooth .smooth_se
 #>    <int> <int> <lgl>        <chr>      <dbl>  <dbl>     <dbl>   <dbl>      <dbl>
-#>  1  2001     0 FALSE        Fema…      28805     97  0.00343  3.42e-3  0.000311 
-#>  2  2001     1 FALSE        Fema…      29090      8  0.000274 2.71e-4  0.0000717
-#>  3  2001     2 FALSE        Fema…      28891      2  0.000069 1.64e-4  0.0000393
-#>  4  2001     3 FALSE        Fema…      29589      5  0.000172 1.32e-4  0.0000296
-#>  5  2001     4 FALSE        Fema…      30155      3  0.0001   1.16e-4  0.0000250
-#>  6  2001     5 FALSE        Fema…      29874      3  0.0001   1.07e-4  0.0000224
-#>  7  2001     6 FALSE        Fema…      29751      5  0.000167 1.01e-4  0.0000210
-#>  8  2001     7 FALSE        Fema…      29812      1  0.000034 9.64e-5  0.0000202
-#>  9  2001     8 FALSE        Fema…      29832      4  0.000134 9.45e-5  0.0000200
-#> 10  2001     9 FALSE        Fema…      30410      1  0.000033 9.58e-5  0.0000203
+#>  1  2001     0 FALSE        Fema…      28805     97  0.00343  3.41e-3  0.000343 
+#>  2  2001     1 FALSE        Fema…      29090      8  0.000274 2.66e-4  0.0000707
+#>  3  2001     2 FALSE        Fema…      28891      2  0.000069 1.54e-4  0.0000367
+#>  4  2001     3 FALSE        Fema…      29589      5  0.000172 1.18e-4  0.0000275
+#>  5  2001     4 FALSE        Fema…      30155      3  0.0001   1.01e-4  0.0000232
+#>  6  2001     5 FALSE        Fema…      29874      3  0.0001   9.13e-5  0.0000206
+#>  7  2001     6 FALSE        Fema…      29751      5  0.000167 8.56e-5  0.0000189
+#>  8  2001     7 FALSE        Fema…      29812      1  0.000034 8.28e-5  0.0000178
+#>  9  2001     8 FALSE        Fema…      29832      4  0.000134 8.27e-5  0.0000172
+#> 10  2001     9 FALSE        Fema…      30410      1  0.000033 8.55e-5  0.0000170
 #> # ℹ 2,543 more rows
 norway_fertility |>
   filter(Year > 2000) |>
