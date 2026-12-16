@@ -111,15 +111,15 @@ report(lc)
 #> # A tibble: 111 × 3
 #>     Age    ax     bx
 #>   <int> <dbl>  <dbl>
-#> 1     0 -4.33 0.0148
-#> 2     1 -6.16 0.0213
-#> 3     2 -6.88 0.0193
-#> 4     3 -7.20 0.0186
-#> 5     4 -7.35 0.0173
+#> 1     0 -4.35 0.0149
+#> 2     1 -6.18 0.0213
+#> 3     2 -6.90 0.0193
+#> 4     3 -7.21 0.0185
+#> 5     4 -7.37 0.0174
 #> # ℹ 106 more rows
 #> 
 #> Time coefficients
-#> # A tsibble: 124 x 2 [1Y]
+#> # A tsibble: 125 x 2 [1Y]
 #>    Year    kt
 #>   <int> <dbl>
 #> 1  1900  121.
@@ -127,10 +127,10 @@ report(lc)
 #> 3  1902  108.
 #> 4  1903  114.
 #> 5  1904  111.
-#> # ℹ 119 more rows
+#> # ℹ 120 more rows
 #> 
 #> Time series model: RW w/ drift 
 #> 
-#> Variance explained: 89.74%
+#> Variance explained: 89.76%
 autoplot(lc)
 ```

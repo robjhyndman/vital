@@ -51,7 +51,7 @@ sd <- mig |>
   make_sd(NetMigration)
 # Undo means and differences
 sd |> undo_sd(NetMigration)
-#> # A vital: 27,306 x 6 [1Y]
+#> # A vital: 27,528 x 6 [1Y]
 #> # Key:     Age x Sex [111 x 2]
 #>     Year   Age Sex    Population Deaths NetMigration
 #>    <int> <int> <chr>       <dbl>  <dbl>        <dbl>
@@ -65,5 +65,5 @@ sd |> undo_sd(NetMigration)
 #>  8  1900     7 Female      24314  102.          4.64
 #>  9  1900     8 Female      24979   91.7        -5.27
 #> 10  1900     9 Female      24428   92.9       -11.1 
-#> # ℹ 27,296 more rows
+#> # ℹ 27,518 more rows
 ```

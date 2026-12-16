@@ -2,6 +2,17 @@
 
 ## vital (development version)
 
+- `norway_mortality`, `norway_births` and `norway_fertility` now include
+  data up to 2024, using the latest releases from the HMD and HFD
+- `norway_mortality` and `norway_fertility` now include `Exposures`,
+  which is the population variable of each. `Population` in
+  `norway_mortality` is still the population on 1 January.
+- [`net_migration()`](https://pkg.robjhyndman.com/vital/reference/net_migration.md)
+  and
+  [`generate_population()`](https://pkg.robjhyndman.com/vital/reference/generate_population.md)
+  have a new `population` argument to specify the variable containing
+  the population on 1 January. By default, they use the variable named
+  `Population` if there is one, rather than exposures.
 - [`smooth_mortality()`](https://pkg.robjhyndman.com/vital/reference/smooth_vital.md)
   now maximises a Poisson likelihood when the data include population,
   so ages with no deaths are kept in the fit and smoothed rates of small

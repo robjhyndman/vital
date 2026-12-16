@@ -40,6 +40,12 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vital-development-version">vital (development version)<a class="anchor" aria-label="anchor" href="#vital-development-version"></a></h2>
 <ul><li>
+<code>norway_mortality</code>, <code>norway_births</code> and <code>norway_fertility</code> now include data up to 2024, using the latest releases from the HMD and HFD</li>
+<li>
+<code>norway_mortality</code> and <code>norway_fertility</code> now include <code>Exposures</code>, which is the population variable of each. <code>Population</code> in <code>norway_mortality</code> is still the population on 1 January.</li>
+<li>
+<code><a href="../reference/net_migration.html">net_migration()</a></code> and <code><a href="../reference/generate_population.html">generate_population()</a></code> have a new <code>population</code> argument to specify the variable containing the population on 1 January. By default, they use the variable named <code>Population</code> if there is one, rather than exposures.</li>
+<li>
 <code><a href="../reference/smooth_vital.html">smooth_mortality()</a></code> now maximises a Poisson likelihood when the data include population, so ages with no deaths are kept in the fit and smoothed rates of small populations are no longer biased upwards</li>
 <li>
 <code><a href="../reference/smooth_vital.html">smooth_fertility()</a></code> also maximises a Poisson likelihood when the data include population, so ages with no births are kept in the fit and smoothed rates reproduce the observed number of births</li>

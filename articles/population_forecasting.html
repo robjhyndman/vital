@@ -165,11 +165,10 @@ migrants are added at the beginning of the year and half at the end. See
 functional data models for fertility, mortality and migration. The
 models for mortality and migration use coherent components, so that the
 rates for males and females do not diverge over time.</p>
-<p>The following example uses Norwegian mortality data up to 2023 and
-fertility data up to 2022, and produces simulated populations for the
-ten future years. Different models are used for each component to
-demonstrate the flexibility of the package, but other models can be used
-as well.</p>
+<p>The following example uses Norwegian mortality and fertility data up
+to 2024, and produces simulated populations for the ten future years.
+Different models are used for each component to demonstrate the
+flexibility of the package, but other models can be used as well.</p>
 <div class="section level2">
 <h2 id="mortality-model">Mortality model<a class="anchor" aria-label="anchor" href="#mortality-model"></a>
 </h2>
@@ -192,7 +191,7 @@ are plotted here.</p>
 <h2 id="fertility-model">Fertility model<a class="anchor" aria-label="anchor" href="#fertility-model"></a>
 </h2>
 <p>For fertility, we use a functional mean model with a square root
-transformation, applied to the last 12 years of data. The plotted model
+transformation, applied to the last 14 years of data. The plotted model
 shows the fitted values on the square root scale.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_fertility</span> <span class="op">&lt;-</span> <span class="va">norway_fertility</span> <span class="op">|&gt;</span></span>
@@ -266,26 +265,26 @@ mean age of the population for the next 10 years</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># Key:     Sex [2]</span></span></span>
 <span><span class="co">#&gt;    Sex     Year mean_age</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Female  <span style="text-decoration: underline;">2</span>024     41.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Female  <span style="text-decoration: underline;">2</span>025     42.0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Female  <span style="text-decoration: underline;">2</span>026     42.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Female  <span style="text-decoration: underline;">2</span>027     42.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Female  <span style="text-decoration: underline;">2</span>028     42.3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Female  <span style="text-decoration: underline;">2</span>029     42.4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Female  <span style="text-decoration: underline;">2</span>030     42.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Female  <span style="text-decoration: underline;">2</span>031     42.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Female  <span style="text-decoration: underline;">2</span>032     42.7</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Female  <span style="text-decoration: underline;">2</span>033     42.8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> Male    <span style="text-decoration: underline;">2</span>024     40.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> Male    <span style="text-decoration: underline;">2</span>025     40.8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> Male    <span style="text-decoration: underline;">2</span>026     40.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> Male    <span style="text-decoration: underline;">2</span>027     41.0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> Male    <span style="text-decoration: underline;">2</span>028     41.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> Male    <span style="text-decoration: underline;">2</span>029     41.3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> Male    <span style="text-decoration: underline;">2</span>030     41.4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> Male    <span style="text-decoration: underline;">2</span>031     41.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">19</span> Male    <span style="text-decoration: underline;">2</span>032     41.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">20</span> Male    <span style="text-decoration: underline;">2</span>033     41.7</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Female  <span style="text-decoration: underline;">2</span>025     42.2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Female  <span style="text-decoration: underline;">2</span>026     42.3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Female  <span style="text-decoration: underline;">2</span>027     42.4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Female  <span style="text-decoration: underline;">2</span>028     42.5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Female  <span style="text-decoration: underline;">2</span>029     42.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Female  <span style="text-decoration: underline;">2</span>030     42.7</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Female  <span style="text-decoration: underline;">2</span>031     42.8</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Female  <span style="text-decoration: underline;">2</span>032     42.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Female  <span style="text-decoration: underline;">2</span>033     43.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Female  <span style="text-decoration: underline;">2</span>034     43.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> Male    <span style="text-decoration: underline;">2</span>025     40.8</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> Male    <span style="text-decoration: underline;">2</span>026     41.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> Male    <span style="text-decoration: underline;">2</span>027     41.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> Male    <span style="text-decoration: underline;">2</span>028     41.3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> Male    <span style="text-decoration: underline;">2</span>029     41.4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> Male    <span style="text-decoration: underline;">2</span>030     41.5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> Male    <span style="text-decoration: underline;">2</span>031     41.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> Male    <span style="text-decoration: underline;">2</span>032     41.8</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">19</span> Male    <span style="text-decoration: underline;">2</span>033     41.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">20</span> Male    <span style="text-decoration: underline;">2</span>034     42.0</span></span></code></pre></div>
 <p>We can also plot population pyramids with prediction intervals. For
 example, here is the population pyramid for 2032 with a 95% prediction
 interval.</p>

@@ -18,7 +18,8 @@ generate_population(
   migration_model = NULL,
   h = 10,
   n_reps = 1000,
-  female = NULL
+  female = NULL,
+  population = NULL
 )
 ```
 
@@ -65,6 +66,14 @@ generate_population(
   births from the fertility rates. If missing, the function will try to
   identify the most likely value automatically.
 
+- population:
+
+  Character string giving the name of the variable in
+  `starting_population` containing the population at 1 January. If
+  `NULL`, the variable named `Population` is used if there is one, and
+  otherwise the population variable of `starting_population` (see
+  [`vital_vars()`](https://pkg.robjhyndman.com/vital/reference/vital_vars.md)).
+
 ## Value
 
 A `vital` object containing the simulated future population.
@@ -105,15 +114,15 @@ generate_population(
 #> # Key:     Age x (Sex, .rep) [101 x 10]
 #>     Year   Age Sex    .rep  Population
 #>    <int> <int> <chr>  <chr>      <dbl>
-#>  1  2024     0 Female 1          28791
-#>  2  2024     1 Female 1          25636
-#>  3  2024     2 Female 1          28528
-#>  4  2024     3 Female 1          26908
-#>  5  2024     4 Female 1          27810
-#>  6  2024     5 Female 1          27863
-#>  7  2024     6 Female 1          28828
-#>  8  2024     7 Female 1          29870
-#>  9  2024     8 Female 1          30189
-#> 10  2024     9 Female 1          30424
+#>  1  2025     0 Female 1          29280
+#>  2  2025     1 Female 1          26094
+#>  3  2025     2 Female 1          25997
+#>  4  2025     3 Female 1          28477
+#>  5  2025     4 Female 1          27373
+#>  6  2025     5 Female 1          27669
+#>  7  2025     6 Female 1          28125
+#>  8  2025     7 Female 1          28977
+#>  9  2025     8 Female 1          30133
+#> 10  2025     9 Female 1          30611
 #> # ℹ 3,020 more rows
 ```

@@ -152,16 +152,16 @@ norway_mortality |>
 #> # Key:           Age x (Sex, .model) [111 x 1]
 #>    Sex    .model  Year   Age
 #>    <chr>  <chr>  <int> <int>
-#>  1 Female naive   2024     0
-#>  2 Female naive   2025     0
-#>  3 Female naive   2026     0
-#>  4 Female naive   2027     0
-#>  5 Female naive   2028     0
-#>  6 Female naive   2029     0
-#>  7 Female naive   2030     0
-#>  8 Female naive   2031     0
-#>  9 Female naive   2032     0
-#> 10 Female naive   2033     0
+#>  1 Female naive   2025     0
+#>  2 Female naive   2026     0
+#>  3 Female naive   2027     0
+#>  4 Female naive   2028     0
+#>  5 Female naive   2029     0
+#>  6 Female naive   2030     0
+#>  7 Female naive   2031     0
+#>  8 Female naive   2032     0
+#>  9 Female naive   2033     0
+#> 10 Female naive   2034     0
 #> # ℹ 1,100 more rows
 #> # ℹ 2 more variables: Mortality <dist>, .mean <dbl>
 ```
