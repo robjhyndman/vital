@@ -1,3 +1,5 @@
+# vital (development version)
+
 # vital 3.0.0
 
 ## Breaking changes
