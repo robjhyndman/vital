@@ -106,3 +106,8 @@ reference:
     desc: Exports from other packages
     contents:
       - reexports
+
+news:
+  releases:
+  - text: "Version 3.0"
+    href: https://robjhyndman.com/hyndsight/vital3/
