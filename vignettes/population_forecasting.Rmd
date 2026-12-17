@@ -62,7 +62,7 @@ In the simulation of future populations, half of each cohort's net migrants are 
 
 To simulate future births, deaths and net migrants, we develop three functional data models for fertility, mortality and migration. The models for mortality and migration use coherent components, so that the rates for males and females do not diverge over time.
 
-The following example uses Norwegian mortality and fertility data up to 2024, and produces simulated populations for the ten future years. Different models are used for each component to demonstrate the flexibility of the package, but other models can be used as well.
+The following example uses Norwegian mortality and fertility data up to 2024, and produces simulated populations for ten future years. Different models are used for each component to demonstrate the flexibility of the package, but other models can be used as well.
 
 ## Mortality model
 
@@ -125,7 +125,7 @@ future <- generate_population(
 
 One replicate is plotted below, along with the last few years of historical data.
 
-```{r population_plot, fig.cap="", fig.alt="Simulated population for the first replicate."}
+```{r population_plot, fig.cap="", fig.alt="Simulated population for one replicate."}
 future |>
   filter(.rep == "100") |>
   ggplot(aes(x = Age, y = Population, group = Year, color = Year)) +

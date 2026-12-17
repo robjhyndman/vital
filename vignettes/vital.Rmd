@@ -150,7 +150,7 @@ age_components(lc)
 time_components(lc)
 ```
 
-Forecasts are obtained using the `forecast()` function
+Forecasts are obtained using the `forecast()` function.
 
 ```{r lc5}
 # Forecasts from Lee-Carter model
@@ -195,7 +195,7 @@ time_components(fdm)
 
 ## Coherent functional data models
 
-A coherent functional data model [@hby], is obtained by first computing the sex-products and sex-ratios of the smoothed mortality data. Then a functional data model is fitted to the smoothed data, forecasts are obtained, and the product/ratio transformation is reversed. The following code shows the steps.
+A coherent functional data model [@hby] is obtained by first computing the sex-products and sex-ratios of the smoothed mortality data. Then a functional data model is fitted to the smoothed data, forecasts are obtained, and the product/ratio transformation is reversed. The following code shows the steps.
 
 ```{r coherent}
 fdm_coherent <- nor |>
