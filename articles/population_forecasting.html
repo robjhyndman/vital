@@ -166,7 +166,7 @@ functional data models for fertility, mortality and migration. The
 models for mortality and migration use coherent components, so that the
 rates for males and females do not diverge over time.</p>
 <p>The following example uses Norwegian mortality and fertility data up
-to 2024, and produces simulated populations for the ten future years.
+to 2024, and produces simulated populations for ten future years.
 Different models are used for each component to demonstrate the
 flexibility of the package, but other models can be used as well.</p>
 <div class="section level2">
@@ -255,7 +255,7 @@ historical data.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html" class="external-link">scale_color_gradientn</a></span><span class="op">(</span>colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">rainbow</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_grid.html" class="external-link">facet_grid</a></span><span class="op">(</span><span class="va">.</span> <span class="op">~</span> <span class="va">Sex</span><span class="op">)</span></span></code></pre></div>
-<p><img src="population_forecasting_files/figure-html/population_plot-1.png" class="r-plt" alt="Simulated population for the first replicate." width="100%"></p>
+<p><img src="population_forecasting_files/figure-html/population_plot-1.png" class="r-plt" alt="Simulated population for one replicate." width="100%"></p>
 <p>The simulated populations can be used to compute any quantities that
 can be derived from population numbers by sex and age. For example, the
 mean age of the population for the next 10 years is computed as

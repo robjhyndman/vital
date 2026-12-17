@@ -314,7 +314,8 @@ age. To see the details for a specific model, use the
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Female  <span style="text-decoration: underline;">1</span>908  108.</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Female  <span style="text-decoration: underline;">1</span>909  102.</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 240 more rows</span></span></span></code></pre></div>
-<p>Forecasts are obtained using the <code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code> function</p>
+<p>Forecasts are obtained using the <code><a href="https://generics.r-lib.org/reference/forecast.html" class="external-link">forecast()</a></code>
+function.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Forecasts from Lee-Carter model</span></span>
 <span><span class="va">lc</span> <span class="op">|&gt;</span></span>
@@ -402,7 +403,7 @@ we have chosen to plot only the first three.</p>
 <h2 id="coherent-functional-data-models">Coherent functional data models<a class="anchor" aria-label="anchor" href="#coherent-functional-data-models"></a>
 </h2>
 <p>A coherent functional data model <span class="citation">(Hyndman et
-al. 2013)</span>, is obtained by first computing the sex-products and
+al. 2013)</span> is obtained by first computing the sex-products and
 sex-ratios of the smoothed mortality data. Then a functional data model
 is fitted to the smoothed data, forecasts are obtained, and the
 product/ratio transformation is reversed. The following code shows the

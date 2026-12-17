@@ -61,9 +61,9 @@ models for mortality and migration use coherent components, so that the
 rates for males and females do not diverge over time.
 
 The following example uses Norwegian mortality and fertility data up to
-2024, and produces simulated populations for the ten future years.
-Different models are used for each component to demonstrate the
-flexibility of the package, but other models can be used as well.
+2024, and produces simulated populations for ten future years. Different
+models are used for each component to demonstrate the flexibility of the
+package, but other models can be used as well.
 
 ## Mortality model
 
@@ -174,7 +174,7 @@ future |>
   facet_grid(. ~ Sex)
 ```
 
-![Simulated population for the first
+![Simulated population for one
 replicate.](population_forecasting_files/figure-html/population_plot-1.png)
 
 The simulated populations can be used to compute any quantities that can

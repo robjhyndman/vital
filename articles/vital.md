@@ -307,7 +307,7 @@ time_components(lc)
 
 Forecasts are obtained using the
 [`forecast()`](https://generics.r-lib.org/reference/forecast.html)
-function
+function.
 
 ``` r
 
@@ -412,7 +412,7 @@ time_components(fdm)
 
 ## Coherent functional data models
 
-A coherent functional data model (Hyndman et al. 2013), is obtained by
+A coherent functional data model (Hyndman et al. 2013) is obtained by
 first computing the sex-products and sex-ratios of the smoothed
 mortality data. Then a functional data model is fitted to the smoothed
 data, forecasts are obtained, and the product/ratio transformation is
