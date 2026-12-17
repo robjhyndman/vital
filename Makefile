@@ -8,7 +8,7 @@ PKG_NAME=$(shell grep -i ^package DESCRIPTION | cut -d : -d \  -f 2)
 default: build
 
 build:
-	Rscript -e "devtools::build(args = c('--compact-vignettes=both'))"
+	VIGNETTES=compile Rscript -e "devtools::build(args = c('--compact-vignettes=both'))"
 
 check:
 	Rscript -e "try(devtools::check('.'), silent=FALSE)"
@@ -38,7 +38,7 @@ revdep:
 	Rscript -e "revdepcheck::revdep_check(num_workers=3)"
 
 release:
-	Rscript -e "devtools::submit_cran(args = c('--compact-vignettes=both'))"
+	VIGNETTES=compile Rscript -e "devtools::submit_cran(args = c('--compact-vignettes=both'))"
 
 test:
 	Rscript -e "devtools::test('.')"
