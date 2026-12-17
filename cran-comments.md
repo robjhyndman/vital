@@ -1,12 +1,10 @@
-Updated in response to CRAN request
-
 ## Test environments
 
 - Kubuntu 26.04 (local): R 4.6.2
 - macOS (on GitHub Actions): release
 - windows (on GitHub Actions): release
-- ubuntu 24.04.5 (on GitHub Actions): devel, release, oldrel
-- win-builder: devel
+- ubuntu 26.04.1 (on GitHub Actions): devel, release, oldrel
+- win-builder: oldrelease, release, devel
 
 ## R CMD check results
 
