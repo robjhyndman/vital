@@ -1,5 +1,7 @@
 # Changelog
 
+## vital (development version)
+
 ## vital 3.0.0
 
 CRAN release: 2026-12-17
